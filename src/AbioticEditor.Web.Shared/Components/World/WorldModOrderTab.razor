@@ -1,35 +1,54 @@
 @namespace AbioticEditor.Web.Components.World
 @using System.Globalization
+@using System.Text
 @using AbioticEditor.Core.Assets
 @using Microsoft.JSInterop
 @inject SaveWorkspaceSessionService Workspace
 @inject IJSRuntime Js
+@inject AbioticEditor.Ui.IFilePicker FilePicker
+@inject ISaveExporter Exporter
+@inject ToastService Toasts
 @implements IAsyncDisposable
 
 <section class="mod-order editor-card" aria-labelledby="mod-order-heading">
-    <h2 id="mod-order-heading">@L.Resource("WorldModOrder_Title")</h2>
+    <header class="mod-order-header">
+        <h2 id="mod-order-heading">@L.Resource("WorldModOrder_Title")</h2>
+        <div class="mod-order-actions">
+            <button type="button" class="wt-btn" disabled="@Busy" @onclick="ImportAsync">@L.Resource("WorldModOrder_Import")</button>
+            <button type="button" class="wt-btn" disabled="@(Busy || !_namesReady)" @onclick="ExportAsync">@L.Resource("WorldModOrder_Export")</button>
+        </div>
+    </header>
     <p id="mod-order-help">@L.Resource("WorldModOrder_Help")</p>
-    <ol class="mod-order-list" role="list" aria-describedby="mod-order-help" @ref="_list">
+    <p id="mod-order-selection" class="mod-order-selection">
+        @L.Resource("WorldModOrder_SelectHelp")
+        @if (_selected.Count > 0)
+        {
+            <strong>@L.Resource("WorldModOrder_Selected", _selected.Count)</strong>
+        }
+    </p>
+    <ol class="mod-order-list" role="list" aria-describedby="mod-order-help mod-order-selection" @ref="_list">
         @for (var i = 0; i < Session.ModLoadOrder.Count; i++)
         {
             var id = Session.ModLoadOrder[i];
             var idText = id.ToString(CultureInfo.InvariantCulture);
             var position = (i + 1).ToString(CultureInfo.InvariantCulture);
-            var name = _names.GetValueOrDefault(id);
-            <li @key="id" class="mod-order-row" data-mod-id="@idText">
+            var fallback = $"mod.io #{idText}";
+            var name = _names.GetValueOrDefault(id) ?? fallback;
+            var selected = _selected.Contains(id);
+            <li @key="id" class="mod-order-row" data-mod-id="@idText" data-selected="@(selected ? "true" : null)"
+                @onclick="e => Select(id, e.ShiftKey, e.CtrlKey || e.MetaKey)">
+                <input class="mod-order-check" type="checkbox" checked="@selected" disabled="@Busy"
+                       aria-label="@L.Resource("WorldModOrder_Select", name)"
+                       @onclick:stopPropagation @onchange="_ => Select(id, false, true)" />
                 <span class="mod-order-grip" draggable="@(!Busy ? "true" : "false")" aria-hidden="true"></span>
                 <input class="mod-order-position" type="number" min="1" max="@Session.ModLoadOrder.Count" step="1"
-                       aria-label="@L.Resource("WorldModOrder_Position", name ?? $"mod.io #{idText}")"
-                       disabled="@Busy" @bind:get="position" @bind:set="value => SetPosition(id, value)" />
+                       aria-label="@L.Resource("WorldModOrder_Position", name)" disabled="@Busy"
+                       @onclick:stopPropagation @bind:get="position" @bind:set="value => SetPosition(id, value)" />
                 <span class="mod-order-name" draggable="@(!Busy ? "true" : "false")">
-                    @if (name is not null && name != $"mod.io #{idText}")
+                    <strong>@name</strong>
+                    @if (name != fallback)
                     {
-                        <strong>@name</strong>
-                        <small>mod.io #@idText</small>
-                    }
-                    else
-                    {
-                        <strong>mod.io #@idText</strong>
+                        <small>@fallback</small>
                     }
                 </span>
             </li>
@@ -42,18 +61,26 @@
     [Parameter, EditorRequired] public WorldSaveSession Session { get; set; } = null!;
 
     private IReadOnlyDictionary<long, string> _names = new Dictionary<long, string>();
+    private readonly HashSet<long> _selected = [];
+    private long? _selectionAnchor;
     private ElementReference _list;
     private DotNetObjectReference<WorldModOrderTab>? _receiver;
     private string? _announcement;
+    private bool _namesReady;
+    private bool _transferring;
     private bool _disposed;
-    private bool Busy => Workspace.BusyOperation is not null;
+    private bool Busy => _transferring || Workspace.BusyOperation is not null;
+    private bool IsCurrent => !_disposed && ReferenceEquals(Workspace.Current?.WorldSession, Session);
 
     protected override async Task OnInitializedAsync()
     {
-        if (OperatingSystem.IsBrowser()) return;
-        _names = await Task.Run(() => ModIoInstallLocator.FindInstalled()
-            .Where(mod => mod.ModIoId.HasValue)
-            .ToDictionary(mod => mod.ModIoId!.Value, mod => mod.DisplayName));
+        if (!OperatingSystem.IsBrowser())
+        {
+            _names = await Task.Run(() => ModIoInstallLocator.FindInstalled()
+                .Where(mod => mod.ModIoId.HasValue)
+                .ToDictionary(mod => mod.ModIoId!.Value, mod => mod.DisplayName));
+        }
+        _namesReady = true;
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -73,34 +100,119 @@
         }
     }
 
-    [JSInvokable]
-    public void DropMod(string sourceId, string targetId, bool after)
+    private void Select(long id, bool range, bool toggle)
     {
-        if (!long.TryParse(sourceId, NumberStyles.None, CultureInfo.InvariantCulture, out var modId)
-            || !long.TryParse(targetId, NumberStyles.None, CultureInfo.InvariantCulture, out var target)
-            || modId == target) return;
+        if (Busy || !IsCurrent) return;
+        if (range && _selectionAnchor is { } anchor)
+        {
+            var order = Session.ModLoadOrder.ToList();
+            var start = order.IndexOf(anchor);
+            var end = order.IndexOf(id);
+            if (!toggle) _selected.Clear();
+            for (var i = Math.Min(start, end); i <= Math.Max(start, end); i++)
+                _selected.Add(order[i]);
+            return;
+        }
 
-        var order = Session.ModLoadOrder.ToList();
-        var from = order.IndexOf(modId);
-        var to = order.IndexOf(target);
-        if (from < 0 || to < 0) return;
-        var position = to + (after ? 1 : 0) - (from < to ? 1 : 0);
-        Move(modId, position);
+        _selectionAnchor = id;
+        if (!toggle) _selected.Clear();
+        if (!_selected.Add(id)) _selected.Remove(id);
     }
+
+    [JSInvokable]
+    public void DropMods(string[] sourceIds, string targetId, bool after)
+    {
+        if (Busy || !IsCurrent || !TryReadId(targetId, out var target)) return;
+        var selected = new HashSet<long>();
+        foreach (var sourceId in sourceIds)
+        {
+            if (!TryReadId(sourceId, out var source) || !selected.Add(source)) return;
+        }
+
+        var order = WorldModLoadOrder.MoveGroup(Session.ModLoadOrder, selected, target, after);
+        if (order is null || !Session.StageModLoadOrder(order)) return;
+        if (selected.Count == 1)
+        {
+            var id = selected.Single();
+            _announcement = L.Resource("WorldModOrder_Moved", NameFor(id), order.ToList().IndexOf(id) + 1);
+        }
+        else _announcement = L.Resource("WorldModOrder_GroupMoved", selected.Count);
+        Workspace.NotifyEdited();
+    }
+
+    private static bool TryReadId(string text, out long id)
+        => long.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out id);
+
+    private string NameFor(long id) => _names.GetValueOrDefault(id) ?? $"mod.io #{id.ToString(CultureInfo.InvariantCulture)}";
 
     private void SetPosition(long id, string? value)
     {
-        if (int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var position))
-            Move(id, Math.Clamp(position, 1, Session.ModLoadOrder.Count) - 1);
+        if (Busy || !IsCurrent || !int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var position)) return;
+        position = Math.Clamp(position, 1, Session.ModLoadOrder.Count);
+        if (!Session.MoveModTo(id, position - 1)) return;
+        _announcement = L.Resource("WorldModOrder_Moved", NameFor(id), position);
+        Workspace.NotifyEdited();
     }
 
-    private void Move(long id, int position)
+    private async Task ImportAsync()
     {
-        if (_disposed || Busy || !ReferenceEquals(Workspace.Current?.WorldSession, Session)
-            || !Session.MoveModTo(id, position)) return;
-        var name = _names.GetValueOrDefault(id) ?? $"mod.io #{id.ToString(CultureInfo.InvariantCulture)}";
-        _announcement = L.Resource("WorldModOrder_Moved", name, position + 1);
-        Workspace.NotifyEdited();
+        if (Busy || !IsCurrent) return;
+        _transferring = true;
+        try
+        {
+            var file = await FilePicker.PickFileAsync(new()
+            {
+                Title = L.Resource("WorldModOrder_Import"),
+                FileTypes = [new(L.Resource("WorldModOrder_TextFile"), [".txt"])],
+            });
+            if (file is null) return;
+            await using var stream = await file.OpenReadAsync(CancellationToken.None);
+            var buffer = new byte[512 * 1024 + 1];
+            var length = await stream.ReadAtLeastAsync(buffer, buffer.Length, throwOnEndOfStream: false);
+            if (length == buffer.Length)
+            {
+                Toasts.Show(L.Resource("WorldModOrder_ImportTooLarge"), ToastKind.Error);
+                return;
+            }
+            using var reader = new StreamReader(new MemoryStream(buffer, 0, length, writable: false));
+            var order = WorldModLoadOrder.Parse(await reader.ReadToEndAsync());
+            if (!IsCurrent || Workspace.BusyOperation is not null) return;
+            if (order is null)
+                Toasts.Show(L.Resource("WorldModOrder_ImportInvalid"), ToastKind.Error);
+            else if (!WorldModLoadOrder.HasSameMods(Session.ModLoadOrder, order))
+                Toasts.Show(L.Resource("WorldModOrder_ImportMismatch"), ToastKind.Error);
+            else if (Session.StageModLoadOrder(order))
+            {
+                Toasts.Show(L.Resource("WorldModOrder_Imported"), ToastKind.Success);
+                Workspace.NotifyEdited();
+            }
+            else
+                Toasts.Show(L.Resource("WorldModOrder_ImportUnchanged"), ToastKind.Success);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or JSException)
+        {
+            Toasts.Show(Errors.Present(ex, L.Resource("WorldModOrder_ImportFailed"), L.Resource("PlayerUi_CheckFileReadable")), ToastKind.Error);
+        }
+        finally { _transferring = false; }
+    }
+
+    private async Task ExportAsync()
+    {
+        if (Busy || !IsCurrent) return;
+        _transferring = true;
+        try
+        {
+            var text = WorldModLoadOrder.Format(Session.ModLoadOrder, _names);
+            await Exporter.ExportAsync("mod-load-order.txt", Encoding.UTF8.GetBytes(text));
+            Toasts.Show(L.Resource("WorldModOrder_Exported"), ToastKind.Success);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or JSException)
+        {
+            var message = L.Resource("WorldModOrder_ExportFailed");
+            Errors.Record(ex, message);
+            Toasts.Show(message, ToastKind.Error);
+        }
+        finally { _transferring = false; }
     }
 
     public ValueTask DisposeAsync()

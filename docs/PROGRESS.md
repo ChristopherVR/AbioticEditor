@@ -1,5 +1,15 @@
 # Abiotic Editor - Session history
 
+## Move groups of mods and share load orders (2026-12-03)
+
+- Shift-click selects a range. Ctrl-click, Cmd-click, and the checkboxes select individual mods.
+  Dragging a selected mod moves the group in its current relative order.
+- Export writes the displayed order as a text file with one mod.io ID per line and a name when
+  available. Import stages an order only when the file lists exactly the world's enabled mods.
+- Verified a group move across a 60-mod list in the desktop host, including the saved order
+  and backup bytes. The packaged browser app exported and imported the same 60 mods and
+  rejected invalid or mismatched files. All 38 focused tests passed.
+
 ## Drag and drop a world's mod load order (2026-12-02)
 
 - **Mod load order** opens from the region's mod notice or the world metadata tabs. Drag a mod

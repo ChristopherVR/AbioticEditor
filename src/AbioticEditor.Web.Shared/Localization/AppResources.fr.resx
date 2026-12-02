@@ -3678,8 +3678,23 @@ Rien n'est écrit tant que vous n'appuyez pas sur ENREGISTRER, et ANNULER le dé
     <value>Ordre de chargement des mods</value>
   </data>
   <data name="WorldModOrder_Help" xml:space="preserve">
-    <value>Faites glisser un mod vers une autre position ou saisissez son numéro, puis sélectionnez Enregistrer. Le premier mod de la liste est chargé en premier. Le jeu peut ajuster l’ordre selon les dépendances des mods.</value>
+    <value>Faites glisser les mods sélectionnés ensemble ou saisissez un numéro de position pour déplacer un seul mod. Sélectionnez Enregistrer pour appliquer l’ordre. Le jeu peut l’ajuster selon les dépendances.</value>
   </data>
+  <data name="WorldModOrder_SelectHelp" xml:space="preserve"><value>Maj-clic sélectionne une plage. Ctrl-clic (Cmd sur Mac) ou les cases permettent de sélectionner les mods un par un.</value></data>
+  <data name="WorldModOrder_Selected" xml:space="preserve"><value>Sélectionnés ({0})</value></data>
+  <data name="WorldModOrder_Select" xml:space="preserve"><value>Sélectionner {0}</value></data>
+  <data name="WorldModOrder_GroupMoved" xml:space="preserve"><value>Sélection déplacée ({0}).</value></data>
+  <data name="WorldModOrder_Import" xml:space="preserve"><value>Importer l’ordre de chargement</value></data>
+  <data name="WorldModOrder_Export" xml:space="preserve"><value>Exporter l’ordre de chargement</value></data>
+  <data name="WorldModOrder_TextFile" xml:space="preserve"><value>Fichier texte</value></data>
+  <data name="WorldModOrder_ImportInvalid" xml:space="preserve"><value>Le fichier contient un identifiant mod.io invalide ou en double. Saisissez un identifiant par ligne. Le nom après la tabulation est facultatif.</value></data>
+  <data name="WorldModOrder_ImportMismatch" xml:space="preserve"><value>Utilisez un fichier contenant exactement les mêmes mods activés que ce monde.</value></data>
+  <data name="WorldModOrder_Imported" xml:space="preserve"><value>Ordre de chargement importé. Sélectionnez Enregistrer pour l’appliquer.</value></data>
+  <data name="WorldModOrder_ImportUnchanged" xml:space="preserve"><value>Le fichier correspond déjà à l’ordre de chargement actuel.</value></data>
+  <data name="WorldModOrder_ImportTooLarge" xml:space="preserve"><value>Le fichier dépasse 512 Ko.</value></data>
+  <data name="WorldModOrder_ImportFailed" xml:space="preserve"><value>Impossible d’importer l’ordre de chargement.</value></data>
+  <data name="WorldModOrder_ExportFailed" xml:space="preserve"><value>Impossible d’exporter l’ordre de chargement.</value></data>
+  <data name="WorldModOrder_Exported" xml:space="preserve"><value>Ordre de chargement exporté.</value></data>
   <data name="WorldModOrder_Position" xml:space="preserve">
     <value>Position de chargement de {0}</value>
   </data>

@@ -1,6 +1,6 @@
-// Keep drag feedback in the browser and send a single move to the editor on drop.
+// Keep drag feedback in the browser and send the group to the editor on drop.
 export function attach(list, receiver) {
-	let source;
+	let draggedRows = [];
 	let marker;
 
 	function clearMarker() {
@@ -10,8 +10,8 @@ export function attach(list, receiver) {
 
 	function endDrag() {
 		clearMarker();
-		source?.classList.remove('dragging');
-		source = undefined;
+		for (const row of draggedRows) row.classList.remove('dragging');
+		draggedRows = [];
 	}
 
 	function isAfter(event, row) {
@@ -22,20 +22,24 @@ export function attach(list, receiver) {
 	list.addEventListener('dragstart', event => {
 		const handle = event.target.closest('[draggable="true"]');
 		if (!handle) return;
-		source = handle.closest('[data-mod-id]');
+		const source = handle.closest('[data-mod-id]');
+		draggedRows = source.dataset.selected === 'true'
+			? Array.from(list.querySelectorAll('[data-selected="true"]'))
+			: [source];
 		event.dataTransfer.effectAllowed = 'move';
 		event.dataTransfer.setData('text/plain', source.dataset.modId);
 		event.dataTransfer.setDragImage(source, event.clientX - source.getBoundingClientRect().left, 16);
-		source.classList.add('dragging');
+		for (const row of draggedRows) row.classList.add('dragging');
 	});
 
 	list.addEventListener('dragover', event => {
-		if (!source) return;
+		if (!draggedRows.length) return;
 		event.preventDefault();
-		event.dataTransfer.dropEffect = 'move';
 		clearMarker();
 		const target = event.target.closest('[data-mod-id]');
-		if (target && target !== source) {
+		const canDrop = target && !draggedRows.includes(target);
+		event.dataTransfer.dropEffect = canDrop ? 'move' : 'none';
+		if (canDrop) {
 			marker = target;
 			marker.classList.add(isAfter(event, target) ? 'drop-after' : 'drop-before');
 		}
@@ -46,11 +50,12 @@ export function attach(list, receiver) {
 	});
 
 	list.addEventListener('drop', event => {
-		if (!source) return;
+		if (!draggedRows.length) return;
 		event.preventDefault();
 		const target = event.target.closest('[data-mod-id]');
-		if (target && target !== source) {
-			receiver.invokeMethodAsync('DropMod', source.dataset.modId, target.dataset.modId, isAfter(event, target))
+		if (target && !draggedRows.includes(target)) {
+			const ids = draggedRows.map(row => row.dataset.modId);
+			receiver.invokeMethodAsync('DropMods', ids, target.dataset.modId, isAfter(event, target))
 				.catch(error => { if (list.isConnected) console.error(error); });
 		}
 		endDrag();

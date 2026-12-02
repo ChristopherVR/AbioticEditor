@@ -13,7 +13,7 @@ public static partial class WorldSaveWriter
     public static void ApplyModLoadOrder(WorldSaveData data, IReadOnlyList<long> order)
     {
         if (ModOrderProperty(data) is not { Value: long[] existing } property
-            || !existing.Order().SequenceEqual(order.Order()))
+            || !WorldModLoadOrder.HasSameMods(existing, order))
         {
             throw new InvalidOperationException("A mod load order must contain exactly the mods enabled for this world.");
         }
