@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [2.37.0] - 2026-12-02
+
+### Features
+- Reorder world mods with drag and drop
+
+
 ## [2.36.2] - 2026-11-20
 
 ### Bug Fixes
