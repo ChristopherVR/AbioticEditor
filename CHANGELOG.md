@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [2.38.0] - 2026-12-02
+
+### Features
+- Move mod groups and share load orders
+
+
 ## [2.37.0] - 2026-12-02
 
 ### Features
