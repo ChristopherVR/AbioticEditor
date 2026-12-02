@@ -9,10 +9,14 @@
    kept exactly as they are. Silent for an unmodded world with no mods loaded, and in the browser
    build, which cannot see the player's mods at all. When installed mods the world uses are
    switched off, it asks once per world whether to switch them on. *@
-@if (_usage is { } usage && (usage.WorldMods.Count > 0 || usage.ExtraLoaded.Count > 0))
+@if (Show && _usage is { } usage && (usage.WorldMods.Count > 0 || usage.ExtraLoaded.Count > 0))
 {
     <section class="save-modded-notice world-mods-notice" role="status">
         <strong>@Languages.Resource("WorldMods_Title")</strong>
+        @if (OnOpenLoadOrder.HasDelegate && usage.WorldMods.Count > 1)
+        {
+            <button type="button" class="wt-btn" @onclick="OnOpenLoadOrder">@Languages.Resource("WorldModOrder_Title")</button>
+        }
         @if (usage.Matches)
         {
             <p>@Languages.Resource("WorldMods_Matches", usage.WorldMods.Count)</p>
@@ -51,6 +55,8 @@
 
     /// <summary>The open player save; the world it lives in lists the mods.</summary>
     [Parameter] public PlayerSaveSession? Player { get; set; }
+    [Parameter] public bool Show { get; set; } = true;
+    [Parameter] public EventCallback OnOpenLoadOrder { get; set; }
 
     private object? _read;
     private IReadOnlyList<long> _ids = [];

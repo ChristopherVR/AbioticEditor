@@ -1,0 +1,112 @@
+@namespace AbioticEditor.Web.Components.World
+@using System.Globalization
+@using AbioticEditor.Core.Assets
+@using Microsoft.JSInterop
+@inject SaveWorkspaceSessionService Workspace
+@inject IJSRuntime Js
+@implements IAsyncDisposable
+
+<section class="mod-order editor-card" aria-labelledby="mod-order-heading">
+    <h2 id="mod-order-heading">@L.Resource("WorldModOrder_Title")</h2>
+    <p id="mod-order-help">@L.Resource("WorldModOrder_Help")</p>
+    <ol class="mod-order-list" role="list" aria-describedby="mod-order-help" @ref="_list">
+        @for (var i = 0; i < Session.ModLoadOrder.Count; i++)
+        {
+            var id = Session.ModLoadOrder[i];
+            var idText = id.ToString(CultureInfo.InvariantCulture);
+            var position = (i + 1).ToString(CultureInfo.InvariantCulture);
+            var name = _names.GetValueOrDefault(id);
+            <li @key="id" class="mod-order-row" data-mod-id="@idText">
+                <span class="mod-order-grip" draggable="@(!Busy ? "true" : "false")" aria-hidden="true"></span>
+                <input class="mod-order-position" type="number" min="1" max="@Session.ModLoadOrder.Count" step="1"
+                       aria-label="@L.Resource("WorldModOrder_Position", name ?? $"mod.io #{idText}")"
+                       disabled="@Busy" @bind:get="position" @bind:set="value => SetPosition(id, value)" />
+                <span class="mod-order-name" draggable="@(!Busy ? "true" : "false")">
+                    @if (name is not null && name != $"mod.io #{idText}")
+                    {
+                        <strong>@name</strong>
+                        <small>mod.io #@idText</small>
+                    }
+                    else
+                    {
+                        <strong>mod.io #@idText</strong>
+                    }
+                </span>
+            </li>
+        }
+    </ol>
+    <p class="visually-hidden" role="status">@_announcement</p>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public WorldSaveSession Session { get; set; } = null!;
+
+    private IReadOnlyDictionary<long, string> _names = new Dictionary<long, string>();
+    private ElementReference _list;
+    private DotNetObjectReference<WorldModOrderTab>? _receiver;
+    private string? _announcement;
+    private bool _disposed;
+    private bool Busy => Workspace.BusyOperation is not null;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (OperatingSystem.IsBrowser()) return;
+        _names = await Task.Run(() => ModIoInstallLocator.FindInstalled()
+            .Where(mod => mod.ModIoId.HasValue)
+            .ToDictionary(mod => mod.ModIoId!.Value, mod => mod.DisplayName));
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            await using var module = await Js.InvokeAsync<IJSObjectReference>("import", "./_content/AbioticEditor.Web.Shared/world-mod-order.js");
+            if (_disposed) return;
+            _receiver = DotNetObjectReference.Create(this);
+            await module.InvokeVoidAsync("attach", _list, _receiver);
+        }
+        catch (JSDisconnectedException) { }
+        catch (JSException ex)
+        {
+            AbioticEditor.Core.Diagnostics.EditorLog.Warn("Mods", "Could not enable drag and drop for the world mod list.", ex);
+        }
+    }
+
+    [JSInvokable]
+    public void DropMod(string sourceId, string targetId, bool after)
+    {
+        if (!long.TryParse(sourceId, NumberStyles.None, CultureInfo.InvariantCulture, out var modId)
+            || !long.TryParse(targetId, NumberStyles.None, CultureInfo.InvariantCulture, out var target)
+            || modId == target) return;
+
+        var order = Session.ModLoadOrder.ToList();
+        var from = order.IndexOf(modId);
+        var to = order.IndexOf(target);
+        if (from < 0 || to < 0) return;
+        var position = to + (after ? 1 : 0) - (from < to ? 1 : 0);
+        Move(modId, position);
+    }
+
+    private void SetPosition(long id, string? value)
+    {
+        if (int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var position))
+            Move(id, Math.Clamp(position, 1, Session.ModLoadOrder.Count) - 1);
+    }
+
+    private void Move(long id, int position)
+    {
+        if (_disposed || Busy || !ReferenceEquals(Workspace.Current?.WorldSession, Session)
+            || !Session.MoveModTo(id, position)) return;
+        var name = _names.GetValueOrDefault(id) ?? $"mod.io #{id.ToString(CultureInfo.InvariantCulture)}";
+        _announcement = L.Resource("WorldModOrder_Moved", name, position + 1);
+        Workspace.NotifyEdited();
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        _disposed = true;
+        _receiver?.Dispose();
+        return ValueTask.CompletedTask;
+    }
+}

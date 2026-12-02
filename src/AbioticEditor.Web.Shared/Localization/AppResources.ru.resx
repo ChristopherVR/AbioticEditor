@@ -3674,6 +3674,18 @@
   <data name="RecipeGuide_MaterialSources" xml:space="preserve"><value>Источники</value></data>
   <data name="RecipeGuide_MaterialCoverage" xml:space="preserve"><value>Здесь показаны известные варианты переработки, торговли и рыбалки. Другие места добычи и появления врагов не указаны.</value></data>
   <data name="RecipeGuide_AlreadyLearned" xml:space="preserve"><value>Этот игрок уже изучил рецепт.</value></data>
+  <data name="WorldModOrder_Title" xml:space="preserve">
+    <value>Порядок загрузки модов</value>
+  </data>
+  <data name="WorldModOrder_Help" xml:space="preserve">
+    <value>Перетащите мод на новое место или введите номер позиции, затем нажмите «Сохранить». Первым загружается мод в начале списка. Игра может изменить порядок с учётом зависимостей модов.</value>
+  </data>
+  <data name="WorldModOrder_Position" xml:space="preserve">
+    <value>Позиция загрузки для {0}</value>
+  </data>
+  <data name="WorldModOrder_Moved" xml:space="preserve">
+    <value>Мод {0} перемещён на позицию {1}.</value>
+  </data>
   <data name="WorldMods_Title" xml:space="preserve">
     <value>Моды в этом мире</value>
   </data>

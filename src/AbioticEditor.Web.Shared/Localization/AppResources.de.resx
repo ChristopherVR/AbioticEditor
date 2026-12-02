@@ -3674,6 +3674,18 @@ Es wird nichts geschrieben, bis Sie SPEICHERN drücken, und ZURÜCKSETZEN macht 
   <data name="RecipeGuide_MaterialSources" xml:space="preserve"><value>Quellen</value></data>
   <data name="RecipeGuide_MaterialCoverage" xml:space="preserve"><value>Quellen zeigt bekannte Möglichkeiten durch Zerlegen, Handel und Angeln. Andere Beute und Fundorte von Gegnern sind hier nicht erfasst.</value></data>
   <data name="RecipeGuide_AlreadyLearned" xml:space="preserve"><value>Von diesem Spieler bereits gelernt.</value></data>
+  <data name="WorldModOrder_Title" xml:space="preserve">
+    <value>Mod-Ladereihenfolge</value>
+  </data>
+  <data name="WorldModOrder_Help" xml:space="preserve">
+    <value>Ziehe einen Mod an eine neue Position oder gib seine Positionsnummer ein und wähle dann Speichern. Der oberste Mod wird zuerst geladen. Das Spiel kann die Reihenfolge wegen Mod-Abhängigkeiten ändern.</value>
+  </data>
+  <data name="WorldModOrder_Position" xml:space="preserve">
+    <value>Ladeposition für {0}</value>
+  </data>
+  <data name="WorldModOrder_Moved" xml:space="preserve">
+    <value>{0} wurde an Position {1} verschoben.</value>
+  </data>
   <data name="WorldMods_Title" xml:space="preserve">
     <value>Mods in dieser Welt</value>
   </data>

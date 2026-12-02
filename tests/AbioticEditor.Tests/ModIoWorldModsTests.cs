@@ -2,6 +2,7 @@ using System.Text.Json;
 using AbioticEditor.Core.Assets;
 using AbioticEditor.Core.Items;
 using AbioticEditor.Core.WorldSaves;
+using AbioticEditor.Web.Models;
 using UeSaveGame;
 using UeSaveGame.PropertyTypes;
 using Xunit.Abstractions;
@@ -103,13 +104,7 @@ public sealed class ModIoWorldModsTests : IDisposable
         Assert.Empty(WorldSaveReader.ReadFromSave(save).LastUsedModIds);
 
         // The game writes LastUsedModIds as a plain Int64 array on AbioticWorldMetadataSave.
-        var name = new FString("LastUsedModIds");
-        var element = new FPropertyTypeName(new FString(nameof(Int64Property)));
-        var type = new FPropertyTypeName(new FString(nameof(ArrayProperty)), [element]);
-        save.Properties!.Add(new FPropertyTag(name, type, EPropertyTagFlags.None)
-        {
-            Property = new ArrayProperty(name, element) { Value = new long[] { 6368513, 6486047, 6368513 } },
-        });
+        AddModIds(save, 6368513, 6486047, 6368513);
         using var written = new MemoryStream();
         save.WriteTo(written);
 
@@ -117,6 +112,64 @@ public sealed class ModIoWorldModsTests : IDisposable
         Assert.Equal([6368513L, 6486047L], WorldSaveReader.ReadLastUsedModIds(written));
         written.Position = 0;
         Assert.Equal([6368513L, 6486047L], WorldSaveReader.ReadFromStream(written).LastUsedModIds);
+    }
+
+    [Fact]
+    public async Task Mod_load_order_stages_reverts_and_preserves_the_original_backup()
+    {
+        Directory.CreateDirectory(_root);
+        var path = Path.Combine(_root, "WorldSave_MetaData.sav");
+        using (var original = File.OpenRead(CommunityUpdateFiveTests.Fixture("WorldSave_MetaData.sav")))
+        {
+            var save = SaveGame.LoadFrom(original);
+            AddModIds(save, 6368513, 6486047, 9_007_199_254_740_993);
+            using var fixture = File.Create(path);
+            save.WriteTo(fixture);
+        }
+        var before = File.ReadAllBytes(path);
+        var world = new WorldSaveSession(WorldSaveReader.ReadFromFile(path), path);
+        var initial = new long[] { 6368513, 6486047, 9_007_199_254_740_993 };
+        var reordered = new long[] { 9_007_199_254_740_993, 6368513, 6486047 };
+
+        Assert.True(world.CanReorderMods);
+        Assert.False(world.MoveModTo(42, 1));
+        Assert.False(world.MoveModTo(initial[0], 3));
+        Assert.True(world.MoveModTo(initial[2], 0));
+        Assert.True(world.IsDirty);
+        Assert.Equal(reordered, world.ModLoadOrder);
+        Assert.Equal(before, File.ReadAllBytes(path));
+
+        Assert.True(world.MoveModTo(initial[2], 2));
+        Assert.False(world.IsDirty);
+        Assert.True(world.MoveModTo(initial[2], 0));
+        world.Revert();
+        Assert.Equal(initial, world.ModLoadOrder);
+        Assert.False(world.IsDirty);
+
+        Assert.True(world.MoveModTo(initial[2], 0));
+        await world.SaveAsync();
+        Assert.False(world.IsDirty);
+        Assert.Equal(reordered, await world.WorldModIdsAsync());
+        Assert.Equal(reordered, WorldSaveReader.ReadFromFile(path).LastUsedModIds);
+        Assert.Equal(before, File.ReadAllBytes(path + ".bak"));
+
+        var roundTrip = WorldSaveReader.ReadFromFile(path);
+        Assert.Throws<InvalidOperationException>(() => WorldSaveWriter.ApplyModLoadOrder(roundTrip, [42, 6368513, 6486047]));
+        WorldSaveWriter.ApplyModLoadOrder(roundTrip, initial);
+        using var restored = new MemoryStream();
+        roundTrip.Raw.WriteTo(restored);
+        Assert.Equal(before, restored.ToArray());
+    }
+
+    private static void AddModIds(SaveGame save, params long[] ids)
+    {
+        var name = new FString("LastUsedModIds");
+        var element = new FPropertyTypeName(new FString(nameof(Int64Property)));
+        var type = new FPropertyTypeName(new FString(nameof(ArrayProperty)), [element]);
+        save.Properties!.Add(new FPropertyTag(name, type, EPropertyTagFlags.None)
+        {
+            Property = new ArrayProperty(name, element) { Value = ids },
+        });
     }
 
     /// <summary>
