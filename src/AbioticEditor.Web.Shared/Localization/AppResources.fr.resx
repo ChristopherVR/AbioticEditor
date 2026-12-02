@@ -3674,6 +3674,18 @@ Rien n'est écrit tant que vous n'appuyez pas sur ENREGISTRER, et ANNULER le dé
   <data name="RecipeGuide_MaterialSources" xml:space="preserve"><value>Sources</value></data>
   <data name="RecipeGuide_MaterialCoverage" xml:space="preserve"><value>Sources indique les possibilités connues de récupération, de commerce et de pêche. Les autres butins et lieux des ennemis ne sont pas répertoriés ici.</value></data>
   <data name="RecipeGuide_AlreadyLearned" xml:space="preserve"><value>Déjà apprise par ce personnage.</value></data>
+  <data name="WorldModOrder_Title" xml:space="preserve">
+    <value>Ordre de chargement des mods</value>
+  </data>
+  <data name="WorldModOrder_Help" xml:space="preserve">
+    <value>Faites glisser un mod vers une autre position ou saisissez son numéro, puis sélectionnez Enregistrer. Le premier mod de la liste est chargé en premier. Le jeu peut ajuster l’ordre selon les dépendances des mods.</value>
+  </data>
+  <data name="WorldModOrder_Position" xml:space="preserve">
+    <value>Position de chargement de {0}</value>
+  </data>
+  <data name="WorldModOrder_Moved" xml:space="preserve">
+    <value>{0} a été déplacé à la position {1}.</value>
+  </data>
   <data name="WorldMods_Title" xml:space="preserve">
     <value>Mods de ce monde</value>
   </data>

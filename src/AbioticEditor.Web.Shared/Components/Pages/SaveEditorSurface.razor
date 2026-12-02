@@ -35,7 +35,9 @@
             @if (workspace.WorldSession is { } scannedWorld)
             {
                 <ModdedContentNotice World="@scannedWorld" />
-                <WorldModsNotice World="@scannedWorld" />
+                <WorldModsNotice World="@scannedWorld" Show="@(_worldTab != ModOrderTab || !scannedWorld.CanReorderMods)"
+                                 OnOpenLoadOrder="@(!scannedWorld.IsMetadataSave && workspace.Saves.Any(save => save.Kind == SaveDocumentKind.WorldMetadata)
+                                     ? EventCallback.Factory.Create(this, () => OpenWorldTab($"WorldSave_MetaData.sav|{ModOrderTab}")) : default)" />
             }
             @if (workspace.PlayerSession is { } player)
             {
@@ -110,6 +112,7 @@
                 else if (_worldTab == "story") { <WorldStoryTab Title="@workspace.SelectedSave!.Name" Session="@world" Flags="@world" OnError="WorldError" /> }
                 else if (_worldTab == "traders") { <WorldTradersTab Title="@workspace.SelectedSave!.Name" Session="@world" OnError="WorldError" /> }
                 else if (_worldTab == "containment") { <WorldContainmentTab Title="@workspace.SelectedSave!.Name" Session="@world" FileSession="@world" OnError="WorldError" /> }
+                else if (_worldTab == ModOrderTab) { <WorldModOrderTab Session="@world" /> }
                 else if (_worldTab == FeatureTabPrefix + WorldEntitlementsTab.EntitlementsFeatureId) { <WorldEntitlementsTab Title="@workspace.SelectedSave!.Name" Session="@world" OnError="WorldError" /> }
                 else if (_worldTab == FeatureTabPrefix + "chemistry-benches") { <LiveChemistryBenchTab Session="@ChemistrySession(world)" OnChanged="ChemistryChanged" /> }
                 else if (_worldTab.StartsWith(FeatureTabPrefix, StringComparison.Ordinal)) { <WorldFeaturesTab Title="@workspace.SelectedSave!.Name" Session="@world" FeatureId="@_worldTab[FeatureTabPrefix.Length..]" OnError="WorldError" OnOpenLink="OpenVehicleContainer" /> }
@@ -135,6 +138,7 @@
     // metadata save never shows region tabs. Feature tabs only appear when that feature's
     // map is actually present in this save, so smaller regions show fewer tabs.
     private const string FeatureTabPrefix = "feature:";
+    private const string ModOrderTab = "mods";
     private WorldSaveSession? _tabSession;
     private WorldSaveSession? _chemistryWorld;
     private OfflineChemistryBenchSession? _chemistrySession;
@@ -237,6 +241,7 @@
             Add("traders", "WorldEditor_TabTraders");
             Add("containment", "WorldEditor_TabContainment");
         }
+        if (world.CanReorderMods) Add(ModOrderTab, "WorldModOrder_Title");
         foreach (var feature in world.MapFeatureTabs
             .Where(feature => !string.Equals(feature.Id, "vehicles", StringComparison.OrdinalIgnoreCase))
             .OrderBy(feature => feature.DisplayName, StringComparer.Ordinal))

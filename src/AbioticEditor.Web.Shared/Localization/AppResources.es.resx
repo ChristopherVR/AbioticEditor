@@ -3675,6 +3675,18 @@ No se escribe nada hasta que pulses GUARDAR, y REVERTIR lo deshace antes de eso.
   <data name="RecipeGuide_MaterialSources" xml:space="preserve"><value>Fuentes</value></data>
   <data name="RecipeGuide_MaterialCoverage" xml:space="preserve"><value>Fuentes muestra las opciones conocidas de reciclaje, comercio y pesca. Aquí no se indican otras ubicaciones de botín o enemigos.</value></data>
   <data name="RecipeGuide_AlreadyLearned" xml:space="preserve"><value>Este jugador ya la ha aprendido.</value></data>
+  <data name="WorldModOrder_Title" xml:space="preserve">
+    <value>Orden de carga de mods</value>
+  </data>
+  <data name="WorldModOrder_Help" xml:space="preserve">
+    <value>Arrastra un mod a otra posición o escribe su número de posición y selecciona Guardar. El primer mod de la lista se carga primero. El juego puede ajustar el orden según las dependencias de los mods.</value>
+  </data>
+  <data name="WorldModOrder_Position" xml:space="preserve">
+    <value>Posición de carga de {0}</value>
+  </data>
+  <data name="WorldModOrder_Moved" xml:space="preserve">
+    <value>{0} se movió a la posición {1}.</value>
+  </data>
   <data name="WorldMods_Title" xml:space="preserve">
     <value>Mods de este mundo</value>
   </data>

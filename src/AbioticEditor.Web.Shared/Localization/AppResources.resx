@@ -5071,6 +5071,18 @@ Nothing is written until you press SAVE, and REVERT undoes it before then.</valu
   <data name="PlayerQuests_SaveHelp" xml:space="preserve"><value>Tracking is saved with this character when you select Save. Quest progress follows the world story flags.</value></data>
   <data name="PlayerQuests_Main" xml:space="preserve"><value>Main story</value></data>
   <data name="GameDataSettings_OfficialModsHint" xml:space="preserve"><value>Choose which installed mods supply editor data. mod.io mods follow the game's own on/off setting until you change them here. An open world lists its own mods, with a button to match them. These switches never change the game.</value></data>
+  <data name="WorldModOrder_Title" xml:space="preserve">
+    <value>Mod load order</value>
+  </data>
+  <data name="WorldModOrder_Help" xml:space="preserve">
+    <value>Drag a mod to a new position or enter its position number, then select Save. The list starts with the first mod to load. The game may adjust the order for mod dependencies.</value>
+  </data>
+  <data name="WorldModOrder_Position" xml:space="preserve">
+    <value>Load position for {0}</value>
+  </data>
+  <data name="WorldModOrder_Moved" xml:space="preserve">
+    <value>Moved {0} to position {1}.</value>
+  </data>
   <data name="WorldMods_Title" xml:space="preserve">
     <value>Mods in this world</value>
   </data>

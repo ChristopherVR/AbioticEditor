@@ -1,5 +1,14 @@
 # Abiotic Editor - Session history
 
+## Drag and drop a world's mod load order (2026-12-02)
+
+- **Mod load order** opens from the region's mod notice or the world metadata tabs. Drag a mod
+  or enter its position number. Save updates the same ordered list of mod.io IDs that the game's
+  world Mods screen writes to `WorldSave_MetaData.sav` and keeps a `.bak`. Revert restores the
+  saved order. The game resolves mod dependencies when it loads the world.
+- Verified in the desktop host with a 60-mod fixture, including edge scrolling, Save, Revert,
+  and reopening the world. The 30 focused mod and save-format tests passed.
+
 ## Base moving: area picker and the placement bar off-screen (2026-11-17)
 
 Player feedback: in the "choose where the base goes" view the bar could not be reached (no way to

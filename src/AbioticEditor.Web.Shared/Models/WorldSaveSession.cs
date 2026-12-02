@@ -45,6 +45,8 @@ public sealed partial class WorldSaveSession : IWorldDoorsSession, IWorldContain
     private int? _originalDayDiscovered;
     private Dictionary<string, string> _containments;
     private Dictionary<string, string> _originalContainments;
+    private IReadOnlyList<long> _savedModLoadOrder;
+    private IReadOnlyList<long>? _stagedModLoadOrder;
     // World-wide discovery (GlobalUnlocks struct, metadata save only): items seen, emails
     // read, journal pages found, and compendium entries, shared by every player in the world.
     // Staged additively per array prefix and only ever grows until Save/Revert.
@@ -84,6 +86,7 @@ public sealed partial class WorldSaveSession : IWorldDoorsSession, IWorldContain
     {
         _siblingMetadataPath = siblingMetadataPath;
         _data = data;
+        _savedModLoadOrder = data.LastUsedModIds;
         _path = path;
         _files = files;
         _siblingWorldSavePaths = siblingWorldSavePaths ?? [];
@@ -176,6 +179,23 @@ public sealed partial class WorldSaveSession : IWorldDoorsSession, IWorldContain
     public bool CanEditVehicles => _vehicles.Count > 0;
     public bool IsMetadataSave => _data.StoryProgressionRow is not null;
 
+    public bool CanReorderMods => WriteBlockReason is null && WorldSaveWriter.CanReorderMods(_data);
+    public IReadOnlyList<long> ModLoadOrder => _stagedModLoadOrder ?? _savedModLoadOrder;
+
+    /// <summary>Stages a move to a zero-based position in this world's mod list.</summary>
+    public bool MoveModTo(long modId, int position)
+    {
+        if (!CanReorderMods || position < 0 || position >= ModLoadOrder.Count) return false;
+        var order = ModLoadOrder.ToList();
+        var from = order.IndexOf(modId);
+        if (from < 0 || from == position) return false;
+        order.RemoveAt(from);
+        order.Insert(position, modId);
+        _stagedModLoadOrder = order.SequenceEqual(_savedModLoadOrder) ? null : order.AsReadOnly();
+        UpdateStatus();
+        return true;
+    }
+
     private Task<IReadOnlyList<long>>? _worldModIds;
 
     /// <summary>
@@ -183,11 +203,12 @@ public sealed partial class WorldSaveSession : IWorldDoorsSession, IWorldContain
     /// <c>WorldSave_MetaData.sav</c> (read only, once). Empty when the world is unmodded or the
     /// metadata save is not there.
     /// </summary>
-    public Task<IReadOnlyList<long>> WorldModIdsAsync() => _worldModIds ??= ReadWorldModIdsAsync();
+    public Task<IReadOnlyList<long>> WorldModIdsAsync() => IsMetadataSave
+        ? Task.FromResult(_savedModLoadOrder)
+        : _worldModIds ??= ReadWorldModIdsAsync();
 
     private async Task<IReadOnlyList<long>> ReadWorldModIdsAsync()
     {
-        if (IsMetadataSave) return _data.LastUsedModIds;
         var path = _siblingMetadataPath;
         if (path is null && (_files is null || _files.HasLocalPaths) && System.IO.Path.GetDirectoryName(_path) is { Length: > 0 } dir)
         {
@@ -291,7 +312,7 @@ public sealed partial class WorldSaveSession : IWorldDoorsSession, IWorldContain
     public WorldMapEntry? MapActorEntry(string featureId, string actorPath)
         => WorldMapFeatures.Find(featureId) is WorldMapFeatureBase feature
             ? feature.ReadActor(ReadableFeatureRaw, actorPath) : null;
-    public bool IsDirty => !_originalFlags.SetEquals(Flags) || GlobalRecipesAreDirty() || DoorsAreDirty() || ContainersAreDirty() || NpcsAreDirty() || PetsAreDirty() || _pendingPetPlacements.Count > 0 || DroppedItemsAreDirty() || VehiclesAreDirty() || DeployablesAreDirty() || StoryIsDirty() || WorldTimeIsDirty() || ContainmentsAreDirty() || _featureOperations.Count > 0 || _benchUpgradeOperations.Count > 0 || _rawEdits.Count > 0 || _stagedWorldUnlocks.Count > 0 || HasStagedBaseEdits;
+    public bool IsDirty => _stagedModLoadOrder is not null || !_originalFlags.SetEquals(Flags) || GlobalRecipesAreDirty() || DoorsAreDirty() || ContainersAreDirty() || NpcsAreDirty() || PetsAreDirty() || _pendingPetPlacements.Count > 0 || DroppedItemsAreDirty() || VehiclesAreDirty() || DeployablesAreDirty() || StoryIsDirty() || WorldTimeIsDirty() || ContainmentsAreDirty() || _featureOperations.Count > 0 || _benchUpgradeOperations.Count > 0 || _rawEdits.Count > 0 || _stagedWorldUnlocks.Count > 0 || HasStagedBaseEdits;
     public string? Status { get; private set; }
 
     public void SetFlag(string flag, bool enabled)
@@ -1307,6 +1328,7 @@ public sealed partial class WorldSaveSession : IWorldDoorsSession, IWorldContain
     private async Task ApplyAndWriteAsync(CancellationToken cancellationToken)
     {
         var workingData = _data;
+        if (_stagedModLoadOrder is { } modOrder) WorldSaveWriter.ApplyModLoadOrder(workingData, modOrder);
         if (!_originalFlags.SetEquals(Flags))
         {
             if (!CanEditFlags) throw new InvalidOperationException("This save does not contain an editable WorldFlags array.");
@@ -1453,6 +1475,8 @@ public sealed partial class WorldSaveSession : IWorldDoorsSession, IWorldContain
             };
         }
         _data = workingData;
+        _savedModLoadOrder = ModLoadOrder;
+        _stagedModLoadOrder = null;
         CommitBaseEdits(baseEditResult, workingData);
         _originalFlags = new HashSet<string>(Flags, StringComparer.Ordinal);
         _originalGlobalRecipes = new HashSet<string>(GlobalRecipes, StringComparer.Ordinal);
@@ -1488,6 +1512,7 @@ public sealed partial class WorldSaveSession : IWorldDoorsSession, IWorldContain
 
     public void Revert()
     {
+        _stagedModLoadOrder = null;
         Flags = new HashSet<string>(_originalFlags, StringComparer.Ordinal);
         GlobalRecipes = new HashSet<string>(_originalGlobalRecipes, StringComparer.Ordinal);
         _doors = new Dictionary<string, WorldDoor>(_originalDoors, StringComparer.Ordinal);
