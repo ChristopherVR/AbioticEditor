@@ -93,6 +93,10 @@ on:
         description: "Force a release even with no releasable commits (patch bump of the latest tag)."
         type: boolean
         default: true
+      retry_nexus_proton_tag:
+        description: "Retry only the Steam Deck Nexus upload for the current GitHub release tag."
+        type: string
+        required: false
 
 permissions:
   contents: write
@@ -107,13 +111,13 @@ jobs:
     concurrency:
       group: release-test
       cancel-in-progress: true
-    # Skip on the bot's own release-bump commit (same guard as `version`). A manual
-    # workflow_dispatch always runs (it has no head_commit to inspect).
+    # A Steam Deck retry uses the published archive, so it skips the build and release jobs.
     if: >-
-      ${{ github.event_name == 'workflow_dispatch' ||
-          (!contains(github.event.head_commit.message, 'chore(release)') &&
-           !contains(github.event.head_commit.message, '[skip ci]') &&
-           !contains(github.event.head_commit.message, '[skip release]')) }}
+      ${{ inputs.retry_nexus_proton_tag == '' &&
+          (github.event_name == 'workflow_dispatch' ||
+           (!contains(github.event.head_commit.message, 'chore(release)') &&
+            !contains(github.event.head_commit.message, '[skip ci]') &&
+            !contains(github.event.head_commit.message, '[skip release]'))) }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -1279,8 +1283,13 @@ jobs:
   # upload, so Windows and GitHub publication remain independent.
   nexus-proton:
     needs: [version, build-web-linux]
-    if: needs.version.outputs.released == 'true'
+    if: >-
+      ${{ !cancelled() && (inputs.retry_nexus_proton_tag != '' ||
+          (needs.version.result == 'success' && needs.build-web-linux.result == 'success' &&
+           needs.version.outputs.released == 'true')) }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     concurrency:
       group: release-nexus-proton
       cancel-in-progress: false
@@ -1290,63 +1299,105 @@ jobs:
         env:
           NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
           FILE_ID: ${{ vars.NEXUS_PROTON_FILE_ID }}
+          RETRY_TAG: ${{ inputs.retry_nexus_proton_tag }}
         run: |
           set -euo pipefail
           if [ -n "${NEXUSMODS_API_KEY}" ] && [ -n "${FILE_ID}" ]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
+            if [ -n "$RETRY_TAG" ]; then
+              echo "::error::Configure NEXUSMODS_API_KEY and NEXUS_PROTON_FILE_ID before retrying."
+              exit 1
+            fi
             echo "enabled=false" >> "$GITHUB_OUTPUT"
             echo "::warning::NEXUSMODS_API_KEY secret and/or NEXUS_PROTON_FILE_ID variable not set; skipping the Linux / Steam Deck NexusMods upload."
           fi
 
-      - name: Download Linux / Steam Deck host artifact
+      - name: Resolve Steam Deck release
+        id: release
         if: steps.gate.outputs.enabled == 'true'
+        env:
+          TAG: ${{ inputs.retry_nexus_proton_tag || needs.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected a release tag such as v2.38.0."
+            exit 1
+          fi
+          version="${TAG#v}"
+          {
+            echo "version=$version"
+            echo "tag=$TAG"
+            echo "archive=AbioticEditor-desktop-linux-x64-v${version}-nexus.zip"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Download Linux / Steam Deck host artifact
+        if: steps.gate.outputs.enabled == 'true' && inputs.retry_nexus_proton_tag == ''
         uses: actions/download-artifact@v8
         with:
-          # The updater-free variant, never the GitHub one.
           name: AbioticEditor-desktop-linux-x64-nexus
           path: dist
 
       - name: Download release notes
-        if: steps.gate.outputs.enabled == 'true'
+        if: steps.gate.outputs.enabled == 'true' && inputs.retry_nexus_proton_tag == ''
         uses: actions/download-artifact@v8
         with:
           name: release-notes
           path: dist-notes
 
+      - name: Download and verify the published Steam Deck archive
+        if: steps.gate.outputs.enabled == 'true' && inputs.retry_nexus_proton_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+          ARCHIVE: ${{ steps.release.outputs.archive }}
+        run: |
+          set -euo pipefail
+          latest=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          if [ "$TAG" != "$latest" ]; then
+            echo "::error::Retry the current GitHub release to avoid archiving a newer Steam Deck version."
+            exit 1
+          fi
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern "$ARCHIVE" --pattern SHA256SUMS.txt --dir dist
+          (cd dist && awk -v archive="$ARCHIVE" '$2 == archive' SHA256SUMS.txt | sha256sum --check)
+          mkdir -p dist-notes
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body > dist-notes/RELEASE_NOTES.md
+
       - name: Build NexusMods Linux / Steam Deck changelog
         id: changelog
         if: steps.gate.outputs.enabled == 'true'
         env:
-          VERSION: ${{ needs.version.outputs.version }}
-          TAG: ${{ needs.version.outputs.tag }}
-          REPO: ${{ github.repository }}
+          TAG: ${{ steps.release.outputs.tag }}
         run: |
           set -euo pipefail
-          notes="dist-notes/RELEASE_NOTES.md"
-          {
-            printf 'Abiotic Editor v%s - Linux / Steam Deck (Proton saves)\n\n' "$VERSION"
-            printf 'Self-contained desktop editor. No .NET installation is required.\n'
-            printf 'Extract the archive and run launch-linux.sh to open the app window.\n\n'
-            printf 'What changed in this version:\n\n'
-            if [ -s "$notes" ]; then
-              sed -E \
-                -e '/^##[[:space:]]*\[/d' \
-                -e 's/^###[[:space:]]+(.*)$/\1:/' \
-                "$notes"
-            else
-              printf -- '- See the GitHub release for the full changelog.\n'
-            fi
-            printf '\nFull changelog and SHA-256 checksums:\n'
-            printf 'https://github.com/%s/releases/tag/%s\n' "$REPO" "$TAG"
-          } > nexus_description.txt
-          echo "----- nexus_description.txt -----"
-          cat nexus_description.txt
-          {
-            echo "body<<__NEXUS_EOF__"
-            cat nexus_description.txt
-            echo "__NEXUS_EOF__"
-          } >> "$GITHUB_OUTPUT"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+
+          # Nexus caps CreateModFileVersionRequest.description at 255 characters.
+          parts = ["Linux and Steam Deck. Extract the archive and run launch-linux.sh."]
+          link = f"Full changelog and checksums:\nhttps://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/tag/{os.environ['TAG']}"
+          notes = Path("dist-notes/RELEASE_NOTES.md")
+          highlights = []
+          for line in notes.read_text(encoding="utf-8").splitlines() if notes.is_file() else []:
+              if line.startswith("## ") and not line.startswith("## ["):
+                  break  # Published notes may also contain release scan results.
+              if not line.startswith("- "):
+                  continue
+              candidate = "\n\n".join([*parts, "\n".join([*highlights, line]), link])
+              if len(candidate.encode("utf-8")) > 255:
+                  break
+              highlights.append(line)
+          if highlights:
+              parts.append("\n".join(highlights))
+          body = "\n\n".join([*parts, link])
+          if len(body.encode("utf-8")) > 255:
+              raise SystemExit("Nexus description exceeds the 255-character limit.")
+          print(body)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"body<<__NEXUS_EOF__\n{body}\n__NEXUS_EOF__\n")
+          PY
 
       - name: Upload Linux / Steam Deck host to NexusMods
         id: upload
@@ -1355,14 +1406,14 @@ jobs:
         with:
           api_key: ${{ secrets.NEXUSMODS_API_KEY }}
           file_id: ${{ vars.NEXUS_PROTON_FILE_ID }}
-          filename: dist/AbioticEditor-desktop-linux-x64-v${{ needs.version.outputs.version }}-nexus.zip
-          version: ${{ needs.version.outputs.version }}
+          filename: dist/${{ steps.release.outputs.archive }}
+          version: ${{ steps.release.outputs.version }}
           # Nexus validates this name twice over, and either failure comes back as a 422 AFTER
           # the whole file has been transferred: it must match ^[a-zA-Z0-9 _'().-]+$ (so no "/"
           # and no ",") and it has a short maximum length ("... (Linux and Steam Deck - Proton
           # saves)" was rejected as too long). Keep it in the same terse shape as the Windows
           # one; the Nexus file entry itself already says it is the Proton/Steam Deck download.
-          display_name: AbioticEditor v${{ needs.version.outputs.version }} (Linux)
+          display_name: AbioticEditor v${{ steps.release.outputs.version }} (Linux)
           description: ${{ steps.changelog.outputs.body }}
           category: main
           # Keep Windows primary even when this independent upload finishes last.
@@ -1373,7 +1424,7 @@ jobs:
         if: steps.gate.outputs.enabled == 'true'
         uses: actions/checkout@v7
         with:
-          ref: ${{ needs.version.outputs.tag }}
+          ref: ${{ steps.release.outputs.tag }}
           path: release-tools
           persist-credentials: false
 
