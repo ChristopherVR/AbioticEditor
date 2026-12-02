@@ -3678,8 +3678,23 @@ Es wird nichts geschrieben, bis Sie SPEICHERN drücken, und ZURÜCKSETZEN macht 
     <value>Mod-Ladereihenfolge</value>
   </data>
   <data name="WorldModOrder_Help" xml:space="preserve">
-    <value>Ziehe einen Mod an eine neue Position oder gib seine Positionsnummer ein und wähle dann Speichern. Der oberste Mod wird zuerst geladen. Das Spiel kann die Reihenfolge wegen Mod-Abhängigkeiten ändern.</value>
+    <value>Ziehe die ausgewählten Mods gemeinsam oder gib eine Positionsnummer ein, um einen einzelnen Mod zu verschieben. Wähle Speichern, um die Reihenfolge zu übernehmen. Das Spiel kann sie wegen Abhängigkeiten ändern.</value>
   </data>
+  <data name="WorldModOrder_SelectHelp" xml:space="preserve"><value>Umschalt-Klick wählt einen Bereich aus. Strg-Klick (Cmd auf dem Mac) oder die Kontrollkästchen wählen einzelne Mods aus.</value></data>
+  <data name="WorldModOrder_Selected" xml:space="preserve"><value>{0} ausgewählt</value></data>
+  <data name="WorldModOrder_Select" xml:space="preserve"><value>{0} auswählen</value></data>
+  <data name="WorldModOrder_GroupMoved" xml:space="preserve"><value>Auswahl verschoben ({0}).</value></data>
+  <data name="WorldModOrder_Import" xml:space="preserve"><value>Ladereihenfolge importieren</value></data>
+  <data name="WorldModOrder_Export" xml:space="preserve"><value>Ladereihenfolge exportieren</value></data>
+  <data name="WorldModOrder_TextFile" xml:space="preserve"><value>Textdatei</value></data>
+  <data name="WorldModOrder_ImportInvalid" xml:space="preserve"><value>Die Datei enthält eine ungültige oder doppelte mod.io-ID. Gib pro Zeile eine ID ein. Ein Name nach einem Tabulator ist optional.</value></data>
+  <data name="WorldModOrder_ImportMismatch" xml:space="preserve"><value>Verwende eine Datei mit genau denselben aktivierten Mods wie in dieser Welt.</value></data>
+  <data name="WorldModOrder_Imported" xml:space="preserve"><value>Ladereihenfolge importiert. Wähle Speichern, um sie zu übernehmen.</value></data>
+  <data name="WorldModOrder_ImportUnchanged" xml:space="preserve"><value>Die Datei entspricht bereits der aktuellen Ladereihenfolge.</value></data>
+  <data name="WorldModOrder_ImportTooLarge" xml:space="preserve"><value>Die Datei ist größer als 512 KB.</value></data>
+  <data name="WorldModOrder_ImportFailed" xml:space="preserve"><value>Die Ladereihenfolge konnte nicht importiert werden.</value></data>
+  <data name="WorldModOrder_ExportFailed" xml:space="preserve"><value>Die Ladereihenfolge konnte nicht exportiert werden.</value></data>
+  <data name="WorldModOrder_Exported" xml:space="preserve"><value>Ladereihenfolge exportiert.</value></data>
   <data name="WorldModOrder_Position" xml:space="preserve">
     <value>Ladeposition für {0}</value>
   </data>

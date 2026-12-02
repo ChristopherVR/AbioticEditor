@@ -5075,8 +5075,23 @@ Nothing is written until you press SAVE, and REVERT undoes it before then.</valu
     <value>Mod load order</value>
   </data>
   <data name="WorldModOrder_Help" xml:space="preserve">
-    <value>Drag a mod to a new position or enter its position number, then select Save. The list starts with the first mod to load. The game may adjust the order for mod dependencies.</value>
+    <value>Drag the selected mods together or enter a position number to move one mod. Select Save to apply the order. The game may adjust it for dependencies.</value>
   </data>
+  <data name="WorldModOrder_SelectHelp" xml:space="preserve"><value>Shift-click for a range. Ctrl-click (Cmd on Mac) or use the checkboxes for individual mods.</value></data>
+  <data name="WorldModOrder_Selected" xml:space="preserve"><value>{0} selected</value></data>
+  <data name="WorldModOrder_Select" xml:space="preserve"><value>Select {0}</value></data>
+  <data name="WorldModOrder_GroupMoved" xml:space="preserve"><value>Moved selection ({0}).</value></data>
+  <data name="WorldModOrder_Import" xml:space="preserve"><value>Import load order</value></data>
+  <data name="WorldModOrder_Export" xml:space="preserve"><value>Export load order</value></data>
+  <data name="WorldModOrder_TextFile" xml:space="preserve"><value>Text file</value></data>
+  <data name="WorldModOrder_ImportInvalid" xml:space="preserve"><value>The file contains an invalid or repeated mod.io ID. Use one ID per line, optionally followed by a tab and a name.</value></data>
+  <data name="WorldModOrder_ImportMismatch" xml:space="preserve"><value>Use a file with exactly the same enabled mods as this world.</value></data>
+  <data name="WorldModOrder_Imported" xml:space="preserve"><value>Load order imported. Select Save to apply it.</value></data>
+  <data name="WorldModOrder_ImportUnchanged" xml:space="preserve"><value>The file already matches the current load order.</value></data>
+  <data name="WorldModOrder_ImportTooLarge" xml:space="preserve"><value>The load order file exceeds 512 KB.</value></data>
+  <data name="WorldModOrder_ImportFailed" xml:space="preserve"><value>Could not import the load order.</value></data>
+  <data name="WorldModOrder_ExportFailed" xml:space="preserve"><value>Could not export the load order.</value></data>
+  <data name="WorldModOrder_Exported" xml:space="preserve"><value>Load order exported.</value></data>
   <data name="WorldModOrder_Position" xml:space="preserve">
     <value>Load position for {0}</value>
   </data>

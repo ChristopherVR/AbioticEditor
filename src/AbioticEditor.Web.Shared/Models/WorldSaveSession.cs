@@ -185,13 +185,21 @@ public sealed partial class WorldSaveSession : IWorldDoorsSession, IWorldContain
     /// <summary>Stages a move to a zero-based position in this world's mod list.</summary>
     public bool MoveModTo(long modId, int position)
     {
-        if (!CanReorderMods || position < 0 || position >= ModLoadOrder.Count) return false;
+        if (position < 0 || position >= ModLoadOrder.Count) return false;
         var order = ModLoadOrder.ToList();
         var from = order.IndexOf(modId);
         if (from < 0 || from == position) return false;
         order.RemoveAt(from);
         order.Insert(position, modId);
-        _stagedModLoadOrder = order.SequenceEqual(_savedModLoadOrder) ? null : order.AsReadOnly();
+        return StageModLoadOrder(order);
+    }
+
+    /// <summary>Stages a new order for exactly the mods already enabled in the world.</summary>
+    public bool StageModLoadOrder(IReadOnlyList<long> order)
+    {
+        if (!CanReorderMods || order.SequenceEqual(ModLoadOrder)
+            || !WorldModLoadOrder.HasSameMods(_savedModLoadOrder, order)) return false;
+        _stagedModLoadOrder = order.SequenceEqual(_savedModLoadOrder) ? null : Array.AsReadOnly(order.ToArray());
         UpdateStatus();
         return true;
     }

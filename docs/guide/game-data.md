@@ -27,8 +27,14 @@ The desktop app reads mods you downloaded from mod.io in the game, and mods in t
 By default the editor loads the same mod.io mods the game has switched on. **Settings ▸ Game data ▸ Mods** lets you turn single mods on or off for the editor. These switches never change the game.
 
 To reorder a world's enabled gameplay mods, open the world and select **Mod load order**.
-Drag a mod to its new spot or enter its position number, then select **Save**.
+Drag a mod to its new spot or enter its position number. To move a group, Shift-click to select
+a range. Ctrl-click (Cmd on Mac) or use the checkboxes to select individual mods. Drag any selected mod
+to move the group, then select **Save**.
 The editor backs up the previous order. The game may adjust the order to satisfy mod dependencies.
+
+Use **Export load order** to save the order shown as a text file, with one mod.io ID per line
+and a name when the editor knows it. **Import load order** accepts a file with the same
+enabled mods as the current world. Edit the file by moving whole lines, then import it and select **Save**.
 
 When you open a world (or a player in it) that was played with mods you have switched off in the editor, it asks whether to switch them on. **SWITCH ON** turns on mod loading and those mods, and leaves your other mods as they were. **Not now** keeps things as they are, and the editor does not ask again about that world until you restart it.
 

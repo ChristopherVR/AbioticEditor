@@ -2,6 +2,31 @@
 	padding: 14px;
 }
 
+.mod-order-header,
+.mod-order-actions,
+.mod-order-selection {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+}
+
+.mod-order-header {
+	justify-content: space-between;
+}
+
+.mod-order-header h2 {
+	margin: 0;
+}
+
+.mod-order-selection {
+	color: var(--muted);
+}
+
+.mod-order-selection strong {
+	color: var(--ink);
+}
+
 .mod-order-list {
 	list-style: none;
 	display: grid;
@@ -14,11 +39,22 @@
 
 .mod-order-row {
 	display: grid;
-	grid-template-columns: auto 4em minmax(0, 1fr);
+	grid-template-columns: 1.125rem auto 4em minmax(0, 1fr);
 	align-items: center;
 	gap: 10px;
 	padding: 4px 8px;
 	border-bottom: 1px solid var(--line, #224158);
+}
+
+.mod-order-row[data-selected="true"] {
+	background: var(--hover);
+}
+
+.mod-order-check {
+	width: 1rem;
+	height: 1rem;
+	margin: 0;
+	accent-color: var(--orange);
 }
 
 .mod-order-grip {

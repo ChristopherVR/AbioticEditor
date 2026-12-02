@@ -115,6 +115,42 @@ public sealed class ModIoWorldModsTests : IDisposable
     }
 
     [Fact]
+    public void Moving_a_group_keeps_the_current_order_of_the_selected_mods()
+    {
+        long[] order = [10, 20, 30, 40, 50, 60];
+        var selected = new HashSet<long> { 50, 20 };
+
+        Assert.Equal([10, 30, 40, 60, 20, 50], WorldModLoadOrder.MoveGroup(order, selected, 60, after: true));
+        Assert.Equal([20, 50, 10, 30, 40, 60], WorldModLoadOrder.MoveGroup(order, selected, 10, after: false));
+        Assert.Null(WorldModLoadOrder.MoveGroup(order, selected, 20, after: true));
+        Assert.Null(WorldModLoadOrder.MoveGroup(order, selected, 999, after: true));
+        Assert.Null(WorldModLoadOrder.MoveGroup(order, new HashSet<long> { 20, 999 }, 60, after: true));
+    }
+
+    [Fact]
+    public void Text_load_orders_keep_large_ids_and_make_known_mod_names_readable()
+    {
+        long[] order = [9_007_199_254_740_993, 6368513];
+        var text = WorldModLoadOrder.Format(order, new Dictionary<long, string>
+        {
+            [6368513] = "Atelier\tétendu\n(2026)",
+        });
+        Assert.Contains("6368513\tAtelier étendu (2026)\n", text, StringComparison.Ordinal);
+        Assert.Equal(order, WorldModLoadOrder.Parse(text));
+        Assert.Equal(order, WorldModLoadOrder.Parse("# An edited list\r\n\r\n9007199254740993\r\n6368513\tOld name\r\n"));
+    }
+
+    [Theory]
+    [InlineData("# Only a comment")]
+    [InlineData("5\n5\tSame ID")]
+    [InlineData("5\nA mod with no ID")]
+    [InlineData("5\n0")]
+    [InlineData("5\n-7")]
+    [InlineData("5\n9223372036854775808")]
+    public void Text_load_orders_reject_invalid_or_repeated_ids(string text)
+        => Assert.Null(WorldModLoadOrder.Parse(text));
+
+    [Fact]
     public async Task Mod_load_order_stages_reverts_and_preserves_the_original_backup()
     {
         Directory.CreateDirectory(_root);
@@ -146,7 +182,10 @@ public sealed class ModIoWorldModsTests : IDisposable
         Assert.Equal(initial, world.ModLoadOrder);
         Assert.False(world.IsDirty);
 
-        Assert.True(world.MoveModTo(initial[2], 0));
+        Assert.False(world.StageModLoadOrder([6368513, 6486047, 10]));
+        Assert.False(world.StageModLoadOrder([6368513, 6486047]));
+        Assert.False(world.StageModLoadOrder([6368513, 6486047, 6368513]));
+        Assert.True(world.StageModLoadOrder(WorldModLoadOrder.Parse("9007199254740993\n6368513\n6486047")!));
         await world.SaveAsync();
         Assert.False(world.IsDirty);
         Assert.Equal(reordered, await world.WorldModIdsAsync());

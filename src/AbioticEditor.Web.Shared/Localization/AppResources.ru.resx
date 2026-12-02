@@ -3678,8 +3678,23 @@
     <value>Порядок загрузки модов</value>
   </data>
   <data name="WorldModOrder_Help" xml:space="preserve">
-    <value>Перетащите мод на новое место или введите номер позиции, затем нажмите «Сохранить». Первым загружается мод в начале списка. Игра может изменить порядок с учётом зависимостей модов.</value>
+    <value>Перетащите выбранные моды вместе или введите номер позиции, чтобы переместить один мод. Нажмите «Сохранить», чтобы применить порядок. Игра может изменить его с учётом зависимостей.</value>
   </data>
+  <data name="WorldModOrder_SelectHelp" xml:space="preserve"><value>Щёлкните с Shift, чтобы выбрать диапазон. Ctrl (Cmd на Mac) или флажки позволяют выбрать отдельные моды.</value></data>
+  <data name="WorldModOrder_Selected" xml:space="preserve"><value>Выбрано {0}</value></data>
+  <data name="WorldModOrder_Select" xml:space="preserve"><value>Выбрать {0}</value></data>
+  <data name="WorldModOrder_GroupMoved" xml:space="preserve"><value>Выбранные моды перемещены ({0}).</value></data>
+  <data name="WorldModOrder_Import" xml:space="preserve"><value>Импортировать порядок загрузки</value></data>
+  <data name="WorldModOrder_Export" xml:space="preserve"><value>Экспортировать порядок загрузки</value></data>
+  <data name="WorldModOrder_TextFile" xml:space="preserve"><value>Текстовый файл</value></data>
+  <data name="WorldModOrder_ImportInvalid" xml:space="preserve"><value>В файле есть неверный или повторный ID mod.io. Укажите по одному ID на строку. Название после табуляции необязательно.</value></data>
+  <data name="WorldModOrder_ImportMismatch" xml:space="preserve"><value>Выберите файл с тем же набором включённых модов, что и в этом мире.</value></data>
+  <data name="WorldModOrder_Imported" xml:space="preserve"><value>Порядок загрузки импортирован. Нажмите «Сохранить», чтобы применить его.</value></data>
+  <data name="WorldModOrder_ImportUnchanged" xml:space="preserve"><value>Порядок в файле уже совпадает с текущим.</value></data>
+  <data name="WorldModOrder_ImportTooLarge" xml:space="preserve"><value>Размер файла превышает 512 КБ.</value></data>
+  <data name="WorldModOrder_ImportFailed" xml:space="preserve"><value>Не удалось импортировать порядок загрузки.</value></data>
+  <data name="WorldModOrder_ExportFailed" xml:space="preserve"><value>Не удалось экспортировать порядок загрузки.</value></data>
+  <data name="WorldModOrder_Exported" xml:space="preserve"><value>Порядок загрузки экспортирован.</value></data>
   <data name="WorldModOrder_Position" xml:space="preserve">
     <value>Позиция загрузки для {0}</value>
   </data>
