@@ -34,12 +34,6 @@ name: Release
 #   7b. The Game Models for 3D View plugin is built into every desktop package
 #      (plugins/GameModels3D next to the executable, see AbioticEditor.Web.csproj), with the
 #      native animation decoder on Windows (build-natives-windows) and Linux (built in-job).
-#   8. `nuget` packs AbioticEditor.Core + AbioticEditor.Plugins.Abstractions off
-#      the new tag and pushes them to nuget.org (needs the NUGET_API_KEY secret;
-#      the push step is skipped, not failed, when the secret is absent). Each library
-#      is only (re)packed when its sources changed since the last release (the version
-#      job's `detect` step), so a host/CLI-only release does not bump them; the job is
-#      skipped outright when neither changed.
 #
 # Loop safety: pushes made with the default GITHUB_TOKEN do not retrigger
 # workflows. The job-level `if` guard (skip on chore(release)/[skip ci]) is
@@ -47,7 +41,7 @@ name: Release
 #
 # Holding a release back: put `[skip release]` in the message of the LAST commit
 # of the push and this whole workflow stands down - no version bump, no tag, no
-# GitHub Release, no NexusMods upload, no NuGet push.
+# GitHub Release and no NexusMods upload.
 #
 # Use it when work has landed that is not ready to go out to players yet, most
 # often browser-editor work: the browser is published straight to GitHub Pages by
@@ -66,11 +60,11 @@ name: Release
 #   - Pre-publish jobs (test, build, build-web-linux, build-web-win, build-web-mac) use `cancel-in-progress: true`.
 #     A new push to main aborts these if they are still running, so an abandoned
 #     commit never burns a full self-contained publish.
-#   - Publish-side jobs (version, publish, scan, nexus, nexus-proton, nuget) use
+#   - Publish-side jobs (version, publish, scan, nexus, nexus-proton) use
 #     `cancel-in-progress: false`: once one is running it is protected from
 #     cancellation, and a newer run's matching job queues behind it. So a release
-#     that has begun tagging / creating the GitHub Release / pushing NuGet /
-#     uploading to Nexus always finishes rather than being killed half-published.
+#     that has begun tagging / creating the GitHub Release / uploading
+#     to Nexus always finishes rather than being killed half-published.
 # Each job gets its OWN group (`release-<job>`) so same-run siblings (build vs.
 # build-web-linux, build-web-win, build-web-mac, the parallel publish legs) are NOT serialized against each other;
 # the group only couples the same job across different runs.
@@ -174,14 +168,6 @@ jobs:
       # (an orphaned tag from a prior failed build/publish). The bump/commit/tag
       # steps are skipped in that case - only build+publish re-run.
       republish: ${{ steps.compute.outputs.republish }}
-      # Per-package NuGet decisions (see the `detect` step). "true"/"false" for a NEW
-      # release; EMPTY on a republish (detect is skipped), which the nuget job reads as
-      # "publish both". abstractions_dep_version is the SDK version Core's package should
-      # depend on (the new version when the SDK is republished, else the latest already on
-      # nuget.org so an unchanged SDK can be skipped while Core still resolves).
-      nuget_core: ${{ steps.detect.outputs.nuget_core }}
-      nuget_abstractions: ${{ steps.detect.outputs.nuget_abstractions }}
-      abstractions_dep_version: ${{ steps.detect.outputs.abstractions_dep_version }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -238,7 +224,6 @@ jobs:
                 echo "republish=false"
                 echo "version=${forced#v}"
                 echo "tag=${forced}"
-                echo "prev_tag=${latest_tag}"
               } >> "$GITHUB_OUTPUT"
               exit 0
             fi
@@ -272,73 +257,6 @@ jobs:
           echo "republish=false" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          # The previous release tag (empty on the very first release). The detect step
-          # below diffs prev_tag..HEAD to decide which library packages actually changed.
-          echo "prev_tag=$latest_tag" >> "$GITHUB_OUTPUT"
-
-      # Decide which library packages actually changed since the previous release, so the
-      # nuget job can skip republishing an unchanged package at a new version number. Runs
-      # BEFORE the version bump, so HEAD is still the triggering commit and the diff is
-      # exactly the commits being released (the about-to-be-made props bump is not in range,
-      # so Directory.Build.props does not falsely flag every release).
-      - name: Detect changed packages
-        id: detect
-        if: steps.compute.outputs.released == 'true' && steps.compute.outputs.republish != 'true'
-        env:
-          PREV_TAG: ${{ steps.compute.outputs.prev_tag }}
-          NEW_VER: ${{ steps.compute.outputs.version }}
-        run: |
-          set -euo pipefail
-
-          # Default (first release, no prior tag): publish everything.
-          abs=true
-          core=true
-
-          if [ -n "$PREV_TAG" ]; then
-            files="$(git diff --name-only "${PREV_TAG}..HEAD")"
-            echo "Changed files since ${PREV_TAG}:"
-            echo "$files"
-
-            abs=false
-            core=false
-
-            # The SDK package (AbioticEditor.Plugins.Abstractions) bundles UeSaveGame and
-            # packs the shared README/notices; its metadata lives in Directory.Build.props.
-            # The submodule patterns use (/|$) so a bare gitlink pointer bump (shown by
-            # git diff as "submodules/UeSaveGame", no trailing slash) is caught too.
-            abs_paths='^(src/AbioticEditor\.Plugins\.Abstractions/|submodules/UeSaveGame(/|$)|README\.md|THIRD-PARTY-NOTICES\.txt|Directory\.Build\.props)'
-            if echo "$files" | grep -Eq "$abs_paths"; then abs=true; fi
-
-            # The Core package bundles UeSaveGame.Json + CUE4Parse, re-declares their NuGet
-            # deps from Directory.Packages.props, and compiles against the SDK (so any SDK
-            # change implies a Core rebuild too).
-            core_paths='^(src/AbioticEditor\.Core/|submodules/GamePassStorage(/|$)|src/AbioticEditor\.Plugins\.Abstractions/|submodules/UeSaveGame(/|$)|submodules/CUE4Parse(/|$)|Directory\.Packages\.props|README\.md|THIRD-PARTY-NOTICES\.txt|Directory\.Build\.props)'
-            if echo "$files" | grep -Eq "$core_paths"; then core=true; fi
-            if [ "$abs" = "true" ]; then core=true; fi
-          fi
-
-          # The SDK version Core's package must depend on: the new version when the SDK is
-          # (re)published this release, otherwise the version already live on nuget.org (so an
-          # unchanged SDK is NOT republished yet Core still resolves a real dependency).
-          dep="$NEW_VER"
-          if [ "$abs" != "true" ]; then
-            latest_pub="$(curl -sS --max-time 20 \
-              'https://api.nuget.org/v3-flatcontainer/abioticeditor.plugins.abstractions/index.json' 2>/dev/null \
-              | grep -oE '"[0-9]+\.[0-9]+\.[0-9]+[^"]*"' | tr -d '"' | tail -n1 || true)"
-            if [ -n "$latest_pub" ]; then
-              dep="$latest_pub"
-            elif [ -n "${PREV_TAG#v}" ]; then
-              dep="${PREV_TAG#v}"
-            fi
-          fi
-
-          echo "Decision: nuget_abstractions=$abs nuget_core=$core abstractions_dep_version=$dep"
-          {
-            echo "nuget_abstractions=$abs"
-            echo "nuget_core=$core"
-            echo "abstractions_dep_version=$dep"
-          } >> "$GITHUB_OUTPUT"
-
       # The bump / changelog / commit / tag steps only apply to a NEW version. A
       # republish reuses the existing tag and its already-committed props bump.
       - name: Bump <Version> in Directory.Build.props
@@ -962,8 +880,7 @@ jobs:
   #   2. Every published zip uploaded to VirusTotal, with the per-file scan permalinks appended
   #      so users can verify an unsigned download against 70+ engines before running it. Needs
   #      the VT_API_KEY secret (a free virustotal.com API key); when the secret is absent this
-  #      half no-ops (a warning, not a failure), so the release still ships - mirroring how
-  #      `nuget` handles a missing NUGET_API_KEY.
+  #      half no-ops (a warning, not a failure), so the release still ships.
   #
   # Runs AFTER `publish` so the release exists to edit. Idempotent on a republish: each section
   # strips its own prior copy before the fresh one is appended, so neither ever stacks
@@ -1436,108 +1353,3 @@ jobs:
           FILE_ID: ${{ vars.NEXUS_PROTON_FILE_ID }}
           UPLOADED_ID: ${{ steps.upload.outputs.version_id }}
         run: python3 release-tools/tools/verify-nexus-archives.py "$FILE_ID" "$UPLOADED_ID"
-
-  # Pack the library packages off the new tag and push them to nuget.org.
-  # AbioticEditor.Plugins.Abstractions is what plugin authors compile against;
-  # AbioticEditor.Core is the full engine. Both bundle their Apache-2.0 submodule
-  # DLLs (UeSaveGame / CUE4Parse) since those are not on NuGet; see the csproj
-  # _BundleSubmoduleAssemblies targets and THIRD-PARTY-NOTICES.txt.
-  #
-  # A package is only (re)packed when its sources actually changed since the last
-  # release (the version job's `detect` step), so a host/CLI-only release no longer
-  # bumps both libraries to a new version with byte-identical content. The whole job is
-  # skipped when neither library changed; the SDK is never published without Core, but
-  # Core can publish alone (depending on the SDK version already live on nuget.org).
-  nuget:
-    needs: version
-    # Run when a library changed, OR on a republish (both flags empty -> "!= 'false'" is
-    # true). Skipped entirely when both are exactly 'false' (a host/CLI/docs-only release).
-    if: >-
-      needs.version.outputs.released == 'true' &&
-      (needs.version.outputs.nuget_core != 'false' || needs.version.outputs.nuget_abstractions != 'false')
-    runs-on: ubuntu-latest
-    # Protected: packs and pushes to nuget.org. Never cancelled; a newer run's
-    # nuget queues behind (push is --skip-duplicate, so re-runs are idempotent).
-    concurrency:
-      group: release-nuget
-      cancel-in-progress: false
-    steps:
-      - name: Checkout release tag
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ needs.version.outputs.tag }}
-          # Packing Core/Abstractions compiles them, which requires the submodules.
-          submodules: recursive
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 10.0.x
-          dotnet-quality: ga
-
-      - name: Cache NuGet packages
-        uses: actions/cache@v6
-        with:
-          path: ~/.nuget/packages
-          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', '**/Directory.Packages.props', '**/Directory.Build.props') }}
-          restore-keys: |
-            nuget-${{ runner.os }}-
-
-      - name: Pack packages
-        # Version is inherited from Directory.Build.props, already bumped on the tagged
-        # commit. ContinuousIntegrationBuild=true makes the build deterministic. Each package
-        # is packed only when it changed this release (empty flags -> republish -> pack both).
-        env:
-          PACK_CORE: ${{ needs.version.outputs.nuget_core }}
-          PACK_ABS: ${{ needs.version.outputs.nuget_abstractions }}
-          DEP_VER: ${{ needs.version.outputs.abstractions_dep_version }}
-        run: |
-          set -euo pipefail
-          mkdir -p nupkgs
-
-          # Empty (republish) -> publish both; empty dep -> the tag's own version.
-          [ -z "$PACK_ABS" ] && PACK_ABS=true
-          [ -z "$PACK_CORE" ] && PACK_CORE=true
-          [ -z "$DEP_VER" ] && DEP_VER="${{ needs.version.outputs.version }}"
-
-          # PackSubmodules=true bundles the Apache-2.0 submodule DLLs into the packages and
-          # suppresses their (non-NuGet) ProjectReference dependencies. It is ONLY set here,
-          # so normal app/CLI/test builds keep their transitive access to those assemblies.
-          if [ "$PACK_ABS" = "true" ]; then
-            dotnet pack src/AbioticEditor.Plugins.Abstractions -c Release \
-              -p:ContinuousIntegrationBuild=true -p:PackSubmodules=true -o nupkgs
-          else
-            echo "Plugins.Abstractions unchanged since the last release - skipping pack."
-          fi
-
-          if [ "$PACK_CORE" = "true" ]; then
-            # AbstractionsPackageVersion pins Core's dependency on the SDK: the new version
-            # when the SDK is republished alongside, else the version already on nuget.org so
-            # Core resolves against a real package even though the SDK itself is skipped.
-            dotnet pack src/AbioticEditor.Core -c Release \
-              -p:ContinuousIntegrationBuild=true -p:PackSubmodules=true \
-              -p:AbstractionsPackageVersion="$DEP_VER" -o nupkgs
-          else
-            echo "Core unchanged since the last release - skipping pack."
-          fi
-
-          ls -l nupkgs
-
-      - name: Upload packages as build artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: nuget-packages
-          path: nupkgs/*.nupkg
-          if-no-files-found: error
-
-      - name: Push to nuget.org
-        # Skipped (not failed) until the NUGET_API_KEY secret is configured, so the
-        # rest of the release still succeeds. --skip-duplicate makes re-runs idempotent.
-        env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
-        if: ${{ env.NUGET_API_KEY != '' }}
-        run: >-
-          dotnet nuget push "nupkgs/*.nupkg"
-          --api-key "$NUGET_API_KEY"
-          --source https://api.nuget.org/v3/index.json
-          --skip-duplicate

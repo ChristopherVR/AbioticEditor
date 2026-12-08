@@ -92,3 +92,12 @@ Keep application screenshots in `docs/public/screenshots/`. Use PNG files with d
 5. Run `npm --prefix docs run docs:build` from the repository root. This checks generated page links and image paths. Preview the site and check image loading, click-to-enlarge, and narrow-screen layout.
 
 The September 2026 captures use the Hazard Orange theme and copied saves in the Windows local host. Live captures cover the mode choice, local helper setup after UE4SS detection, and the remote form with an empty token. They are not evidence of connected-game behavior.
+
+
+## NuGet publication
+
+New releases no longer publish `AbioticEditor.Core` or `AbioticEditor.Plugins.Abstractions` to
+nuget.org. The editor, CLI, and bundled plugins still build from source and restore their
+third-party dependencies. Existing packages can still be restored at their published versions.
+To develop against newer code, use the corresponding source projects from the editor's release
+tag. The desktop downloads are still distributed on GitHub Releases and Nexus Mods.
