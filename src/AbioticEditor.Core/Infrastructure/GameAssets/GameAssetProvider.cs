@@ -156,6 +156,8 @@ public sealed partial class GameAssetProvider : IDisposable
     /// </summary>
     public bool HasMappings => _provider.MappingsContainer is not null;
 
+    internal bool HasKnownStaleMappings { get; init; }
+
     /// <summary>
     /// Constructs a provider against the local AF install, or returns null if the game can't be located.
     /// <paramref name="mappingsPath"/> is an optional path to a <c>.usmap</c> file dumped from
@@ -365,7 +367,13 @@ public sealed partial class GameAssetProvider : IDisposable
         // LocalizedString once, at deserialize time, not on later lookup.
         GameLocalizationLoader.Apply(provider, culture);
 
-        return new GameAssetProvider(provider, cache, loadedMods) { _paksDirectory = paksDirectory, _modFiles = modFiles, _modArchives = modArchives };
+        return new GameAssetProvider(provider, cache, loadedMods)
+        {
+            _paksDirectory = paksDirectory,
+            _modFiles = modFiles,
+            _modArchives = modArchives,
+            HasKnownStaleMappings = mappingsPath is not null && GameMappingsSelector.IsKnownStale(paksDirectory, mappingsPath)
+        };
     }
 
     /// <summary>

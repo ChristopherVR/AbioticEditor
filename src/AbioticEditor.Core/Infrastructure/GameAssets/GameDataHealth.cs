@@ -9,7 +9,7 @@ public enum GameDataHealthStatus
     Healthy = 0,
 
     /// <summary>
-    /// The game and a mappings file are present but the item table came back empty or nearly so.
+    /// A known build mismatch, or the item table came back empty or nearly so.
     /// That is what a game update leaves behind when the mappings describe the previous build.
     /// </summary>
     MappingsOutdated,
@@ -53,6 +53,7 @@ public static class GameDataHealth
     {
         ArgumentNullException.ThrowIfNull(provider);
         if (!provider.HasMappings) return GameDataHealthStatus.Unreadable;
+        if (provider.HasKnownStaleMappings) return GameDataHealthStatus.MappingsOutdated;
         try
         {
             return Classify(ItemCatalog.LoadFrom(provider).Count);

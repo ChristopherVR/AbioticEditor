@@ -4,7 +4,8 @@
 
 - Verified the Steam release 1.6.0.33360, build 27212066. The new schema is bundled
   separately, selected by the stock Windows base archive fingerprint. Older builds
-  retain their mapping and explicit mappings still work.
+  retain their mapping and explicit mappings still work. The health check warns
+  if the known older mapping is supplied for this newer Steam build.
 - Refreshed the default and nine localized catalogs and 32 item icons. Every new
   snapshot includes 1,656 items, 600 recipes, six Brewing Station liquid variants
   and 86 item-upgrade paths. The 11 sector entries did not change.
