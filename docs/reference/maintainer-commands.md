@@ -50,11 +50,15 @@ The bundled set lives in `assets/wiki/`. See where these pictures surface in the
 
 ## Regenerating the bundled usmap
 
-The bundled `Mappings.usmap` is validated for a known-good game build. Refreshing it for a new build
-uses the same dump-and-replace flow an end user follows to
-[keep game data current](/guide/game-data#the-usmap-matching-the-game-build), except the maintainer
-replaces the file bundled in `assets/` and commits it, rather than dropping it in the per-user
-mappings folder.
+For Festive Feast (Steam build 27212066, game version 1.6.0.33360), the editor bundles
+`Mappings-steam-27212066.usmap` alongside the previous `Mappings.usmap`. The editor selects the
+Festive Feast schema only when the base `pakchunk0-Windows.utoc` matches the known stock archive
+fingerprint. Other game builds and platforms are not assumed equivalent. A newer user-imported
+mapping can still override the selected bundle.
+
+To add support for another build, dump the schema from that version, verify it against the exact
+build's game data, and register a distinct bundle and verified archive fingerprint. Do not include
+game archives or assets in the repository. See [matching the game build](/guide/game-data#the-usmap-matching-the-game-build).
 
 ## The bundled UE4SS
 

@@ -88,6 +88,10 @@
              Link="Mappings.usmap"
              CopyToOutputDirectory="PreserveNewest"
              CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\Mappings-steam-27212066.usmap"
+             Link="Mappings-steam-27212066.usmap"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
     <Content Include="..\..\assets\registry\*.json"
              Link="registry\%(Filename)%(Extension)"
              CopyToOutputDirectory="PreserveNewest"

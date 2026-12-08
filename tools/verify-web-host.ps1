@@ -26,6 +26,7 @@ $required = @(
     'AbioticEditor.Web.exe',
     'THIRD-PARTY-NOTICES.txt',
     'Mappings.usmap',
+    'Mappings-steam-27212066.usmap',
     'registry',
     'wiki',
     'wwwroot',

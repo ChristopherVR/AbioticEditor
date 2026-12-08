@@ -64,7 +64,7 @@ The notice goes away by itself once the editor can read your game again. **Open 
 
 ## The usmap (matching the game build)
 
-This is an advanced step most players never need. If the [out of date notice](#the-game-data-out-of-date-notice) stays after updating the editor, or names or pictures still look incomplete, you can give it a `Mappings.usmap` file that matches your game build.
+The editor uses the bundled mapping for the known Festive Feast Steam build (27212066) automatically, while keeping the older bundle for other installs. This is an advanced step most players never need. If the [out of date notice](#the-game-data-out-of-date-notice) stays after updating the editor, or names or pictures still look incomplete, you can give it a `Mappings.usmap` file that matches your game build.
 
 Make one with [Dumper-7](https://github.com/Encryqed/Dumper-7), [FModel](https://fmodel.app/) or the usmap dumper that comes with UE4SS, then either:
 

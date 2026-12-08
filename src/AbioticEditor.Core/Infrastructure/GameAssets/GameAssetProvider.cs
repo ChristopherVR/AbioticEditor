@@ -188,8 +188,8 @@ public sealed partial class GameAssetProvider : IDisposable
             return null;
         }
 
-        // Fallback: look for a usmap in the conventional location.
-        mappingsPath ??= FindConventionalMappings();
+        // Prefer a build-matched bundled mapping when the base archive is recognized.
+        mappingsPath ??= FindConventionalMappings(paks);
         try
         {
             var provider = CreateForPaks(paks, selectedMods, cacheDir, mappingsPath, includeMods ?? ModLoadStore.ModsEnabled, culture);
@@ -209,13 +209,24 @@ public sealed partial class GameAssetProvider : IDisposable
     /// <summary>
     /// Returns the usmap mappings file to use, or null: the newer of
     /// <c>%LOCALAPPDATA%/AbioticEditor/mappings/Mappings.usmap</c> (user-supplied, for a game build
-    /// newer than the editor) and <c>Mappings.usmap</c> next to the executable (bundled with the
-    /// app), by last-write time. The user file used to win outright, so a dump imported once kept
-    /// shadowing every newer bundled file after editor updates (the 2026-05 dump hid the 2026-10
-    /// one, which knows <c>PlantData.SeedItem</c>).
+    /// newer than the editor) and the build-matched bundled file next to the executable,
+    /// by last-write time. Unrecognized builds fall back to <c>Mappings.usmap</c>. A newer bundle
+    /// supersedes an old import so it does not keep shadowing an editor update.
     /// </summary>
     public static string? FindConventionalMappings()
-        => FindConventionalMappings(UserMappingsPath, Path.Combine(AppContext.BaseDirectory, "Mappings.usmap"));
+        => FindConventionalMappings(AfInstallLocator.FindPaksDirectory());
+
+    /// <summary>Selects bundled mappings by the base archive when available, then applies the user override.</summary>
+    public static string? FindConventionalMappings(string? paksDirectory)
+        => GameMappingsSelector.Find(paksDirectory, AppContext.BaseDirectory, UserMappingsPath);
+
+    /// <summary>The mappings candidates that can affect game-data caches.</summary>
+    public static IReadOnlyList<string> ConventionalMappingsCandidates { get; } =
+    [
+        UserMappingsPath,
+        Path.Combine(AppContext.BaseDirectory, "Mappings.usmap"),
+        Path.Combine(AppContext.BaseDirectory, GameMappingsSelector.FestiveFeastMappingsFile)
+    ];
 
     /// <summary>The newer of two candidate mappings files (either may be missing); see the parameterless overload.</summary>
     public static string? FindConventionalMappings(string userPath, string bundledPath)

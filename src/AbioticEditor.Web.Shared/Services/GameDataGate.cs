@@ -51,8 +51,8 @@ internal static class GameDataGate
             var paks = supplied ? null : AfInstallLocator.FindPaksDirectory();
             var context = string.Join('|', culture, GameDataRegistry.SupplyRevision,
                 supplied ? "supplied" : ModLoadStore.ModsEnabled.ToString());
-            string[] files = supplied ? [] : GameDataRegistry.RegistryCandidates().Concat([
-                GameAssetProvider.UserMappingsPath, Path.Combine(AppContext.BaseDirectory, "Mappings.usmap"),
+            string[] files = supplied ? [] : GameDataRegistry.RegistryCandidates()
+                .Concat(GameAssetProvider.ConventionalMappingsCandidates).Concat([
                 ModLoadStore.ConfigPath, ModLoadStore.DisabledModsPath, ModLoadStore.EnabledOfficialModsPath])
                 // The game's own EnabledMods decides mods the player has not chosen for here.
                 .Concat(ModIoInstallLocator.GameUserSettingsPaths())
@@ -87,7 +87,7 @@ internal static class GameDataGate
             if (_inputFingerprint is null) _ = EnsureCurrentInputs();
             var paks = AfInstallLocator.FindPaksDirectory();
             if (paks is null) return null;
-            var mappings = GameAssetProvider.FindConventionalMappings() ?? string.Empty;
+            var mappings = GameAssetProvider.FindConventionalMappings(paks) ?? string.Empty;
             var disabledModsStamp = File.Exists(ModLoadStore.DisabledModsPath)
                 ? File.GetLastWriteTimeUtc(ModLoadStore.DisabledModsPath).Ticks.ToString(System.Globalization.CultureInfo.InvariantCulture)
                 : string.Empty;
@@ -95,7 +95,7 @@ internal static class GameDataGate
                 ModLoadStore.ModsEnabled, disabledModsStamp);
             if (!Providers.TryGetValue(key, out var provider))
             {
-                provider = GameAssetProvider.CreateForLocalInstall(culture: culture);
+                provider = GameAssetProvider.CreateForLocalInstall(mappingsPath: mappings.Length == 0 ? null : mappings, culture: culture);
                 if (provider is not null) Providers[key] = provider;
             }
 
