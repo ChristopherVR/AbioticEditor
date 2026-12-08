@@ -2,6 +2,40 @@
 
 All notable changes to this project are documented here.
 
+## [2.39.0] - 2026-12-08
+
+### Features
+- Tend planted trees and control live brewing
+- Show brewing controls in the live editor
+- Refresh Festive Feast items and show brew variants
+- Show Festive Feast brewing recipes and tree plots
+
+
+### Bug Fixes
+- Explain unavailable brewing controls
+- Report the legacy mappings as stale on Festive Feast
+- Show the actual growth stage of live tree plots
+- Show Festive Feast apple trees without unsafe live edits
+- Read item upgrades from old and Festive Feast saves
+- Choose the right game mappings for Festive Feast
+- Load the right mods for the selected game install
+
+
+### Documentation
+- Explain live tree and brewing controls
+- Record Festive Feast compatibility checks
+
+
+### Testing
+- Keep brewing references out of player unlock coverage
+- Exercise legacy upgrade filtering after Festive Feast
+
+
+### CI
+- Bound Windows Nexus release descriptions
+- Retire AbioticEditor NuGet publication
+
+
 ## [2.38.0] - 2026-12-02
 
 ### Features
