@@ -135,10 +135,13 @@ public sealed class ItemUpgradeCatalogTests
     public void A_game_row_keyed_by_a_recipe_never_becomes_an_item()
     {
         var registry = Registry();
-        Assert.Contains(registry.ItemUpgrades!, upgrade => upgrade.SourceId == "recipe_makeshift_screwdriver");
+        // The flat table no longer emits a recipe ID as the item being upgraded.
+        // Include the legacy edge here so this regression is exercised with either snapshot.
+        ItemUpgrade[] upgrades = [.. registry.ItemUpgrades!.Where(x => x.SourceId != "recipe_makeshift_screwdriver"),
+            new("recipe_makeshift_screwdriver", "handdrill", [])];
 
-        var catalog = Catalog();
         var items = registry.Items!.Select(item => item.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var catalog = ItemUpgradeCatalog.FromRegistry(upgrades, items);
         Assert.Null(catalog.UpgradeFor("recipe_makeshift_screwdriver"));
         Assert.All(catalog.Upgrades, upgrade =>
         {
@@ -147,7 +150,7 @@ public sealed class ItemUpgradeCatalogTests
         });
 
         // Without an item list (an old host) the first producer still wins, which is the real one.
-        Assert.Equal("screwdriver", ItemUpgradeCatalog.FromRegistry(registry.ItemUpgrades!).SourceOf("handdrill")?.SourceId);
+        Assert.Equal("screwdriver", ItemUpgradeCatalog.FromRegistry(upgrades).SourceOf("handdrill")?.SourceId);
     }
 
     [Fact]
