@@ -16,8 +16,8 @@ public class RecipeDiscoveryTests
     [Theory]
     // A future patch adding a new recipe table must be picked up.
     [InlineData("AbioticFactor/Content/Blueprints/DataTables/DT_BakingRecipes.uasset", true)]
-    [InlineData("abioticfactor/content/blueprints/datatables/dt_brewingrecipes.uasset", true)]
-    // The three known tables are loaded by name - not "discovered".
+    [InlineData("abioticfactor/content/blueprints/datatables/dt_brewingrecipes.uasset", false)]
+    // Known tables are loaded by name - not "discovered".
     [InlineData("AbioticFactor/Content/Blueprints/DataTables/DT_Recipes.uasset", false)]
     [InlineData("AbioticFactor/Content/Blueprints/DataTables/DT_SoupRecipes.uasset", false)]
     [InlineData("AbioticFactor/Content/Blueprints/DataTables/DT_ChemistryRecipes.uasset", false)]
@@ -63,6 +63,24 @@ public class RecipeDiscoveryTests
         {
             Assert.Equal(0, miscRows);
         }
+    }
+
+    [Fact]
+    public void Festive_Feast_brews_are_a_separate_station_catalog()
+    {
+        using var provider = GameAssetProvider.CreateForLocalInstall(includeMods: false);
+        if (provider is null || !provider.HasMappings ||
+            !provider.AssetPaths.Any(path => path.EndsWith("/DT_BrewingRecipes.uasset", StringComparison.OrdinalIgnoreCase)))
+            return;
+
+        var infos = RecipeCatalog.LoadInfosFrom(provider);
+        var brews = infos.Where(r => r.RequiresBrewingLiquid).ToArray();
+        string[] expected = ["antebeer", "spudshine", "bouncymary", "cocoa_hot", "fizzycider",
+            "eggnog", "mulledwine_hot", "tomatojuice", "pepperminttea"];
+        Assert.All(expected, id => Assert.Contains(brews, r => r.Id == id && r.CreatesItemId is not null));
+        Assert.All(brews, r => Assert.Equal(["Deployable_Bench_Brewing"], r.BenchList));
+        Assert.Contains(infos, r => r.Id == "recipe_bench_brewing" && !r.RequiresBrewingLiquid);
+        Assert.Contains(infos, r => r.Id == "recipe_holidayroast" && !r.RequiresBrewingLiquid);
     }
 
     /// <summary>DT_ChemistryRecipes carries a CraftDuration_ column RecipeCatalog did not used

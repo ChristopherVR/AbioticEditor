@@ -3499,6 +3499,8 @@ Nothing is written until you press SAVE, and REVERT undoes it before then.</valu
   <data name="PlayerRecipes_BadgeLocked" xml:space="preserve"><value>LOCKED</value></data>
   <data name="PlayerRecipes_BadgeUnlocked" xml:space="preserve"><value>UNLOCKED</value></data>
   <data name="PlayerRecipes_CategorySoups" xml:space="preserve"><value>SOUPS</value></data>
+  <data name="PlayerRecipes_BrewingTitle" xml:space="preserve"><value>Brewing Station recipes</value></data>
+  <data name="PlayerRecipes_BrewingHelp" xml:space="preserve"><value>Combine the listed ingredient with a liquid at the Brewing Station. The liquid can change the effects. These recipes are reference only and are not player unlocks.</value></data>
   <data name="PlayerRecipes_CategoryChemistry" xml:space="preserve"><value>CHEMISTRY</value></data>
   <data name="PlayerRecipes_MakesCount" xml:space="preserve"><value>Makes {0}×</value></data>
   <data name="PlayerRecipes_NoIngredientsRecorded" xml:space="preserve"><value>(no ingredients recorded)</value></data>

@@ -13,7 +13,7 @@ namespace AbioticEditor.Core.Items;
 /// <param name="CreatesItemId">Row name of the crafted item (null if unreadable).</param>
 /// <param name="Count">How many items one craft produces.</param>
 /// <param name="Category">Recipe category enum value name, e.g. <c>Tools</c>.</param>
-/// <param name="Source">Which table the row came from: Crafting, Soup, Chemistry, or
+/// <param name="Source">Which table the row came from: Crafting, Soup, Chemistry, Brewing, or
 /// Misc for rows from dynamically discovered <c>DT_*Recipes</c> tables.</param>
 /// <param name="Ingredients">What the craft consumes.</param>
 /// <param name="Benches">Item rows of required benches, e.g. <c>Deployable_Bench_Crafting</c>.</param>
@@ -35,6 +35,9 @@ public sealed record RecipeInfo(
     IReadOnlyList<string>? Benches = null,
     double? CraftDurationSeconds = null)
 {
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool RequiresBrewingLiquid => Source == RecipeCatalog.BrewingSource;
+
     // Derived from the fields above, so writing them into the bundled registry would only make
     // the download bigger and could not be read back (they have no setter).
     [System.Text.Json.Serialization.JsonIgnore]
@@ -55,11 +58,16 @@ public sealed record RecipeIngredient(string ItemId, int Count);
 /// </summary>
 public static class RecipeCatalog
 {
+    public const string BrewingSource = "Brewing";
+    private const string BrewingTable = "AbioticFactor/Content/Blueprints/DataTables/DT_BrewingRecipes";
+    private const string BrewingStation = "Deployable_Bench_Brewing";
+
     private static readonly (string Path, string Source)[] Tables =
     {
         ("AbioticFactor/Content/Blueprints/DataTables/DT_Recipes", "Crafting"),
         ("AbioticFactor/Content/Blueprints/DataTables/DT_SoupRecipes", "Soup"),
         ("AbioticFactor/Content/Blueprints/DataTables/DT_ChemistryRecipes", "Chemistry"),
+        (BrewingTable, BrewingSource),
     };
 
     /// <summary>Source label given to rows from tables found by <see cref="DiscoverExtraTables"/>.</summary>
@@ -139,6 +147,8 @@ public static class RecipeCatalog
         var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var (path, source) in Tables)
         {
+            // Before 1.6 there is no brewing table. Absence is expected; unreadable present tables still log a warning.
+            if (source == BrewingSource && !provider.AssetPaths.Contains(path + ".uasset", StringComparer.OrdinalIgnoreCase)) continue;
             LoadTableInto(provider, path, source, result, seen);
         }
 
@@ -252,6 +262,13 @@ public static class RecipeCatalog
                     }
                 }
             }
+        }
+        // The shared row struct says Crafting for base brewing rows, but these rows are run by the
+        // Brewing Station. Liquid is selected by the player, not a fixed item-table ingredient.
+        if (source == BrewingSource)
+        {
+            benches.Clear();
+            benches.Add(BrewingStation);
         }
         return new RecipeInfo(id, createsItem, count, category, source, ingredients, benches, craftDuration);
     }

@@ -36,6 +36,13 @@ public sealed class GardenPlotPlantingTests
         return SaveGame.LoadFrom(ms);
     }
 
+    [Theory]
+    [InlineData("/Game/Blueprints/DeployedObjects/Farming/Deployed_TreePlot_Barrel.Deployed_TreePlot_Barrel_C", true)]
+    [InlineData("/Game/Blueprints/DeployedObjects/Farming/GardenPlot_Small.GardenPlot_Small_C", false)]
+    [InlineData("/Game/Blueprints/DeployedObjects/Farming/FarmingPlot_BP_TreePlot_Barrel.FarmingPlot_BP_TreePlot_Barrel_C", false)]
+    public void Only_the_deployed_tree_plot_class_enters_the_tree_read_only_path(string classPath, bool expected)
+        => Assert.Equal(expected, GardenPlotsFeature.IsTreePlot(classPath));
+
     [Fact]
     public void Empty_and_planted_small_plots_both_exist_and_differ_only_in_the_proxy_array()
     {

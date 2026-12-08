@@ -63,10 +63,28 @@ public sealed class GardenPlotsFeature : DeployedCareFeature
     public override string Id => "garden-plots";
     public override string DisplayName => "Garden plots";
     public override string Description => "Water, fertilizer and planted crops. Save changes before opening the world in game.";
-    protected override bool IncludesEntry(IList<FPropertyTag> props) => ClassName(props).Contains("/Farming/GardenPlot_", StringComparison.Ordinal);
+    internal static bool IsTreePlot(string classPath)
+        => classPath.Contains("/Farming/Deployed_TreePlot_Barrel.", StringComparison.Ordinal);
+
+    protected override bool IncludesEntry(IList<FPropertyTag> props)
+        => ClassName(props).Contains("/Farming/GardenPlot_", StringComparison.Ordinal) || IsTreePlot(ClassName(props));
+    protected override string LabelFor(int ordinal, string key, IList<FPropertyTag> props)
+        => IsTreePlot(ClassName(props)) ? $"Tree garden plot {ordinal}" : base.LabelFor(ordinal, key, props);
     protected override IReadOnlyList<WorldMapField> ReadFields(IList<FPropertyTag> props)
     {
         var fields = new List<WorldMapField>();
+        if (IsTreePlot(ClassName(props)))
+        {
+            // Until we have a game-authored tree plot save, do not reuse regular crop limits or fabricate saved tags.
+            fields.Add(new("plot-kind", "Plot type", "Tree garden plot", WorldFieldKind.Text, false));
+            foreach (var proxy in Elements(props, "ItemProxies_"))
+            {
+                if (proxy.FindByPrefix("SpotIndex_")?.Property?.Value is not int spot ||
+                    Struct(proxy, "ItemRow_")?.FindByPrefix("RowName")?.Property?.Value?.ToString() is not { } crop) continue;
+                fields.Add(new($"crop:{spot}", $"Spot {spot + 1} crop", crop, WorldFieldKind.Text, false));
+            }
+            return fields;
+        }
         var data = Struct(props, "ChangableData_");
         if (data?.FindByPrefix("LiquidLevel_")?.Property?.Value is int water)
             fields.Add(new("water", "Water stored", Number(water), WorldFieldKind.Integer, true, Hint: $"Maximum {WaterCapacity(props):N0} stored water units."));

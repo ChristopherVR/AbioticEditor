@@ -700,7 +700,8 @@ else
     /// instead of showing the wrong picture.
     /// </summary>
     private static string GardenPlotItemId(WorldMapEntry entry)
-        => entry.Key.Contains("GardenPlot_Large", StringComparison.OrdinalIgnoreCase) ? "Deployable_GardenPlot_Large"
+        => entry.Label.StartsWith("Tree garden plot", StringComparison.Ordinal) ? "gardenplot_treeplot_barrel"
+            : entry.Key.Contains("GardenPlot_Large", StringComparison.OrdinalIgnoreCase) ? "Deployable_GardenPlot_Large"
             : entry.Key.Contains("GardenPlot_Medium", StringComparison.OrdinalIgnoreCase) ? "Deployable_GardenPlot_Medium"
             : entry.Key.Contains("GardenPlot_Round", StringComparison.OrdinalIgnoreCase) ? "Deployable_GardenPlot_Round"
             : "Deployable_GardenPlot";

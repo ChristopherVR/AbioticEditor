@@ -76,6 +76,19 @@
         <p><strong>@L.Resource("RecipeGuide_CheckPrompt")</strong><small>@L.Resource("RecipeGuide_CheckHelp")</small></p>
         <button type="button" class="primary" disabled="@(_rows is null || _checkingRecipes || _recipeWriteBusy)" @onclick="CheckRecipes">@L.Resource("RecipeGuide_CheckAction")</button>
     </div>
+    @if (_brews.Count > 0)
+    {
+        <details class="rb-research-queue">
+            <summary>@L.Resource("PlayerRecipes_BrewingTitle") (@_brews.Count)</summary>
+            <p class="rb-help">@L.Resource("PlayerRecipes_BrewingHelp")</p>
+            <ul>
+                @foreach (var brew in _brews)
+                {
+                    <li><strong>@(brew.CreatesItemId is { } output ? CraftItemName(output) : PlainNames.Words(brew.Id))</strong>: @IngredientsText(brew) (@L.Resource("PlayerRecipes_MakesCount", brew.Count))</li>
+                }
+            </ul>
+        </details>
+    }
     <div class="rb-toolbar">
         <input type="search" placeholder="@L.Resource("PlayerRecipes_SearchPlaceholder")" aria-label="@L.Resource("PlayerRecipes_SearchPlaceholder")"
                @bind="Search" @bind:event="oninput" />
@@ -312,6 +325,7 @@
 
     private IPlayerRecipesSession? _boundSession;
     private IReadOnlyList<RecipeRow>? _rows;
+    private IReadOnlyList<RecipeInfo> _brews = [];
     private ILookup<string, RecipeInfo>? _usedIn;
     private AbioticEditor.Core.Items.ItemUpgradeCatalog _itemUpgrades = AbioticEditor.Core.Items.ItemUpgradeCatalog.Empty;
     // World story progress for the unlock gate (null = unknown, nothing gated) and the
@@ -366,6 +380,7 @@
         _catalogRefreshing = false;
         _boundRecipeIdentity = source.RecipeTargetIdentity;
         _rows = null;
+        _brews = [];
         ResetWorkflow();
         CloseOwnDetail();
         // Mounting the game paks is expensive; keep it off the render path (native rule).
@@ -389,7 +404,9 @@
     private void ApplyCatalog(RecipeCatalogSnapshot snapshot)
     {
         var selectedId = _selected?.Info.Id;
-        var infos = snapshot.Recipes;
+        _brews = snapshot.Recipes.Where(info => info.RequiresBrewingLiquid).ToArray();
+        // A station recipe is not a player recipe unlock. Do not stage its row in save data.
+        var infos = snapshot.Recipes.Where(info => !info.RequiresBrewingLiquid).ToArray();
         _catalogSnapshot = snapshot;
         _recipeGraph = new RecipeGraph(infos, snapshot.Items.Select(item => item.Id));
         _acquisitionIndex = new ItemAcquisitionIndex(snapshot.Items, snapshot.Traders, snapshot.Codex.Fish);
