@@ -198,7 +198,7 @@ else
                                     @if (!field.Editable)
                                     {
                                         var shownValue = DisplayFieldValue(selected, field);
-                                        <span class="world-feature-field-value">@(string.IsNullOrEmpty(shownValue) ? L.Inventory("empty") : shownValue)</span>
+                                        <span class="world-feature-field-value">@(string.IsNullOrEmpty(shownValue) ? (feature.Id == "brewing-stations" && field.Id == "process" ? L.Resource("Live_BrewingControlsUnavailable") : L.Inventory("empty")) : shownValue)</span>
                                     }
                                     else if (field.Kind == WorldFieldKind.Bool)
                                     {
@@ -582,7 +582,7 @@ else
     private string? DisplayFieldValue(WorldMapEntry entry, WorldMapField field)
     {
         if ((IsGardenFeature && (field.Id.StartsWith("crop:", StringComparison.Ordinal) || field.Id.StartsWith("cartridge:", StringComparison.Ordinal)))
-            || (FeatureId == "chemistry-benches" && field.Id.StartsWith("flask:", StringComparison.Ordinal)))
+            || (FeatureId is ("chemistry-benches" or "brewing-stations") && field.Id.StartsWith("flask:", StringComparison.Ordinal)))
             return Items.Find(field.Value)?.DisplayName ?? PlainNames.Words(field.Value);
         if (IsPowerSockets
             && string.Equals(field.Id, "pluggedInDevice", StringComparison.OrdinalIgnoreCase)
