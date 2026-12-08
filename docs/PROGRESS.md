@@ -1,5 +1,17 @@
 # Abiotic Editor - Session history
 
+## Live planted trees and Brewing Stations (2026-12-08)
+
+- Live World > Garden Plots can change the stage and progress of a planted tree.
+  The bridge reads the actual spot limit, uses the game's setters and verifies
+  the reported value. An empty tree plot and its plant identity stay read-only.
+- Live World > Brewing Stations shows the active state, available liquid and the
+  contents of known slots. Start uses the game's recipe, character and input
+  checks. Stop ends an active brew without forcing completion or inventing a
+  timer; the normal game decides whether another cycle can start.
+- These operations require the host of a running world. They do not add a
+  separate offline editing path for the new save fields.
+
 ## Festive Feast game data and compatibility (2026-12-08)
 
 - Verified the Steam release 1.6.0.33360, build 27212066. The new schema is bundled
