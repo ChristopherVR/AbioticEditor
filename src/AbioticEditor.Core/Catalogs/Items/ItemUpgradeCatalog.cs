@@ -107,53 +107,60 @@ public sealed class ItemUpgradeCatalog
     private static void ParseRows(UDataTable? dt, List<ItemUpgrade> upgrades)
     {
         if (dt is null) return;
-        foreach (var kv in dt.RowMap)
-        {
-            var sourceId = kv.Key.Text;
-            if (string.IsNullOrEmpty(sourceId)) continue;
+        foreach (var row in dt.RowMap)
+            ParseRow(row.Key.Text, row.Value, upgrades);
+    }
 
-            foreach (var p in kv.Value.Properties)
+    internal static void ParseRow(string sourceId, FStructFallback row, List<ItemUpgrade> upgrades)
+    {
+        if (string.IsNullOrEmpty(sourceId)) return;
+        // Festive Feast stores one edge per row with an explicit input. The row name often
+        // matches the output, not the source. Earlier builds key a nested Upgrades array by source.
+        var input = row.Properties.FirstOrDefault(p => p.Name.Text.MatchesUnrealProperty("InputItem_"));
+        if (input is not null)
+        {
+            if (RowNameOf(input.Tag?.GenericValue) is { } inputId)
+                AddUpgrade(inputId, row, upgrades);
+            return;
+        }
+
+        foreach (var property in row.Properties)
+        {
+            if (!property.Name.Text.StartsWith("Upgrades", StringComparison.Ordinal)) continue;
+            foreach (var entry in StructArray(property.Tag?.GenericValue))
+                AddUpgrade(sourceId, entry, upgrades);
+        }
+    }
+
+    private static void AddUpgrade(string input, FStructFallback entry, List<ItemUpgrade> upgrades)
+    {
+        string? output = null;
+        var required = new List<RecipeIngredient>();
+        foreach (var property in entry.Properties)
+        {
+            if (property.Name.Text.MatchesUnrealProperty("OutputItem_"))
             {
-                if (!p.Name.Text.StartsWith("Upgrades", StringComparison.Ordinal)) continue;
-                foreach (var entry in StructArray(p.Tag?.GenericValue))
+                output = RowNameOf(property.Tag?.GenericValue);
+            }
+            else if (property.Name.Text.MatchesUnrealProperty("RequiredItems_"))
+            {
+                foreach (var requirement in StructArray(property.Tag?.GenericValue))
                 {
-                    string? output = null;
-                    var required = new List<RecipeIngredient>();
-                    foreach (var ep in entry.Properties)
+                    string? itemId = null;
+                    var count = 1;
+                    foreach (var field in requirement.Properties)
                     {
-                        if (ep.Name.Text.StartsWith("OutputItem", StringComparison.Ordinal))
-                        {
-                            output = RowNameOf(ep.Tag?.GenericValue);
-                        }
-                        else if (ep.Name.Text.StartsWith("RequiredItems", StringComparison.Ordinal))
-                        {
-                            foreach (var req in StructArray(ep.Tag?.GenericValue))
-                            {
-                                string? itemId = null;
-                                var n = 1;
-                                foreach (var rp in req.Properties)
-                                {
-                                    if (rp.Name.Text.StartsWith("Item", StringComparison.Ordinal)
-                                        && !rp.Name.Text.StartsWith("ItemCount", StringComparison.Ordinal))
-                                    {
-                                        itemId ??= RowNameOf(rp.Tag?.GenericValue);
-                                    }
-                                    else if (rp.Name.Text.StartsWith("Count", StringComparison.Ordinal))
-                                    {
-                                        n = rp.Tag?.GenericValue switch { int i => i, byte b => b, _ => 1 };
-                                    }
-                                }
-                                if (!string.IsNullOrEmpty(itemId)) required.Add(new RecipeIngredient(itemId!, n));
-                            }
-                        }
+                        if ((field.Name.Text.StartsWith("Item", StringComparison.Ordinal) &&
+                            !field.Name.Text.StartsWith("ItemCount", StringComparison.Ordinal)))
+                            itemId ??= RowNameOf(field.Tag?.GenericValue);
+                        else if (field.Name.Text.MatchesUnrealProperty("Count_"))
+                            count = field.Tag?.GenericValue switch { int i => i, byte b => b, _ => 1 };
                     }
-                    if (!string.IsNullOrEmpty(output))
-                    {
-                        upgrades.Add(new ItemUpgrade(sourceId, output!, required));
-                    }
+                    if (itemId is not null) required.Add(new RecipeIngredient(itemId, count));
                 }
             }
         }
+        if (output is not null) upgrades.Add(new ItemUpgrade(input, output, required));
     }
 
     private static IEnumerable<FStructFallback> StructArray(object? value)
@@ -171,6 +178,7 @@ public sealed class ItemUpgradeCatalog
     {
         if (value is FScriptStruct ss) value = ss.StructType;
         if (value is not FStructFallback sf) return null;
-        return sf.Properties.FirstOrDefault(p => p.Name.Text == "RowName")?.Tag?.GenericValue?.ToString();
+        var name = sf.Properties.FirstOrDefault(p => p.Name.Text == "RowName")?.Tag?.GenericValue?.ToString();
+        return string.IsNullOrWhiteSpace(name) || name == "None" ? null : name;
     }
 }

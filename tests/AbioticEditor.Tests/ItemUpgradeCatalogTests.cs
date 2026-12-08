@@ -2,6 +2,9 @@ using AbioticEditor.Core.Assets;
 using AbioticEditor.Core.Items;
 using AbioticEditor.Core.PlayerSaves;
 using AbioticEditor.Web.Models;
+using CUE4Parse.UE4.Assets.Objects;
+using CUE4Parse.UE4.Assets.Objects.Properties;
+using CUE4Parse.UE4.Objects.UObject;
 using Xunit.Abstractions;
 
 namespace AbioticEditor.Tests;
@@ -18,6 +21,47 @@ public sealed class ItemUpgradeCatalogTests
     public ItemUpgradeCatalogTests(ITestOutputHelper output)
     {
         _output = output;
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Legacy_and_Festive_Feast_rows_read_the_same_upgrade(bool flat)
+    {
+        static FPropertyTag Tag(string name, FPropertyTagType tag) => new() { Name = new FName(name), Tag = tag };
+        static StructProperty Handle(string name) => new(new FScriptStruct(new FStructFallback(
+            [Tag("RowName", new NameProperty(new FName(name)))])));
+        static ArrayProperty Rows(params FStructFallback[] rows) => new(new UScriptArray(
+            rows.Select(row => (FPropertyTagType)new StructProperty(new FScriptStruct(row))).ToList(), "StructProperty"));
+
+        var materials = new FStructFallback([Tag("Item_legacyHash", Handle("scrap")), Tag("Count_legacyHash", new IntProperty(4))]);
+        var edge = new FStructFallback([Tag("OutputItem", Handle("output")), Tag("RequiredItems", Rows(materials))]);
+        if (flat) edge.Properties.Add(Tag("InputItem", Handle("source")));
+        var row = flat ? edge : new FStructFallback([Tag("Upgrades_legacyHash", Rows(edge))]);
+        var actual = new List<ItemUpgrade>();
+
+        ItemUpgradeCatalog.ParseRow(flat ? "output" : "source", row, actual);
+
+        var upgrade = Assert.Single(actual);
+        Assert.Equal("source", upgrade.SourceId);
+        Assert.Equal("output", upgrade.OutputId);
+        Assert.Equal(new RecipeIngredient("scrap", 4), Assert.Single(upgrade.Required));
+    }
+
+    [Fact]
+    public void Festive_Feast_reads_explicit_upgrade_input_and_costs()
+    {
+        using var provider = GameAssetProvider.CreateForLocalInstall(includeMods: false);
+        if (provider is null || !provider.HasMappings) return;
+        var table = provider.TryLoadDataTable("AbioticFactor/Content/Blueprints/DataTables/DT_ItemUpgrades");
+        if (table is null || table.RowStructName != "ItemUpgrade") return;
+
+        var upgrades = ItemUpgradeCatalog.LoadFrom(provider);
+        var forge = upgrades.UpgradeFor("armor_chest_forge");
+        Assert.NotNull(forge);
+        Assert.Equal("armor_chest_forge_U1", forge.OutputId);
+        Assert.Contains(forge.Required, ingredient => ingredient.ItemId == "scrap_leather" && ingredient.Count == 4);
+        Assert.True(upgrades.Count >= 80);
     }
 
     [Fact]
