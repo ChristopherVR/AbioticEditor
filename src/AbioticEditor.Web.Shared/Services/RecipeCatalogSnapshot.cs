@@ -27,4 +27,5 @@ public sealed record RecipeCatalogSnapshot(
     /// <summary>Stock from the same installed load or registry; absent evidence never uses the unrelated built-in roster.</summary>
     public IReadOnlyList<TraderInfo> Traders { get; init; } = [];
     public RecipeLearningCatalogData? RecipeLearning { get; init; }
+    public IReadOnlyList<BrewingKicker> BrewingKickers { get; init; } = [];
 }

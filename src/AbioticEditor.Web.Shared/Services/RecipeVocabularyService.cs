@@ -135,6 +135,7 @@ public sealed class RecipeVocabularyService
                         ItemVariants = variants,
                         Traders = traders,
                         RecipeLearning = LoadRecipeLearningCached(provider),
+                        BrewingKickers = BrewingKickerCatalog.LoadFrom(provider),
                     };
                 }
             }
@@ -157,6 +158,7 @@ public sealed class RecipeVocabularyService
             Registry = registry,
             ItemVariants = registry?.ItemVariants,
             Traders = registry?.Traders ?? [],
+            BrewingKickers = registry?.BrewingKickers ?? [],
             RecipeLearning = registry?.RecipeLearning is { SchemaVersion: RecipeLearningCatalog.CurrentSchemaVersion } learning ? learning : null,
         };
     }

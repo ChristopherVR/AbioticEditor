@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 2,
-  "GameVersion": "1.5.0.31459",
+  "GameVersion": "1.6.0.33360",
   "Culture": "ja",
   "Items": [
     {
@@ -1452,7 +1452,8 @@
       "IsWeapon": false,
       "Weight": 0.1,
       "Tags": [
-        "Item.Material.Biological"
+        "Item.Material.Biological",
+        "Item.Seed.Tree"
       ],
       "ContainerCapacity": 0,
       "EquipSlot": 1,
@@ -11706,7 +11707,7 @@
       "IsWeapon": false,
       "Weight": 0.1,
       "Tags": [
-        "Item.Distillation"
+        "Item.Distillation.Bad"
       ],
       "ContainerCapacity": 0,
       "EquipSlot": 1,
@@ -13444,6 +13445,42 @@
       }
     },
     {
+      "Id": "gardenplot_treeplot_barrel",
+      "DisplayName": "\u6728\u306E\u30AC\u30FC\u30C7\u30F3\u30D7\u30ED\u30C3\u30C8",
+      "Description": "\u6728\u3092\u4E38\u3054\u30681\u672C\u80B2\u3066\u3089\u308C\u308B\u3060\u3051\u306E\u571F\u58CC\u3092\u5099\u3048\u305F\u7279\u5225\u306A\u30AC\u30FC\u30C7\u30F3\u30D7\u30ED\u30C3\u30C8\u3002\u6728\u306E\u6210\u9577\u306F\u9045\u304F\u3001\u3088\u308A\u591A\u304F\u306E\u6C34\u304C\u5FC5\u8981\u306B\u306A\u308A\u307E\u3059\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_farmplot_treeplot_barrel.itemicon_farmplot_treeplot_barrel",
+      "StackSize": 1,
+      "MaxDurability": 200,
+      "IsWeapon": false,
+      "Weight": 50,
+      "Tags": [
+        "Item.Deployable"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 1000,
+      "AllowedLiquids": [
+        1
+      ],
+      "Stats": {
+        "Repair": {
+          "ItemId": "hexwood",
+          "QuantityMin": 1,
+          "QuantityMax": 1
+        },
+        "Salvage": {
+          "Drops": [
+            {
+              "ItemId": "hexwood",
+              "QuantityMin": 2,
+              "QuantityMax": 2,
+              "ChanceToDrop": 1
+            }
+          ]
+        }
+      }
+    },
+    {
       "Id": "pistol_security",
       "DisplayName": "\u30BB\u30AD\u30E5\u30EA\u30C6\u30A3\u30D4\u30B9\u30C8\u30EB",
       "Description": "\u65BD\u8A2D\u8B66\u5099\u7528\u306E\u6A19\u6E96\u652F\u7D66\u306E\u706B\u5668\u3002",
@@ -14724,7 +14761,7 @@
       ],
       "ContainerCapacity": 0,
       "EquipSlot": 1,
-      "MaxLiquid": 800,
+      "MaxLiquid": 1600,
       "AllowedLiquids": [
         8
       ],
@@ -18024,7 +18061,7 @@
       ],
       "ContainerCapacity": 0,
       "EquipSlot": 1,
-      "MaxLiquid": 1500,
+      "MaxLiquid": 3000,
       "AllowedLiquids": [
         8
       ],
@@ -27959,8 +27996,25 @@
         "Item.Deployable.Small",
         "Item.NoDespawn",
         "Item.Deployable.NoSecondaryPlace",
-        "Item.Deployable.NoDefaultAnims",
         "Item.Deployable.NoClipboard"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": []
+    },
+    {
+      "Id": "fig_floydson",
+      "DisplayName": "\u30D5\u30ED\u30A4\u30C9\u30BD\u30F3",
+      "Description": "\u52E4\u52C9\u3055\u3068\u5B8C\u74A7\u4E3B\u7FA9\u3067\u77E5\u3089\u308C\u308B\u30AA\u30D5\u30A3\u30B9\u306E\u4EF2\u9593\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_fig_floydson.itemicon_fig_floydson",
+      "StackSize": 1,
+      "MaxDurability": 100,
+      "IsWeapon": false,
+      "Weight": 1,
+      "Tags": [
+        "Item.Deployable.Small",
+        "Item.NoDespawn"
       ],
       "ContainerCapacity": 0,
       "EquipSlot": 1,
@@ -28238,6 +28292,48 @@
               "QuantityMin": 2,
               "QuantityMax": 3,
               "ChanceToDrop": 0.5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Id": "Deployable_Bench_Brewing",
+      "DisplayName": "\u91B8\u9020\u30B9\u30C6\u30FC\u30B7\u30E7\u30F3",
+      "Description": "\u30AA\u30FC\u30AC\u30CB\u30C3\u30AF\u7D20\u6750\u3068\u4EFB\u610F\u306E\u6DB2\u4F53\u3092\u4F7F\u3063\u3066\u3001\u723D\u5FEB\u306A\u540D\u3082\u7121\u304D\u98F2\u6599\u3092\u91B8\u9020\u3067\u304D\u308B\u88C5\u7F6E\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/icon_itemicon_brewingbench.icon_itemicon_brewingbench",
+      "StackSize": 1,
+      "MaxDurability": 500,
+      "IsWeapon": false,
+      "Weight": 18,
+      "Tags": [
+        "Item.NoDespawn",
+        "Item.Deployable.Bench"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Salvage": {
+          "Drops": [
+            {
+              "ItemId": "hose",
+              "QuantityMin": 1,
+              "QuantityMax": 1,
+              "ChanceToDrop": 1
+            },
+            {
+              "ItemId": "screws",
+              "QuantityMin": 2,
+              "QuantityMax": 2,
+              "ChanceToDrop": 1
+            },
+            {
+              "ItemId": "scrap_metal",
+              "QuantityMin": 1,
+              "QuantityMax": 1,
+              "ChanceToDrop": 1
             }
           ]
         }
@@ -29094,8 +29190,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 33.75,
-          "ThirstFill": 15.48,
+          "HungerFill": 24,
+          "ThirstFill": 8,
           "FatigueFill": 0,
           "SanityFill": 5,
           "BuffsApplied": [
@@ -29133,8 +29229,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 46.25,
-          "ThirstFill": 13.73,
+          "HungerFill": 34,
+          "ThirstFill": 8,
           "FatigueFill": 0,
           "SanityFill": 5,
           "BuffsApplied": []
@@ -30314,8 +30410,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 34.95,
-          "ThirstFill": 22.55,
+          "HungerFill": 26,
+          "ThirstFill": 8,
           "FatigueFill": 0,
           "SanityFill": 0,
           "BuffsApplied": []
@@ -30390,8 +30486,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 35.39,
-          "ThirstFill": 15.7,
+          "HungerFill": 32,
+          "ThirstFill": 8,
           "FatigueFill": 0,
           "SanityFill": 3,
           "BuffsApplied": []
@@ -30562,9 +30658,7 @@
           "ThirstFill": 15,
           "FatigueFill": -30,
           "SanityFill": 5,
-          "BuffsApplied": [
-            "Debuff_HeatRate"
-          ]
+          "BuffsApplied": []
         },
         "Repair": {
           "ItemId": "scrap_metal",
@@ -32574,7 +32668,7 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 29.85,
+          "HungerFill": 25,
           "ThirstFill": 11.32,
           "FatigueFill": 0,
           "SanityFill": 3,
@@ -33022,7 +33116,7 @@
       "Stats": {
         "Consumable": {
           "HungerFill": 36.25,
-          "ThirstFill": 18.15,
+          "ThirstFill": 10,
           "FatigueFill": 0,
           "SanityFill": 3,
           "BuffsApplied": [
@@ -33079,7 +33173,7 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 45.83,
+          "HungerFill": 40,
           "ThirstFill": 6.34,
           "FatigueFill": 0,
           "SanityFill": 0,
@@ -33107,8 +33201,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 45.78,
-          "ThirstFill": 23.8,
+          "HungerFill": 35,
+          "ThirstFill": 10,
           "FatigueFill": 0,
           "SanityFill": 3,
           "BuffsApplied": [
@@ -33324,7 +33418,7 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 36.98,
+          "HungerFill": 29,
           "ThirstFill": 7.03,
           "FatigueFill": 0,
           "SanityFill": 5,
@@ -33392,8 +33486,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 34.8,
-          "ThirstFill": 6.2,
+          "HungerFill": 28,
+          "ThirstFill": 5,
           "FatigueFill": 0,
           "SanityFill": 5,
           "BuffsApplied": [
@@ -33650,8 +33744,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 39.75,
-          "ThirstFill": 17.46,
+          "HungerFill": 35,
+          "ThirstFill": 10,
           "FatigueFill": 0,
           "SanityFill": 3,
           "BuffsApplied": [
@@ -33740,8 +33834,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 28.4,
-          "ThirstFill": 8.15,
+          "HungerFill": 22,
+          "ThirstFill": 5,
           "FatigueFill": 0,
           "SanityFill": 3,
           "BuffsApplied": [
@@ -33844,8 +33938,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 39.94,
-          "ThirstFill": 14.89,
+          "HungerFill": 35,
+          "ThirstFill": 8,
           "FatigueFill": 0,
           "SanityFill": 3,
           "BuffsApplied": [
@@ -34158,8 +34252,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 33.95,
-          "ThirstFill": 14.8,
+          "HungerFill": 28,
+          "ThirstFill": 8,
           "FatigueFill": 0,
           "SanityFill": 0,
           "BuffsApplied": [
@@ -36295,8 +36389,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 38.5,
-          "ThirstFill": 16.23,
+          "HungerFill": 35,
+          "ThirstFill": 10,
           "FatigueFill": 0,
           "SanityFill": 0,
           "BuffsApplied": [
@@ -36778,8 +36872,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 44.86,
-          "ThirstFill": 18.95,
+          "HungerFill": 22,
+          "ThirstFill": 2,
           "FatigueFill": 0,
           "SanityFill": 0,
           "BuffsApplied": []
@@ -37245,8 +37339,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 33.11,
-          "ThirstFill": 9.94,
+          "HungerFill": 25,
+          "ThirstFill": 6,
           "FatigueFill": 0,
           "SanityFill": 3,
           "BuffsApplied": [
@@ -37314,8 +37408,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 51.2,
-          "ThirstFill": 23.55,
+          "HungerFill": 38,
+          "ThirstFill": 8,
           "FatigueFill": 0,
           "SanityFill": 0,
           "BuffsApplied": [
@@ -37586,8 +37680,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 43.14,
-          "ThirstFill": 20.58,
+          "HungerFill": 40,
+          "ThirstFill": 8,
           "FatigueFill": 0,
           "SanityFill": 3,
           "BuffsApplied": [
@@ -37608,7 +37702,8 @@
       "Tags": [
         "Item.Food",
         "Item.Material.Biological",
-        "Item.Resource.Distillable"
+        "Item.Resource.Distillable",
+        "Item.Seed.Tree"
       ],
       "ContainerCapacity": 0,
       "EquipSlot": 1,
@@ -38199,8 +38294,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 53.17,
-          "ThirstFill": 24.38,
+          "HungerFill": 38,
+          "ThirstFill": 8,
           "FatigueFill": 0,
           "SanityFill": 3,
           "BuffsApplied": [
@@ -39100,8 +39195,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 0,
-          "ThirstFill": 0,
+          "HungerFill": 36,
+          "ThirstFill": 6,
           "FatigueFill": 0,
           "SanityFill": 0,
           "BuffsApplied": [
@@ -39161,8 +39256,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 51.72,
-          "ThirstFill": 21.45,
+          "HungerFill": 36,
+          "ThirstFill": 6,
           "FatigueFill": 0,
           "SanityFill": 3,
           "BuffsApplied": [
@@ -39924,8 +40019,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 35.76,
-          "ThirstFill": 6.07,
+          "HungerFill": 35,
+          "ThirstFill": 5,
           "FatigueFill": 0,
           "SanityFill": 0,
           "BuffsApplied": []
@@ -40085,8 +40180,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 55.34,
-          "ThirstFill": 25.21,
+          "HungerFill": 38,
+          "ThirstFill": 10,
           "FatigueFill": 0,
           "SanityFill": 3,
           "BuffsApplied": [
@@ -41418,8 +41513,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 22.75,
-          "ThirstFill": 10,
+          "HungerFill": 14,
+          "ThirstFill": 7,
           "FatigueFill": 0,
           "SanityFill": 0,
           "BuffsApplied": []
@@ -41519,8 +41614,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 51.77,
-          "ThirstFill": 20.59,
+          "HungerFill": 40,
+          "ThirstFill": 10,
           "FatigueFill": 0,
           "SanityFill": 3,
           "BuffsApplied": [
@@ -41708,8 +41803,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 46.4,
-          "ThirstFill": 7.6,
+          "HungerFill": 34,
+          "ThirstFill": 5,
           "FatigueFill": 0,
           "SanityFill": 5,
           "BuffsApplied": [
@@ -42390,7 +42485,7 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 21,
+          "HungerFill": 16,
           "ThirstFill": 8.75,
           "FatigueFill": 0,
           "SanityFill": 3,
@@ -42605,8 +42700,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 52.43,
-          "ThirstFill": 22.23,
+          "HungerFill": 35,
+          "ThirstFill": 10,
           "FatigueFill": 0,
           "SanityFill": 3,
           "BuffsApplied": [
@@ -42704,8 +42799,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 47.4,
-          "ThirstFill": 21.77,
+          "HungerFill": 32,
+          "ThirstFill": 8,
           "FatigueFill": 0,
           "SanityFill": 0,
           "BuffsApplied": [
@@ -42794,8 +42889,8 @@
       "AllowedLiquids": [],
       "Stats": {
         "Consumable": {
-          "HungerFill": 52.29,
-          "ThirstFill": 21.98,
+          "HungerFill": 40,
+          "ThirstFill": 10,
           "FatigueFill": 0,
           "SanityFill": 3,
           "BuffsApplied": [
@@ -42923,6 +43018,822 @@
               "QuantityMax": 1,
               "ChanceToDrop": 1
             }
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_chocolatebar",
+      "DisplayName": "\u30C1\u30E7\u30B3\u30EC\u30FC\u30C8\u30D0\u30FC",
+      "Description": "\u795D\u796D\u7528\u306E\u30C1\u30E7\u30B3\u30EC\u30FC\u30C8\u306E\u304A\u3084\u3064\u3002\u305D\u306E\u307E\u307E\u5473\u308F\u3046\u3082\u3001\u304A\u83D3\u5B50\u306B\u4F7F\u3046\u3082\u3088\u3057\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_chocolatebar.itemicon_chocolatebar",
+      "StackSize": 4,
+      "MaxDurability": 100,
+      "IsWeapon": false,
+      "Weight": 1,
+      "Tags": [
+        "Item.Material.Plastic",
+        "Item.Sweet",
+        "Item.Food",
+        "Item.Resource.Distillable"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 12,
+          "ThirstFill": 1,
+          "FatigueFill": 0,
+          "SanityFill": 3,
+          "BuffsApplied": []
+        }
+      }
+    },
+    {
+      "Id": "food_brew_antebeer",
+      "DisplayName": "\u30A2\u30F3\u30C6\u30D3\u30FC\u30EB",
+      "Description": "\u6ED1\u3089\u304B\u306A\u53E3\u5F53\u305F\u308A\u3068\u7518\u307F\u306E\u3042\u308B\u672A\u77E5\u306E\u98F2\u307F\u7269\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_Antebeer.itemicon_Antebeer",
+      "StackSize": 8,
+      "MaxDurability": 60,
+      "IsWeapon": false,
+      "Weight": 1,
+      "Tags": [
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 4,
+          "ThirstFill": 20,
+          "FatigueFill": 0,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Debuff_Slippery"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_brew_eggnog",
+      "DisplayName": "\u300C\u30A8\u30C3\u30B0\u300D\u30CE\u30C3\u30B0",
+      "Description": "\u6FC3\u539A\u3067\u30B3\u30AF\u304C\u3042\u308A\u3001\u969B\u7ACB\u3063\u305F\u5375\u306E\u98A8\u5473\u304C\u3059\u308B\u3001\u72EC\u7279\u306A\u98F2\u6599\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_Eggnog.itemicon_Eggnog",
+      "StackSize": 8,
+      "MaxDurability": 60,
+      "IsWeapon": false,
+      "Weight": 1,
+      "Tags": [
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 6,
+          "ThirstFill": 20,
+          "FatigueFill": 0,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Buff_HolidayCheer",
+            "Buff_Eggnog"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_brew_cocoa_hot",
+      "DisplayName": "\u30DB\u30C3\u30C8\u30B3\u30B3\u30A2",
+      "Description": "\u5FC3\u6E29\u307E\u308B\u3001\u795D\u796D\u306E\u30C1\u30E7\u30B3\u30EC\u30FC\u30C8\u98F2\u6599\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_cocoa.itemicon_cocoa",
+      "StackSize": 8,
+      "MaxDurability": 60,
+      "IsWeapon": false,
+      "Weight": 1,
+      "Tags": [
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 6,
+          "ThirstFill": 16,
+          "FatigueFill": 0,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Buff_ToastyTummy",
+            "Buff_HolidayCheer"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_brew_cider",
+      "DisplayName": "\u30D5\u30A3\u30B8\u30FC\u30FB\u30A2\u30C3\u30D7\u30EB\u30B5\u30A4\u30C0\u30FC",
+      "Description": "\u30AF\u30FC\u30EB\u3067\u75FA\u308C\u308B\u98F2\u307F\u7269\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_AppleCider.itemicon_AppleCider",
+      "StackSize": 8,
+      "MaxDurability": 60,
+      "IsWeapon": false,
+      "Weight": 1,
+      "Tags": [
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 4,
+          "ThirstFill": 30,
+          "FatigueFill": 0,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Buff_BrainFreeze",
+            "Buff_Refreshed"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_brew_tomatojuice",
+      "DisplayName": "\u30C8\u30DE\u30C8\u30B8\u30E5\u30FC\u30B9",
+      "Description": "\u3057\u307C\u308A\u305F\u3066\u306E\u30C8\u30DE\u30C8\u30B8\u30E5\u30FC\u30B9\u306E\u723D\u3084\u304B\u306A\u4E00\u676F\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_TomatoJuice.itemicon_TomatoJuice",
+      "StackSize": 8,
+      "MaxDurability": 60,
+      "IsWeapon": false,
+      "Weight": 1,
+      "Tags": [
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 2,
+          "ThirstFill": 25,
+          "FatigueFill": 0,
+          "SanityFill": 0,
+          "BuffsApplied": []
+        }
+      }
+    },
+    {
+      "Id": "food_brew_bouncymary",
+      "DisplayName": "\u30D0\u30A6\u30F3\u30B7\u30FC\u30FB\u30E1\u30A2\u30EA\u30FC",
+      "Description": "\u723D\u3084\u304B\u306A\u5F8C\u5473\u306E\u6B8B\u308B\u3001\u72EC\u7279\u306A\u5473\u308F\u3044\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_BouncyMary.itemicon_BouncyMary",
+      "StackSize": 8,
+      "MaxDurability": 60,
+      "IsWeapon": false,
+      "Weight": 1,
+      "Tags": [
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 2,
+          "ThirstFill": 26,
+          "FatigueFill": 0,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Debuff_Hiccups"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_brew_mulledwine_hot",
+      "DisplayName": "\u30E2\u30EB\u30C9\u30FB\u30B7\u30E3\u30C9\u30A6\u30D9\u30EA\u30FC\u30EF\u30A4\u30F3",
+      "Description": "\u8DB3\u53D6\u308A\u3092\u5305\u307F\u8FBC\u3080\u3001\u9999\u308A\u8C4A\u304B\u306A\u98F2\u6599\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_mulledwine.itemicon_mulledwine",
+      "StackSize": 8,
+      "MaxDurability": 60,
+      "IsWeapon": false,
+      "Weight": 1,
+      "Tags": [
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 0,
+          "ThirstFill": 24,
+          "FatigueFill": 0,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Buff_HolidayCheer",
+            "Buff_Shrouded"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_brew_pepperminttea_hot",
+      "DisplayName": "\u30DA\u30D1\u30FC\u30DF\u30F3\u30C8\u30C6\u30A3\u30FC",
+      "Description": "\u5143\u6C17\u306E\u51FA\u308B\u304A\u8336\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_pepperminttea.itemicon_pepperminttea",
+      "StackSize": 8,
+      "MaxDurability": 60,
+      "IsWeapon": false,
+      "Weight": 1,
+      "Tags": [
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 0,
+          "ThirstFill": 20,
+          "FatigueFill": -20,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Buff_HolidayCheer"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_brew_spudshine",
+      "DisplayName": "\u30B9\u30D1\u30C3\u30C9\u30B7\u30E3\u30A4\u30F3",
+      "Description": "\u30DC\u30EA\u30E5\u30FC\u30E0\u305F\u3063\u3077\u308A\u306E\u98F2\u307F\u7269\u3067\u3001\u7121\u6C17\u529B\u611F\u3092\u8A98\u767A\u3055\u305B\u307E\u3059\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_Spudshine.itemicon_Spudshine",
+      "StackSize": 8,
+      "MaxDurability": 60,
+      "IsWeapon": false,
+      "Weight": 1,
+      "Tags": [
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 12,
+          "ThirstFill": 20,
+          "FatigueFill": 15,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Debuff_Spudshine"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_cookies_gingerbread_raw",
+      "DisplayName": "\u30B8\u30F3\u30B8\u30E3\u30FC\u30D6\u30EC\u30C3\u30C9\u30FB\u30AF\u30C3\u30AD\u30FC\u30C8\u30EC\u30A4\uFF08\u751F\uFF09",
+      "Description": "\u672A\u8ABF\u7406\u3067\u3042\u3063\u3066\u3082\u9999\u308A\u9AD8\u304F\u3001\u795D\u796D\u306E\u6C17\u5206\u3092\u76DB\u308A\u4E0A\u3052\u3066\u304F\u308C\u308B\u3002\u713C\u3044\u305F\u65B9\u304C\u3088\u308A\u826F\u3044\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_Gingerbread_Raw.itemicon_Gingerbread_Raw",
+      "StackSize": 1,
+      "MaxDurability": 100,
+      "IsWeapon": false,
+      "Weight": 1.5,
+      "Tags": [
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 0,
+          "ThirstFill": 0,
+          "FatigueFill": 0,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Buff_RapidStaminaRegen"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_cookies_gingerbread",
+      "DisplayName": "\u30B8\u30F3\u30B8\u30E3\u30FC\u30D6\u30EC\u30C3\u30C9\u30FB\u30AF\u30C3\u30AD\u30FC\u30D7\u30EC\u30FC\u30C8",
+      "Description": "\u611B\u3089\u3057\u3044\u59FF\u3092\u3057\u305F\u967D\u6C17\u306A\u304A\u83D3\u5B50\u306E\u30D7\u30EC\u30FC\u30C8\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_Gingerbread_Platter.itemicon_Gingerbread_Platter",
+      "StackSize": 1,
+      "MaxDurability": 300,
+      "IsWeapon": false,
+      "Weight": 1.5,
+      "Tags": [
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 0,
+          "ThirstFill": 0,
+          "FatigueFill": 0,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Buff_RapidStaminaRegen"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_cookies_gingerbread_burnt",
+      "DisplayName": "\u7126\u3052\u305F\u30B8\u30F3\u30B8\u30E3\u30FC\u30D6\u30EC\u30C3\u30C9\u30FB\u30AF\u30C3\u30AD\u30FC\u30C8\u30EC\u30A4",
+      "Description": "\u3072\u3069\u304F\u7126\u3052\u305F\u30AF\u30C3\u30AD\u30FC\u306E\u30C8\u30EC\u30A4\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_Gingerbread_Burnt.itemicon_Gingerbread_Burnt",
+      "StackSize": 4,
+      "MaxDurability": 100,
+      "IsWeapon": false,
+      "Weight": 1.5,
+      "Tags": [
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Salvage": {
+          "Drops": [
+            {
+              "ItemId": "scrap_bio",
+              "QuantityMin": 6,
+              "QuantityMax": 6,
+              "ChanceToDrop": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_cookie_gingerbread",
+      "DisplayName": "\u30B8\u30F3\u30B8\u30E3\u30FC\u30D6\u30EC\u30C3\u30C9\u30FB\u30AF\u30C3\u30AD\u30FC",
+      "Description": "\u660E\u308B\u304F\u3001\u9999\u308A\u8C4A\u304B\u3067\u3001\u5143\u6C17\u3092\u4E0E\u3048\u3066\u304F\u308C\u308B\u5C0F\u3055\u306A\u53CB\u9054\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_Cookie_Gingerbread.itemicon_Cookie_Gingerbread",
+      "StackSize": 6,
+      "MaxDurability": 300,
+      "IsWeapon": false,
+      "Weight": 0.25,
+      "Tags": [
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 29,
+          "ThirstFill": 5,
+          "FatigueFill": 0,
+          "SanityFill": 3,
+          "BuffsApplied": [
+            "Buff_RapidStaminaRegen",
+            "Buff_HolidayCheer"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_painchocolats_raw",
+      "DisplayName": "\u30D1\u30F3\u30FB\u30AA\u30FB\u30B7\u30E7\u30B3\u30E9\u30C8\u30EC\u30A4\uFF08\u751F\uFF09",
+      "Description": "\u30C1\u30E7\u30B3\u30EC\u30FC\u30C8\u3092\u5C11\u3057\u5857\u3063\u305F\u3001\u672A\u8ABF\u7406\u306E\u30AF\u30ED\u30EF\u30C3\u30B5\u30F3\u3002\u713C\u304B\u306A\u3051\u308C\u3070\u306A\u3089\u306A\u3044\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_PainChocolat_Raw.itemicon_PainChocolat_Raw",
+      "StackSize": 1,
+      "MaxDurability": 100,
+      "IsWeapon": false,
+      "Weight": 1.5,
+      "Tags": [
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 0,
+          "ThirstFill": 0,
+          "FatigueFill": 0,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Buff_RapidStaminaRegen"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_painchocolats",
+      "DisplayName": "\u30D1\u30F3\u30FB\u30AA\u30FB\u30B7\u30E7\u30B3\u30E9\u30D7\u30EC\u30FC\u30C8",
+      "Description": "\u5B8C\u74A7\u306A\u30DA\u30B9\u30C8\u30EA\u30FC\u306E\u76DB\u308A\u5408\u308F\u305B\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_PainChocolat_Cooked.itemicon_PainChocolat_Cooked",
+      "StackSize": 1,
+      "MaxDurability": 300,
+      "IsWeapon": false,
+      "Weight": 1.5,
+      "Tags": [
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 0,
+          "ThirstFill": 0,
+          "FatigueFill": 0,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Buff_RapidStaminaRegen"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_painchocolats_burnt",
+      "DisplayName": "\u7126\u3052\u305F\u30D1\u30F3\u30FB\u30AA\u30FB\u30B7\u30E7\u30B3\u30E9\u30C8\u30EC\u30A4",
+      "Description": "\u5B8C\u5168\u306B\u70AD\u5316\u3057\u3066\u3057\u307E\u3063\u305F\u30DA\u30B9\u30C8\u30EA\u30FC\u306E\u30D7\u30EC\u30FC\u30C8\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_PainChocolat_Burnt.itemicon_PainChocolat_Burnt",
+      "StackSize": 4,
+      "MaxDurability": 100,
+      "IsWeapon": false,
+      "Weight": 1.5,
+      "Tags": [
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Salvage": {
+          "Drops": [
+            {
+              "ItemId": "scrap_bio",
+              "QuantityMin": 6,
+              "QuantityMax": 6,
+              "ChanceToDrop": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_painchocolat",
+      "DisplayName": "\u30D1\u30F3\u30FB\u30AA\u30FB\u30B7\u30E7\u30B3\u30E9",
+      "Description": "\u7E4A\u7D30\u304B\u3064\u30B5\u30AF\u30B5\u30AF\u306A\u751F\u5730\u306B\u5305\u307E\u308C\u305F\u30C1\u30E7\u30B3\u30EC\u30FC\u30C8\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_painauchocolat.itemicon_painauchocolat",
+      "StackSize": 6,
+      "MaxDurability": 300,
+      "IsWeapon": false,
+      "Weight": 0.25,
+      "Tags": [
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 30,
+          "ThirstFill": 2,
+          "FatigueFill": 0,
+          "SanityFill": 3,
+          "BuffsApplied": [
+            "Buff_French"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_fudgeplate",
+      "DisplayName": "\u30DA\u30D1\u30FC\u30DF\u30F3\u30C8\u30FB\u30D5\u30A1\u30C3\u30B8\u30D7\u30EC\u30FC\u30C8",
+      "Description": "\u8D05\u6CA2\u304B\u3064\u6FC3\u539A\u306A\u30C7\u30B6\u30FC\u30C8\u3002\u307F\u3093\u306A\u3067\u5206\u3051\u5408\u3046\u306E\u306B\u3061\u3087\u3046\u3069\u3044\u3044\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_Fudge_Platter.itemicon_Fudge_Platter",
+      "StackSize": 1,
+      "MaxDurability": 300,
+      "IsWeapon": false,
+      "Weight": 1.5,
+      "Tags": [
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 0,
+          "ThirstFill": 0,
+          "FatigueFill": 0,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Buff_HolidayCheer",
+            "Buff_SliceOfHome"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_fudge",
+      "DisplayName": "\u30DA\u30D1\u30FC\u30DF\u30F3\u30C8\u30D5\u30A1\u30C3\u30B8",
+      "Description": "\u9AD8\u30AB\u30ED\u30EA\u30FC\u306A\u6804\u990A\u306E\u584A\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_PeppermintFudge.itemicon_PeppermintFudge",
+      "StackSize": 6,
+      "MaxDurability": 300,
+      "IsWeapon": false,
+      "Weight": 0.25,
+      "Tags": [
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 38,
+          "ThirstFill": 2,
+          "FatigueFill": 0,
+          "SanityFill": 3,
+          "BuffsApplied": [
+            "Buff_HolidayCheer",
+            "Buff_SliceOfHome"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_holidayroast_raw",
+      "DisplayName": "\u30DB\u30EA\u30C7\u30FC\u30ED\u30FC\u30B9\u30C8\uFF08\u751F\uFF09",
+      "Description": "\u30B9\u30D1\u30A4\u30B9\u3092\u307E\u3076\u3057\u305F\u30DA\u30C3\u30AB\u30EA\u30FC\u306B\u3088\u308B\u795D\u796D\u7528\u306E\u3054\u3061\u305D\u3046\u2026\u30ED\u30FC\u30B9\u30C8\u3067\u4ED5\u4E0A\u3052\u306D\u3070\u306A\u3089\u306A\u3044\u3002\u30AA\u30FC\u30D6\u30F3\u304C\u5FC5\u8981\u3060\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_holidayroast_raw.itemicon_holidayroast_raw",
+      "StackSize": 1,
+      "MaxDurability": 100,
+      "IsWeapon": false,
+      "Weight": 1.5,
+      "Tags": [
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 0,
+          "ThirstFill": 0,
+          "FatigueFill": 0,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Buff_RapidStaminaRegen"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_holidayroast",
+      "DisplayName": "\u30DA\u30C3\u30AB\u30EA\u30FC\u30ED\u30FC\u30B9\u30C8 ",
+      "Description": "\u30B9\u30D1\u30A4\u30B9\u3092\u52B9\u304B\u305B\u305F\u8089\u3092\u3001\u3058\u3063\u304F\u308A\u3068\u30ED\u30FC\u30B9\u30C8\u3057\u305F\u30B8\u30E5\u30FC\u30B7\u30FC\u306A\u4E00\u54C1\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_holidayroast_cooked.itemicon_holidayroast_cooked",
+      "StackSize": 1,
+      "MaxDurability": 300,
+      "IsWeapon": false,
+      "Weight": 1.5,
+      "Tags": [
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 0,
+          "ThirstFill": 0,
+          "FatigueFill": 0,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Buff_RapidStaminaRegen"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_holidayroast_burnt",
+      "DisplayName": "\u7126\u3052\u305F\u30DA\u30C3\u30AB\u30EA\u30FC\u30ED\u30FC\u30B9\u30C8",
+      "Description": "\u30B9\u30D1\u30A4\u30B9\u3092\u307E\u3076\u3055\u308C\u305F\u7363\u3092\u7121\u99C4\u306B\u30B5\u30AF\u30B5\u30AF\u306B\u306A\u308B\u307E\u3067\u7126\u304C\u3057\u5C3D\u304F\u3057\u305F\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_holidayroast_burnt.itemicon_holidayroast_burnt",
+      "StackSize": 4,
+      "MaxDurability": 100,
+      "IsWeapon": false,
+      "Weight": 1.5,
+      "Tags": [
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Salvage": {
+          "Drops": [
+            {
+              "ItemId": "scrap_bio",
+              "QuantityMin": 6,
+              "QuantityMax": 6,
+              "ChanceToDrop": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_holidayroast_slice",
+      "DisplayName": "\u30DA\u30C3\u30AB\u30EA\u30FC\u30ED\u30FC\u30B9\u30C8\u30B9\u30E9\u30A4\u30B9",
+      "Description": "\u30B9\u30D1\u30A4\u30B9\u3092\u52B9\u304B\u305B\u305F\u3054\u3061\u305D\u3046\u306E\u30B9\u30E9\u30A4\u30B9\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_holidayroast_slice.itemicon_holidayroast_slice",
+      "StackSize": 6,
+      "MaxDurability": 300,
+      "IsWeapon": false,
+      "Weight": 0.25,
+      "Tags": [
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 36,
+          "ThirstFill": 14,
+          "FatigueFill": 0,
+          "SanityFill": 3,
+          "BuffsApplied": [
+            "Buff_SliceOfHome",
+            "Buff_PrimalPower"
+          ]
+        }
+      }
+    },
+    {
+      "Id": "food_holidayspice",
+      "DisplayName": "\u30DB\u30EA\u30C7\u30FC\u30B9\u30D1\u30A4\u30B9",
+      "Description": "\u795D\u796D\u306E\u6599\u7406\u3092\u4F5C\u308B\u305F\u3081\u306E\u3001\u578B\u7834\u308A\u306A\u9999\u8F9B\u6599\u306E\u30D6\u30EC\u30F3\u30C9\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_holidayspice1.itemicon_holidayspice1",
+      "StackSize": 32,
+      "MaxDurability": 100,
+      "IsWeapon": false,
+      "Weight": 0.2,
+      "Tags": [
+        "Item.Food",
+        "Item.Material.Metal",
+        "Item.Resource.WishingShelf"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Repair": {
+          "ItemId": "scrap_metal",
+          "QuantityMin": 1,
+          "QuantityMax": 1
+        }
+      }
+    },
+    {
+      "Id": "soup_fudge_raw",
+      "DisplayName": "\u30DA\u30D1\u30FC\u30DF\u30F3\u30C8\u30D5\u30A1\u30C3\u30B8\uFF08\u672A\u8ABF\u7406\uFF09",
+      "Description": "\u3058\u3063\u304F\u308A\u3068\u8ABF\u7406\u3055\u308C\u308B\u306E\u3092\u5F85\u3063\u3066\u3044\u308B\u3001\u305C\u3044\u305F\u304F\u306A\u30C1\u30E7\u30B3\u30EC\u30FC\u30C8\u306E\u6DF7\u5408\u7269\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_cookingpot_cheese.itemicon_cookingpot_cheese",
+      "StackSize": 1,
+      "MaxDurability": 100,
+      "IsWeapon": false,
+      "Weight": 1,
+      "Tags": [
+        "Item.Pot",
+        "Item.Consumable.Dairy",
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": []
+    },
+    {
+      "Id": "soup_fudge",
+      "DisplayName": "\u30DA\u30D1\u30FC\u30DF\u30F3\u30C8\u30D5\u30A1\u30C3\u30B8\u306E\u934B",
+      "Description": "\u305F\u3063\u3077\u308A\u306E\u30D5\u30A1\u30C3\u30B8\u304C\u934B\u306B\u3064\u307E\u3063\u3066\u304A\u308A\u3001\u4ECA\u3059\u3050\u304A\u51FA\u3057\u3067\u304D\u308B\u72B6\u614B\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_cookingpot_cheese.itemicon_cookingpot_cheese",
+      "StackSize": 1,
+      "MaxDurability": 100,
+      "IsWeapon": false,
+      "Weight": 1,
+      "Tags": [
+        "Item.Pot",
+        "Item.Consumable.Dairy",
+        "Item.NoDespawn",
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": []
+    },
+    {
+      "Id": "food_brew_cocoa",
+      "DisplayName": "\u30AF\u30FC\u30EB\u30B3\u30B3\u30A2",
+      "Description": "\u51B7\u305F\u3044\u3068\u3042\u307E\u308A\u98F2\u307F\u5FC3\u5730\u304C\u3088\u304F\u3042\u308A\u307E\u305B\u3093\u3002",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/itemicon_cocoa.itemicon_cocoa",
+      "StackSize": 8,
+      "MaxDurability": 60,
+      "IsWeapon": false,
+      "Weight": 1,
+      "Tags": [
+        "Item.Food",
+        "Item.Material.Biological"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Consumable": {
+          "HungerFill": 6,
+          "ThirstFill": 16,
+          "FatigueFill": 0,
+          "SanityFill": 0,
+          "BuffsApplied": [
+            "Buff_HolidayCheer"
           ]
         }
       }
@@ -55463,6 +56374,41 @@
       }
     },
     {
+      "Id": "Plant_Apple",
+      "DisplayName": "",
+      "Description": "",
+      "IconAssetPath": "/Game/Textures/GUI/ItemIcons/icon_missingitem.icon_missingitem",
+      "StackSize": 1,
+      "MaxDurability": 500,
+      "IsWeapon": false,
+      "Weight": 0.1,
+      "Tags": [
+        "Item.Material.Biological",
+        "Item.Plant"
+      ],
+      "ContainerCapacity": 0,
+      "EquipSlot": 1,
+      "MaxLiquid": 0,
+      "AllowedLiquids": [],
+      "Stats": {
+        "Repair": {
+          "ItemId": "scrap_metal",
+          "QuantityMin": 1,
+          "QuantityMax": 1
+        },
+        "Salvage": {
+          "Drops": [
+            {
+              "ItemId": "food_apple",
+              "QuantityMin": 3,
+              "QuantityMax": 3,
+              "ChanceToDrop": 1
+            }
+          ]
+        }
+      }
+    },
+    {
       "Id": "pet_skink",
       "DisplayName": "\u30B9\u30AD\u30F3\u30AF",
       "Description": "\u7D30\u9577\u3044\u304C\u9B45\u529B\u7684\u306A\u53CB\u4EBA\u3002\u304A\u305D\u3089\u304F\u9069\u5207\u306A\u52D5\u6A5F\u4ED8\u3051\u304C\u3042\u308C\u3070\u3001\u5F79\u306B\u7ACB\u3064\u3060\u308D\u3046\u3002",
@@ -56439,6 +57385,46 @@
       "DisplayName": "Book votv journal"
     },
     {
+      "RowName": "brew_antebeer",
+      "DisplayName": "Brew antebeer"
+    },
+    {
+      "RowName": "brew_bouncymary",
+      "DisplayName": "Brew bouncymary"
+    },
+    {
+      "RowName": "brew_CoolCocoa",
+      "DisplayName": "Brew CoolCocoa"
+    },
+    {
+      "RowName": "brew_eggnog",
+      "DisplayName": "Brew eggnog"
+    },
+    {
+      "RowName": "brew_fizzycider",
+      "DisplayName": "Brew fizzycider"
+    },
+    {
+      "RowName": "brew_HotCocoa",
+      "DisplayName": "Brew HotCocoa"
+    },
+    {
+      "RowName": "brew_MulledWine",
+      "DisplayName": "Brew MulledWine"
+    },
+    {
+      "RowName": "brew_PeppermintTea",
+      "DisplayName": "Brew PeppermintTea"
+    },
+    {
+      "RowName": "brew_spudshine",
+      "DisplayName": "Brew spudshine"
+    },
+    {
+      "RowName": "brew_tomatojuice",
+      "DisplayName": "Brew tomatojuice"
+    },
+    {
       "RowName": "bucket_metal",
       "DisplayName": "Bucket metal"
     },
@@ -56955,6 +57941,14 @@
       "DisplayName": "Food cider apple"
     },
     {
+      "RowName": "food_cookie_gingerbread_burnt",
+      "DisplayName": "Food cookie gingerbread burnt"
+    },
+    {
+      "RowName": "food_cookie_gingerbread_raw",
+      "DisplayName": "Food cookie gingerbread raw"
+    },
+    {
       "RowName": "food_cookies_gum",
       "DisplayName": "Food cookies gum"
     },
@@ -57059,6 +58053,22 @@
     {
       "RowName": "food_half_english_breakfast_cooked",
       "DisplayName": "Food half english breakfast cooked"
+    },
+    {
+      "RowName": "food_holidayroast_burnt",
+      "DisplayName": "Food holidayroast burnt"
+    },
+    {
+      "RowName": "food_holidayroast_cooked",
+      "DisplayName": "Food holidayroast cooked"
+    },
+    {
+      "RowName": "food_holidayroast_raw",
+      "DisplayName": "Food holidayroast raw"
+    },
+    {
+      "RowName": "food_holidayspice",
+      "DisplayName": "Food holidayspice"
     },
     {
       "RowName": "food_icecream_honey",
@@ -57191,6 +58201,14 @@
     {
       "RowName": "food_omelette_burnt",
       "DisplayName": "Food omelette burnt"
+    },
+    {
+      "RowName": "food_painchocolat_burnt",
+      "DisplayName": "Food painchocolat burnt"
+    },
+    {
+      "RowName": "food_painchocolat_raw",
+      "DisplayName": "Food painchocolat raw"
     },
     {
       "RowName": "food_peccary_chop_burned",
@@ -59089,6 +60107,7 @@
     "gardencartridge_556": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "gardencartridge_308": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "gardencartridge_12g": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "gardenplot_treeplot_barrel": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "pistol_security": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "pistol_security_flashlight": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "rifle_assault": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
@@ -59487,6 +60506,7 @@
     "fig_votv_owl": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "fig_yskeplush": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "fig_pestplush": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "fig_floydson": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "Deployable_Bench_Crafting": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "Deployable_Bench_Cooking": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "Deployable_Bench_Repair": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
@@ -59494,6 +60514,7 @@
     "Deployable_Bench_Upgrade": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "Deployable_Bench_Ammo": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "Deployable_Bench_Distillation": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "Deployable_Bench_Brewing": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "gib_pest_body": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "food_pest_body_cooked": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "food_pest_body_burnt": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
@@ -59931,6 +60952,34 @@
     "soup_pepper_raw": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "soup_pepper": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "food_lamogi_corrupted": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_chocolatebar": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_brew_antebeer": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_brew_eggnog": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_brew_cocoa_hot": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_brew_cider": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_brew_tomatojuice": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_brew_bouncymary": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_brew_mulledwine_hot": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_brew_pepperminttea_hot": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_brew_spudshine": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_cookies_gingerbread_raw": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_cookies_gingerbread": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_cookies_gingerbread_burnt": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_cookie_gingerbread": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_painchocolats_raw": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_painchocolats": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_painchocolats_burnt": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_painchocolat": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_fudgeplate": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_fudge": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_holidayroast_raw": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_holidayroast": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_holidayroast_burnt": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_holidayroast_slice": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_holidayspice": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "soup_fudge_raw": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "soup_fudge": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "food_brew_cocoa": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "backpack_makeshift": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "backpack_small": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "backpack_medium": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
@@ -60221,6 +61270,7 @@
     "Plant_556": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "Plant_308": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "Plant_12g": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
+    "Plant_Apple": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "pet_skink": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "biocannon": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
     "pest": "/Game/Blueprints/Items/ItemTable_Global.ItemTable_Global",
@@ -73383,6 +74433,176 @@
       "CraftDurationSeconds": 2
     },
     {
+      "Id": "recipe_bench_brewing",
+      "CreatesItemId": "Deployable_Bench_Brewing",
+      "Count": 1,
+      "Category": "Construction",
+      "Source": "Crafting",
+      "Ingredients": [
+        {
+          "ItemId": "woodplank_reinforced",
+          "Count": 4
+        },
+        {
+          "ItemId": "heater",
+          "Count": 1
+        },
+        {
+          "ItemId": "hose_reinforced",
+          "Count": 2
+        },
+        {
+          "ItemId": "scrap_glass",
+          "Count": 20
+        }
+      ],
+      "Benches": [
+        "Deployable_Bench_Crafting"
+      ],
+      "CraftDurationSeconds": 2
+    },
+    {
+      "Id": "recipe_gardenplot_tree",
+      "CreatesItemId": "gardenplot_treeplot_barrel",
+      "Count": 1,
+      "Category": "Farming",
+      "Source": "Crafting",
+      "Ingredients": [
+        {
+          "ItemId": "hexwood",
+          "Count": 4
+        },
+        {
+          "ItemId": "scrap_plastic",
+          "Count": 4
+        },
+        {
+          "ItemId": "hose_reinforced",
+          "Count": 1
+        },
+        {
+          "ItemId": "soilbag",
+          "Count": 2
+        }
+      ],
+      "Benches": [
+        "Deployable_Bench_Crafting"
+      ],
+      "CraftDurationSeconds": 2
+    },
+    {
+      "Id": "recipe_holidayspice",
+      "CreatesItemId": "food_holidayspice",
+      "Count": 1,
+      "Category": "Food",
+      "Source": "Crafting",
+      "Ingredients": [
+        {
+          "ItemId": "salt",
+          "Count": 1
+        },
+        {
+          "ItemId": "food_candycane",
+          "Count": 2
+        },
+        {
+          "ItemId": "food_carrot",
+          "Count": 1
+        },
+        {
+          "ItemId": "seed_vine",
+          "Count": 1
+        }
+      ],
+      "Benches": [
+        "Deployable_Bench_Cooking"
+      ],
+      "CraftDurationSeconds": 2
+    },
+    {
+      "Id": "recipe_cookies_gingerbread",
+      "CreatesItemId": "food_cookies_gingerbread_raw",
+      "Count": 1,
+      "Category": "Food",
+      "Source": "Crafting",
+      "Ingredients": [
+        {
+          "ItemId": "food_eggplant_raw",
+          "Count": 1
+        },
+        {
+          "ItemId": "alienwheat",
+          "Count": 3
+        },
+        {
+          "ItemId": "icecream_melted",
+          "Count": 1
+        },
+        {
+          "ItemId": "food_holidayspice",
+          "Count": 1
+        }
+      ],
+      "Benches": [
+        "Deployable_Bench_Cooking"
+      ],
+      "CraftDurationSeconds": 2
+    },
+    {
+      "Id": "recipe_painchocolat",
+      "CreatesItemId": "food_painchocolats_raw",
+      "Count": 1,
+      "Category": "Food",
+      "Source": "Crafting",
+      "Ingredients": [
+        {
+          "ItemId": "food_raw_dough",
+          "Count": 1
+        },
+        {
+          "ItemId": "food_butter",
+          "Count": 1
+        },
+        {
+          "ItemId": "food_chocolatebar",
+          "Count": 2
+        }
+      ],
+      "Benches": [
+        "Deployable_Bench_Cooking"
+      ],
+      "CraftDurationSeconds": 8
+    },
+    {
+      "Id": "recipe_holidayroast",
+      "CreatesItemId": "food_holidayroast_raw",
+      "Count": 1,
+      "Category": "Food",
+      "Source": "Crafting",
+      "Ingredients": [
+        {
+          "ItemId": "gib_peccary_chop",
+          "Count": 4
+        },
+        {
+          "ItemId": "food_mushroom",
+          "Count": 2
+        },
+        {
+          "ItemId": "food_carrot",
+          "Count": 2
+        },
+        {
+          "ItemId": "food_holidayspice",
+          "Count": 2
+        }
+      ],
+      "Benches": [
+        "Deployable_Bench_Cooking"
+      ],
+      "CraftDurationSeconds": 4
+    },
+    {
       "Id": "srecipe_pestgoulash",
       "CreatesItemId": "soup_pestgoulash_raw",
       "Count": 1,
@@ -74615,6 +75835,33 @@
       "CraftDurationSeconds": 2
     },
     {
+      "Id": "srecipe_fudge",
+      "CreatesItemId": "soup_fudge_raw",
+      "Count": 1,
+      "Category": "Food",
+      "Source": "Soup",
+      "Ingredients": [
+        {
+          "ItemId": "FULLWATERPOT",
+          "Count": 1
+        },
+        {
+          "ItemId": "food_holidayspice",
+          "Count": 1
+        },
+        {
+          "ItemId": "food_chocolatebar",
+          "Count": 1
+        },
+        {
+          "ItemId": "food_butter",
+          "Count": 1
+        }
+      ],
+      "Benches": [],
+      "CraftDurationSeconds": 2
+    },
+    {
       "Id": "frecipe_noxious",
       "CreatesItemId": "flask_unstable",
       "Count": 1,
@@ -75438,6 +76685,204 @@
         "Deployable_Bench_Crafting"
       ],
       "CraftDurationSeconds": 2
+    },
+    {
+      "Id": "antebeer",
+      "CreatesItemId": "food_brew_antebeer",
+      "Count": 2,
+      "Category": "Resource",
+      "Source": "Brewing",
+      "Ingredients": [
+        {
+          "ItemId": "alienwheat",
+          "Count": 1
+        }
+      ],
+      "Benches": [
+        "Deployable_Bench_Brewing"
+      ],
+      "CraftDurationSeconds": 2
+    },
+    {
+      "Id": "spudshine",
+      "CreatesItemId": "food_brew_spudshine",
+      "Count": 2,
+      "Category": "Resource",
+      "Source": "Brewing",
+      "Ingredients": [
+        {
+          "ItemId": "food_potato",
+          "Count": 1
+        }
+      ],
+      "Benches": [
+        "Deployable_Bench_Brewing"
+      ],
+      "CraftDurationSeconds": 2
+    },
+    {
+      "Id": "bouncymary",
+      "CreatesItemId": "food_brew_bouncymary",
+      "Count": 2,
+      "Category": "Resource",
+      "Source": "Brewing",
+      "Ingredients": [
+        {
+          "ItemId": "food_tomato_super",
+          "Count": 1
+        }
+      ],
+      "Benches": [
+        "Deployable_Bench_Brewing"
+      ],
+      "CraftDurationSeconds": 2
+    },
+    {
+      "Id": "cocoa_hot",
+      "CreatesItemId": "food_brew_cocoa_hot",
+      "Count": 2,
+      "Category": "Resource",
+      "Source": "Brewing",
+      "Ingredients": [
+        {
+          "ItemId": "food_chocolatebar",
+          "Count": 1
+        }
+      ],
+      "Benches": [
+        "Deployable_Bench_Brewing"
+      ],
+      "CraftDurationSeconds": 2
+    },
+    {
+      "Id": "fizzycider",
+      "CreatesItemId": "food_brew_cider",
+      "Count": 2,
+      "Category": "Resource",
+      "Source": "Brewing",
+      "Ingredients": [
+        {
+          "ItemId": "food_apple",
+          "Count": 1
+        }
+      ],
+      "Benches": [
+        "Deployable_Bench_Brewing"
+      ],
+      "CraftDurationSeconds": 2
+    },
+    {
+      "Id": "eggnog",
+      "CreatesItemId": "food_brew_eggnog",
+      "Count": 2,
+      "Category": "Resource",
+      "Source": "Brewing",
+      "Ingredients": [
+        {
+          "ItemId": "food_eggplant_raw",
+          "Count": 1
+        }
+      ],
+      "Benches": [
+        "Deployable_Bench_Brewing"
+      ],
+      "CraftDurationSeconds": 2
+    },
+    {
+      "Id": "mulledwine_hot",
+      "CreatesItemId": "food_brew_mulledwine_hot",
+      "Count": 2,
+      "Category": "Resource",
+      "Source": "Brewing",
+      "Ingredients": [
+        {
+          "ItemId": "food_shadowberry",
+          "Count": 1
+        }
+      ],
+      "Benches": [
+        "Deployable_Bench_Brewing"
+      ],
+      "CraftDurationSeconds": 2
+    },
+    {
+      "Id": "tomatojuice",
+      "CreatesItemId": "food_brew_tomatojuice",
+      "Count": 2,
+      "Category": "Resource",
+      "Source": "Brewing",
+      "Ingredients": [
+        {
+          "ItemId": "food_tomato",
+          "Count": 1
+        }
+      ],
+      "Benches": [
+        "Deployable_Bench_Brewing"
+      ],
+      "CraftDurationSeconds": 2
+    },
+    {
+      "Id": "pepperminttea",
+      "CreatesItemId": "food_brew_pepperminttea_hot",
+      "Count": 2,
+      "Category": "Resource",
+      "Source": "Brewing",
+      "Ingredients": [
+        {
+          "ItemId": "food_candycane",
+          "Count": 1
+        }
+      ],
+      "Benches": [
+        "Deployable_Bench_Brewing"
+      ],
+      "CraftDurationSeconds": 2
+    }
+  ],
+  "BrewingKickers": [
+    {
+      "Id": "Water",
+      "DisplayName": "\u30D5\u30EC\u30C3\u30B7\u30E5",
+      "BuffIds": [
+        "Buff_Kicker_Water"
+      ]
+    },
+    {
+      "Id": "Antejuice",
+      "DisplayName": "\u30B8\u30E5\u30FC\u30B7\u30FC",
+      "BuffIds": [
+        "Buff_Kicker_Antejuice"
+      ]
+    },
+    {
+      "Id": "MoltenMaterial",
+      "DisplayName": "\u30E2\u30EB\u30C6\u30F3",
+      "BuffIds": [
+        "Buff_Kicker_MoltenMaterial"
+      ]
+    },
+    {
+      "Id": "Ink",
+      "DisplayName": "\u30C9\u30EA\u30FC\u30DF\u30FC",
+      "BuffIds": [
+        "Buff_Kicker_Ink"
+      ]
+    },
+    {
+      "Id": "RadioactiveWaste",
+      "DisplayName": "\u653E\u5C04\u6027",
+      "BuffIds": [
+        "Buff_Kicker_RadioactiveWaste"
+      ]
+    },
+    {
+      "Id": "Feces",
+      "DisplayName": "\u60AA\u81ED",
+      "BuffIds": [
+        "Debuff_Stinky",
+        "Debuff_Kicker_Feces_Sick"
+      ]
     }
   ],
   "RecipeLearning": {
@@ -76436,7 +77881,9 @@
             "IsResolved": true
           }
         ],
-        "LinkedRecipeIds": [],
+        "LinkedRecipeIds": [
+          "recipe_bench_crafting"
+        ],
         "OutputItemId": "ducttape",
         "DiscoveryInputsKnown": true
       },
@@ -96257,6 +97704,279 @@
         "DiscoveryInputsKnown": true
       },
       {
+        "RecipeId": "recipe_bench_brewing",
+        "TablePath": "AbioticFactor/Content/Blueprints/DataTables/DT_Recipes",
+        "PickupDiscoveryEnabled": true,
+        "ResearchDifficulty": 1,
+        "DiscoveryInputs": [
+          {
+            "RowId": "woodplank_reinforced",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "woodplank_reinforced"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "heater",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "heater"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "hose_reinforced",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "hose_reinforced"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "scrap_glass",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "scrap_glass"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          }
+        ],
+        "LinkedRecipeIds": [],
+        "OutputItemId": "Deployable_Bench_Brewing",
+        "DiscoveryInputsKnown": true
+      },
+      {
+        "RecipeId": "recipe_gardenplot_tree",
+        "TablePath": "AbioticFactor/Content/Blueprints/DataTables/DT_Recipes",
+        "PickupDiscoveryEnabled": true,
+        "ResearchDifficulty": 1,
+        "DiscoveryInputs": [
+          {
+            "RowId": "hexwood",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "hexwood"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "scrap_plastic",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "scrap_plastic"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "hose_reinforced",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "hose_reinforced"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "soilbag",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "soilbag"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          }
+        ],
+        "LinkedRecipeIds": [],
+        "OutputItemId": "gardenplot_treeplot_barrel",
+        "DiscoveryInputsKnown": true
+      },
+      {
+        "RecipeId": "recipe_holidayspice",
+        "TablePath": "AbioticFactor/Content/Blueprints/DataTables/DT_Recipes",
+        "PickupDiscoveryEnabled": true,
+        "ResearchDifficulty": 0,
+        "DiscoveryInputs": [
+          {
+            "RowId": "salt",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "salt"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "food_candycane",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "food_candycane"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "food_carrot",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "food_carrot"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "seed_vine",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "seed_vine"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          }
+        ],
+        "LinkedRecipeIds": [],
+        "OutputItemId": "food_holidayspice",
+        "DiscoveryInputsKnown": true
+      },
+      {
+        "RecipeId": "recipe_cookies_gingerbread",
+        "TablePath": "AbioticFactor/Content/Blueprints/DataTables/DT_Recipes",
+        "PickupDiscoveryEnabled": true,
+        "ResearchDifficulty": 0,
+        "DiscoveryInputs": [
+          {
+            "RowId": "food_eggplant_raw",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "food_eggplant_raw"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "alienwheat",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "alienwheat"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "icecream_melted",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "icecream_melted"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "food_holidayspice",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "food_holidayspice"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          }
+        ],
+        "LinkedRecipeIds": [],
+        "OutputItemId": "food_cookies_gingerbread_raw",
+        "DiscoveryInputsKnown": true
+      },
+      {
+        "RecipeId": "recipe_painchocolat",
+        "TablePath": "AbioticFactor/Content/Blueprints/DataTables/DT_Recipes",
+        "PickupDiscoveryEnabled": true,
+        "ResearchDifficulty": 0,
+        "DiscoveryInputs": [
+          {
+            "RowId": "food_raw_dough",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "food_raw_dough"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "food_butter",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "food_butter"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "food_chocolatebar",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "food_chocolatebar"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          }
+        ],
+        "LinkedRecipeIds": [],
+        "OutputItemId": "food_painchocolats_raw",
+        "DiscoveryInputsKnown": true
+      },
+      {
+        "RecipeId": "recipe_holidayroast",
+        "TablePath": "AbioticFactor/Content/Blueprints/DataTables/DT_Recipes",
+        "PickupDiscoveryEnabled": true,
+        "ResearchDifficulty": 0,
+        "DiscoveryInputs": [
+          {
+            "RowId": "gib_peccary_chop",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "gib_peccary_chop"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "food_mushroom",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "food_mushroom"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "food_carrot",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "food_carrot"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "food_holidayspice",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "food_holidayspice"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          }
+        ],
+        "LinkedRecipeIds": [],
+        "OutputItemId": "food_holidayroast_raw",
+        "DiscoveryInputsKnown": true
+      },
+      {
         "RecipeId": "srecipe_pestgoulash",
         "TablePath": "AbioticFactor/Content/Blueprints/DataTables/DT_SoupRecipes",
         "ResearchDifficulty": 0,
@@ -98318,6 +100038,52 @@
         ],
         "LinkedRecipeIds": [],
         "OutputItemId": "soup_pepper_raw",
+        "DiscoveryInputsKnown": true
+      },
+      {
+        "RecipeId": "srecipe_fudge",
+        "TablePath": "AbioticFactor/Content/Blueprints/DataTables/DT_SoupRecipes",
+        "ResearchDifficulty": 0,
+        "DiscoveryInputs": [
+          {
+            "RowId": "FULLWATERPOT",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "FULLWATERPOT"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "food_holidayspice",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "food_holidayspice"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "food_chocolatebar",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "food_chocolatebar"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          },
+          {
+            "RowId": "food_butter",
+            "TablePath": "AbioticFactor/Content/Blueprints/Items/ItemTable_Global",
+            "AlternativeItemIds": [
+              "food_butter"
+            ],
+            "IsSubstitute": false,
+            "IsResolved": true
+          }
+        ],
+        "LinkedRecipeIds": [],
+        "OutputItemId": "soup_fudge_raw",
         "DiscoveryInputsKnown": true
       },
       {
@@ -100714,6 +102480,13 @@
         "SourceAssetPath": "AbioticFactor/Content/Blueprints/Items/FakeItems/CookingProxy_BP"
       },
       {
+        "RecipeId": "srecipe_fudge",
+        "Kind": 4,
+        "SourceId": "srecipe_fudge",
+        "SourceLabel": "srecipe_fudge",
+        "SourceAssetPath": "AbioticFactor/Content/Blueprints/Items/FakeItems/CookingProxy_BP"
+      },
+      {
         "RecipeId": "frecipe_noxious",
         "Kind": 5,
         "SourceId": "frecipe_noxious",
@@ -100977,70 +102750,6 @@
         "TraitId": "Trait_Gardener"
       },
       {
-        "RecipeId": "recipe_ammo_9mm",
-        "Kind": 6,
-        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
-        "SourceLabel": "Deployable_Bench_Ammo",
-        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
-        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
-      },
-      {
-        "RecipeId": "recipe_ammo_12g",
-        "Kind": 6,
-        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
-        "SourceLabel": "Deployable_Bench_Ammo",
-        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
-        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
-      },
-      {
-        "RecipeId": "recipe_ammo_magnum",
-        "Kind": 6,
-        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
-        "SourceLabel": "Deployable_Bench_Ammo",
-        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
-        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
-      },
-      {
-        "RecipeId": "recipe_ammo_556",
-        "Kind": 6,
-        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
-        "SourceLabel": "Deployable_Bench_Ammo",
-        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
-        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
-      },
-      {
-        "RecipeId": "recipe_ammo_308",
-        "Kind": 6,
-        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
-        "SourceLabel": "Deployable_Bench_Ammo",
-        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
-        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
-      },
-      {
-        "RecipeId": "recipe_gunpowder",
-        "Kind": 6,
-        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
-        "SourceLabel": "Deployable_Bench_Ammo",
-        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
-        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
-      },
-      {
-        "RecipeId": "recipe_screws",
-        "Kind": 6,
-        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_CraftingBench_Repair.uasset",
-        "SourceLabel": "Deployable_Bench_Repair",
-        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_CraftingBench_Repair.uasset",
-        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
-      },
-      {
-        "RecipeId": "recipe_circuitboard",
-        "Kind": 6,
-        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_CraftingBench_Repair.uasset",
-        "SourceLabel": "Deployable_Bench_Repair",
-        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_CraftingBench_Repair.uasset",
-        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
-      },
-      {
         "RecipeId": "recipe_barricade_office",
         "Kind": 6,
         "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_CraftingBench_Default.uasset",
@@ -101097,104 +102806,68 @@
         "TriggerFunction": "RecipeRowsToUnlockOnAccess"
       },
       {
-        "RecipeId": "recipe_trinket_ogredoll",
-        "Kind": 3,
-        "SourceId": "/Game/Maps/Facility_DarkFusion.Facility_DarkFusion:PersistentLevel.InteractableProp_BP_C_1",
-        "SourceLabel": "",
-        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_DarkFusion.umap",
-        "LevelId": "Facility_DarkFusion",
-        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
-        "SourceObjectPath": "/Game/Maps/Facility_DarkFusion.Facility_DarkFusion:PersistentLevel.InteractableProp_BP_C_1"
+        "RecipeId": "recipe_screws",
+        "Kind": 6,
+        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_CraftingBench_Repair.uasset",
+        "SourceLabel": "Deployable_Bench_Repair",
+        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_CraftingBench_Repair.uasset",
+        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
       },
       {
-        "RecipeId": "recipe_laser_reflector",
-        "Kind": 3,
-        "SourceId": "/Game/Maps/Facility_Labs_Adjustment.Facility_Labs_Adjustment:PersistentLevel.InteractableProp_BP_C_0",
-        "SourceLabel": "\u8208\u5473\u6DF1\u3044\u30C0\u30A4\u30A2\u30B0\u30E9\u30E0",
-        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_Labs_Adjustment.umap",
-        "LevelId": "Facility_Labs_Adjustment",
-        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
-        "SourceObjectPath": "/Game/Maps/Facility_Labs_Adjustment.Facility_Labs_Adjustment:PersistentLevel.InteractableProp_BP_C_0"
+        "RecipeId": "recipe_circuitboard",
+        "Kind": 6,
+        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_CraftingBench_Repair.uasset",
+        "SourceLabel": "Deployable_Bench_Repair",
+        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_CraftingBench_Repair.uasset",
+        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
       },
       {
-        "RecipeId": "recipe_backpack_research",
-        "Kind": 3,
-        "SourceId": "/Game/Maps/Facility_Labs_Adjustment.Facility_Labs_Adjustment:PersistentLevel.InteractableProp_BP_C_1",
-        "SourceLabel": "\u8208\u5473\u6DF1\u3044\u30C0\u30A4\u30A2\u30B0\u30E9\u30E0",
-        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_Labs_Adjustment.umap",
-        "LevelId": "Facility_Labs_Adjustment",
-        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
-        "SourceObjectPath": "/Game/Maps/Facility_Labs_Adjustment.Facility_Labs_Adjustment:PersistentLevel.InteractableProp_BP_C_1"
+        "RecipeId": "recipe_ammo_9mm",
+        "Kind": 6,
+        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
+        "SourceLabel": "Deployable_Bench_Ammo",
+        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
+        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
       },
       {
-        "RecipeId": "recipe_pestdummy",
-        "Kind": 3,
-        "SourceId": "/Game/Maps/V_Dummy.V_Dummy:PersistentLevel.InteractableProp_BP_C_1",
-        "SourceLabel": "\u7815\u304B\u308C\u305F\u30DA\u30B9\u30C8\u30C0\u30DF\u30FC",
-        "SourceAssetPath": "AbioticFactor/Content/Maps/V_Dummy.umap",
-        "LevelId": "V_Dummy",
-        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
-        "SourceObjectPath": "/Game/Maps/V_Dummy.V_Dummy:PersistentLevel.InteractableProp_BP_C_1"
+        "RecipeId": "recipe_ammo_12g",
+        "Kind": 6,
+        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
+        "SourceLabel": "Deployable_Bench_Ammo",
+        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
+        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
       },
       {
-        "RecipeId": "recipe_megalight_turret",
-        "Kind": 3,
-        "SourceId": "/Game/Maps/Facility_Pens.Facility_Pens:PersistentLevel.InteractableProp_BP_C_1",
-        "SourceLabel": "\u5947\u5999\u306A\u304B\u3089\u304F\u308A",
-        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_Pens.umap",
-        "LevelId": "Facility_Pens",
-        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
-        "SourceObjectPath": "/Game/Maps/Facility_Pens.Facility_Pens:PersistentLevel.InteractableProp_BP_C_1"
+        "RecipeId": "recipe_ammo_magnum",
+        "Kind": 6,
+        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
+        "SourceLabel": "Deployable_Bench_Ammo",
+        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
+        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
       },
       {
-        "RecipeId": "recipe_pest_teleporter",
-        "Kind": 3,
-        "SourceId": "/Game/Maps/Facility_Pens.Facility_Pens:PersistentLevel.InteractableProp_BP_C_2",
-        "SourceLabel": "\u5947\u5999\u306A\u304B\u3089\u304F\u308A",
-        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_Pens.umap",
-        "LevelId": "Facility_Pens",
-        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
-        "SourceObjectPath": "/Game/Maps/Facility_Pens.Facility_Pens:PersistentLevel.InteractableProp_BP_C_2"
+        "RecipeId": "recipe_ammo_556",
+        "Kind": 6,
+        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
+        "SourceLabel": "Deployable_Bench_Ammo",
+        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
+        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
       },
       {
-        "RecipeId": "recipe_cloakscrambler",
-        "Kind": 3,
-        "SourceId": "/Game/Maps/V_Signal.V_Signal:PersistentLevel.InteractableProp_BP_C_1",
-        "SourceLabel": "\u8208\u5473\u6DF1\u3044\u30C0\u30A4\u30A2\u30B0\u30E9\u30E0",
-        "SourceAssetPath": "AbioticFactor/Content/Maps/V_Signal.umap",
-        "LevelId": "V_Signal",
-        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
-        "SourceObjectPath": "/Game/Maps/V_Signal.V_Signal:PersistentLevel.InteractableProp_BP_C_1"
+        "RecipeId": "recipe_ammo_308",
+        "Kind": 6,
+        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
+        "SourceLabel": "Deployable_Bench_Ammo",
+        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
+        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
       },
       {
-        "RecipeId": "recipe_fieldbattery",
-        "Kind": 3,
-        "SourceId": "/Game/Maps/Facility_Security.Facility_Security:PersistentLevel.InteractableProp_BP_C_1",
-        "SourceLabel": "\u8208\u5473\u6DF1\u3044\u30C0\u30A4\u30A2\u30B0\u30E9\u30E0",
-        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_Security.umap",
-        "LevelId": "Facility_Security",
-        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
-        "SourceObjectPath": "/Game/Maps/Facility_Security.Facility_Security:PersistentLevel.InteractableProp_BP_C_1"
-      },
-      {
-        "RecipeId": "recipe_megalight",
-        "Kind": 3,
-        "SourceId": "/Game/Maps/Facility_Labs.Facility_Labs:PersistentLevel.InteractableProp_BP_C_3",
-        "SourceLabel": "X\u7DDA\u30B7\u30FC\u30EB\u30C9\u653E\u5C04\u4F53",
-        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_Labs.umap",
-        "LevelId": "Facility_Labs",
-        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
-        "SourceObjectPath": "/Game/Maps/Facility_Labs.Facility_Labs:PersistentLevel.InteractableProp_BP_C_3"
-      },
-      {
-        "RecipeId": "recipe_paint_yellow",
-        "Kind": 3,
-        "SourceId": "/Game/Maps/Facility_Labs.Facility_Labs:PersistentLevel.InteractableProp_BP_C_4",
-        "SourceLabel": "\u7279\u7570\u306A\u7D75\u7B46",
-        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_Labs.umap",
-        "LevelId": "Facility_Labs",
-        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
-        "SourceObjectPath": "/Game/Maps/Facility_Labs.Facility_Labs:PersistentLevel.InteractableProp_BP_C_4"
+        "RecipeId": "recipe_gunpowder",
+        "Kind": 6,
+        "SourceId": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
+        "SourceLabel": "Deployable_Bench_Ammo",
+        "SourceAssetPath": "AbioticFactor/Content/Blueprints/DeployedObjects/Furniture/Deployed_Bench_AmmoStation.uasset",
+        "TriggerFunction": "RecipeRowsToUnlockOnAccess"
       },
       {
         "RecipeId": "recipe_puffycoat",
@@ -101205,26 +102878,6 @@
         "LevelId": "Facility_Reservoir",
         "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
         "SourceObjectPath": "/Game/Maps/Facility_Reservoir.Facility_Reservoir:PersistentLevel.InteractableProp_BP_C_1"
-      },
-      {
-        "RecipeId": "recipe_suit_powerC",
-        "Kind": 3,
-        "SourceId": "/Game/Maps/V_TheWall.V_TheWall:PersistentLevel.InteractableProp_BP_C_1",
-        "SourceLabel": "\u6539\u826F\u578B\u30D5\u30A3\u30FC\u30EB\u30C9\u30B9\u30FC\u30C4",
-        "SourceAssetPath": "AbioticFactor/Content/Maps/V_TheWall.umap",
-        "LevelId": "V_TheWall",
-        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
-        "SourceObjectPath": "/Game/Maps/V_TheWall.V_TheWall:PersistentLevel.InteractableProp_BP_C_1"
-      },
-      {
-        "RecipeId": "recipe_motionmod",
-        "Kind": 3,
-        "SourceId": "/Game/Maps/V_TheWall.V_TheWall:PersistentLevel.InteractableProp_BP_C_1",
-        "SourceLabel": "\u6539\u826F\u578B\u30D5\u30A3\u30FC\u30EB\u30C9\u30B9\u30FC\u30C4",
-        "SourceAssetPath": "AbioticFactor/Content/Maps/V_TheWall.umap",
-        "LevelId": "V_TheWall",
-        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
-        "SourceObjectPath": "/Game/Maps/V_TheWall.V_TheWall:PersistentLevel.InteractableProp_BP_C_1"
       },
       {
         "RecipeId": "recipe_thermocell",
@@ -101247,14 +102900,24 @@
         "SourceObjectPath": "/Game/Maps/Facility_Residence.Facility_Residence:PersistentLevel.InteractableProp_BP_C_1"
       },
       {
-        "RecipeId": "srecipe_solder",
+        "RecipeId": "recipe_megalight",
         "Kind": 3,
-        "SourceId": "/Game/Maps/Facility_MFWest.Facility_MFWest:PersistentLevel.InteractableProp_SetSkillLevel_C_1",
-        "SourceLabel": "\u7279\u7570\u306A\u6CB8\u9A30\u3057\u3066\u3044\u308B\u934B",
-        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_MFWest.umap",
-        "LevelId": "Facility_MFWest",
+        "SourceId": "/Game/Maps/Facility_Labs.Facility_Labs:PersistentLevel.InteractableProp_BP_C_3",
+        "SourceLabel": "X\u7DDA\u30B7\u30FC\u30EB\u30C9\u653E\u5C04\u4F53",
+        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_Labs.umap",
+        "LevelId": "Facility_Labs",
         "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
-        "SourceObjectPath": "/Game/Maps/Facility_MFWest.Facility_MFWest:PersistentLevel.InteractableProp_SetSkillLevel_C_1"
+        "SourceObjectPath": "/Game/Maps/Facility_Labs.Facility_Labs:PersistentLevel.InteractableProp_BP_C_3"
+      },
+      {
+        "RecipeId": "recipe_paint_yellow",
+        "Kind": 3,
+        "SourceId": "/Game/Maps/Facility_Labs.Facility_Labs:PersistentLevel.InteractableProp_BP_C_4",
+        "SourceLabel": "\u7279\u7570\u306A\u7D75\u7B46",
+        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_Labs.umap",
+        "LevelId": "Facility_Labs",
+        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
+        "SourceObjectPath": "/Game/Maps/Facility_Labs.Facility_Labs:PersistentLevel.InteractableProp_BP_C_4"
       },
       {
         "RecipeId": "recipe_paint_yellow",
@@ -101265,16 +102928,6 @@
         "LevelId": "Facility_DF_RadWaste",
         "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
         "SourceObjectPath": "/Game/Maps/Facility_DF_RadWaste.Facility_DF_RadWaste:PersistentLevel.InteractableProp_BP_C_1"
-      },
-      {
-        "RecipeId": "recipe_xmastree",
-        "Kind": 3,
-        "SourceId": "/Game/Maps/Vignette_FurnitureWarehouse.Vignette_FurnitureWarehouse:PersistentLevel.InteractableProp_BP_C_1",
-        "SourceLabel": "",
-        "SourceAssetPath": "AbioticFactor/Content/Maps/Vignette_FurnitureWarehouse.umap",
-        "LevelId": "Vignette_FurnitureWarehouse",
-        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
-        "SourceObjectPath": "/Game/Maps/Vignette_FurnitureWarehouse.Vignette_FurnitureWarehouse:PersistentLevel.InteractableProp_BP_C_1"
       },
       {
         "RecipeId": "recipe_backpack_voidpack",
@@ -101315,17 +102968,129 @@
         "LevelId": "V_Salem",
         "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
         "SourceObjectPath": "/Game/Maps/V_Salem.V_Salem:PersistentLevel.InteractableProp_BP_C_3"
+      },
+      {
+        "RecipeId": "recipe_suit_powerC",
+        "Kind": 3,
+        "SourceId": "/Game/Maps/V_TheWall.V_TheWall:PersistentLevel.InteractableProp_BP_C_1",
+        "SourceLabel": "\u6539\u826F\u578B\u30D5\u30A3\u30FC\u30EB\u30C9\u30B9\u30FC\u30C4",
+        "SourceAssetPath": "AbioticFactor/Content/Maps/V_TheWall.umap",
+        "LevelId": "V_TheWall",
+        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
+        "SourceObjectPath": "/Game/Maps/V_TheWall.V_TheWall:PersistentLevel.InteractableProp_BP_C_1"
+      },
+      {
+        "RecipeId": "recipe_motionmod",
+        "Kind": 3,
+        "SourceId": "/Game/Maps/V_TheWall.V_TheWall:PersistentLevel.InteractableProp_BP_C_1",
+        "SourceLabel": "\u6539\u826F\u578B\u30D5\u30A3\u30FC\u30EB\u30C9\u30B9\u30FC\u30C4",
+        "SourceAssetPath": "AbioticFactor/Content/Maps/V_TheWall.umap",
+        "LevelId": "V_TheWall",
+        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
+        "SourceObjectPath": "/Game/Maps/V_TheWall.V_TheWall:PersistentLevel.InteractableProp_BP_C_1"
+      },
+      {
+        "RecipeId": "recipe_laser_reflector",
+        "Kind": 3,
+        "SourceId": "/Game/Maps/Facility_Labs_Adjustment.Facility_Labs_Adjustment:PersistentLevel.InteractableProp_BP_C_0",
+        "SourceLabel": "\u8208\u5473\u6DF1\u3044\u30C0\u30A4\u30A2\u30B0\u30E9\u30E0",
+        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_Labs_Adjustment.umap",
+        "LevelId": "Facility_Labs_Adjustment",
+        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
+        "SourceObjectPath": "/Game/Maps/Facility_Labs_Adjustment.Facility_Labs_Adjustment:PersistentLevel.InteractableProp_BP_C_0"
+      },
+      {
+        "RecipeId": "recipe_backpack_research",
+        "Kind": 3,
+        "SourceId": "/Game/Maps/Facility_Labs_Adjustment.Facility_Labs_Adjustment:PersistentLevel.InteractableProp_BP_C_1",
+        "SourceLabel": "\u8208\u5473\u6DF1\u3044\u30C0\u30A4\u30A2\u30B0\u30E9\u30E0",
+        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_Labs_Adjustment.umap",
+        "LevelId": "Facility_Labs_Adjustment",
+        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
+        "SourceObjectPath": "/Game/Maps/Facility_Labs_Adjustment.Facility_Labs_Adjustment:PersistentLevel.InteractableProp_BP_C_1"
+      },
+      {
+        "RecipeId": "recipe_xmastree",
+        "Kind": 3,
+        "SourceId": "/Game/Maps/Vignette_FurnitureWarehouse.Vignette_FurnitureWarehouse:PersistentLevel.InteractableProp_BP_C_1",
+        "SourceLabel": "",
+        "SourceAssetPath": "AbioticFactor/Content/Maps/Vignette_FurnitureWarehouse.umap",
+        "LevelId": "Vignette_FurnitureWarehouse",
+        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
+        "SourceObjectPath": "/Game/Maps/Vignette_FurnitureWarehouse.Vignette_FurnitureWarehouse:PersistentLevel.InteractableProp_BP_C_1"
+      },
+      {
+        "RecipeId": "recipe_trinket_ogredoll",
+        "Kind": 3,
+        "SourceId": "/Game/Maps/Facility_DarkFusion.Facility_DarkFusion:PersistentLevel.InteractableProp_BP_C_1",
+        "SourceLabel": "",
+        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_DarkFusion.umap",
+        "LevelId": "Facility_DarkFusion",
+        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
+        "SourceObjectPath": "/Game/Maps/Facility_DarkFusion.Facility_DarkFusion:PersistentLevel.InteractableProp_BP_C_1"
+      },
+      {
+        "RecipeId": "recipe_fieldbattery",
+        "Kind": 3,
+        "SourceId": "/Game/Maps/Facility_Security.Facility_Security:PersistentLevel.InteractableProp_BP_C_1",
+        "SourceLabel": "\u8208\u5473\u6DF1\u3044\u30C0\u30A4\u30A2\u30B0\u30E9\u30E0",
+        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_Security.umap",
+        "LevelId": "Facility_Security",
+        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
+        "SourceObjectPath": "/Game/Maps/Facility_Security.Facility_Security:PersistentLevel.InteractableProp_BP_C_1"
+      },
+      {
+        "RecipeId": "recipe_megalight_turret",
+        "Kind": 3,
+        "SourceId": "/Game/Maps/Facility_Pens.Facility_Pens:PersistentLevel.InteractableProp_BP_C_1",
+        "SourceLabel": "\u5947\u5999\u306A\u304B\u3089\u304F\u308A",
+        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_Pens.umap",
+        "LevelId": "Facility_Pens",
+        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
+        "SourceObjectPath": "/Game/Maps/Facility_Pens.Facility_Pens:PersistentLevel.InteractableProp_BP_C_1"
+      },
+      {
+        "RecipeId": "recipe_pest_teleporter",
+        "Kind": 3,
+        "SourceId": "/Game/Maps/Facility_Pens.Facility_Pens:PersistentLevel.InteractableProp_BP_C_2",
+        "SourceLabel": "\u5947\u5999\u306A\u304B\u3089\u304F\u308A",
+        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_Pens.umap",
+        "LevelId": "Facility_Pens",
+        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
+        "SourceObjectPath": "/Game/Maps/Facility_Pens.Facility_Pens:PersistentLevel.InteractableProp_BP_C_2"
+      },
+      {
+        "RecipeId": "recipe_pestdummy",
+        "Kind": 3,
+        "SourceId": "/Game/Maps/V_Dummy.V_Dummy:PersistentLevel.InteractableProp_BP_C_1",
+        "SourceLabel": "\u7815\u304B\u308C\u305F\u30DA\u30B9\u30C8\u30C0\u30DF\u30FC",
+        "SourceAssetPath": "AbioticFactor/Content/Maps/V_Dummy.umap",
+        "LevelId": "V_Dummy",
+        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
+        "SourceObjectPath": "/Game/Maps/V_Dummy.V_Dummy:PersistentLevel.InteractableProp_BP_C_1"
+      },
+      {
+        "RecipeId": "srecipe_solder",
+        "Kind": 3,
+        "SourceId": "/Game/Maps/Facility_MFWest.Facility_MFWest:PersistentLevel.InteractableProp_SetSkillLevel_C_1",
+        "SourceLabel": "\u7279\u7570\u306A\u6CB8\u9A30\u3057\u3066\u3044\u308B\u934B",
+        "SourceAssetPath": "AbioticFactor/Content/Maps/Facility_MFWest.umap",
+        "LevelId": "Facility_MFWest",
+        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
+        "SourceObjectPath": "/Game/Maps/Facility_MFWest.Facility_MFWest:PersistentLevel.InteractableProp_SetSkillLevel_C_1"
+      },
+      {
+        "RecipeId": "recipe_cloakscrambler",
+        "Kind": 3,
+        "SourceId": "/Game/Maps/V_Signal.V_Signal:PersistentLevel.InteractableProp_BP_C_1",
+        "SourceLabel": "\u8208\u5473\u6DF1\u3044\u30C0\u30A4\u30A2\u30B0\u30E9\u30E0",
+        "SourceAssetPath": "AbioticFactor/Content/Maps/V_Signal.umap",
+        "LevelId": "V_Signal",
+        "TriggerFunction": "InteractableProp_BP_C.ExecuteUbergraph_InteractableProp_BP",
+        "SourceObjectPath": "/Game/Maps/V_Signal.V_Signal:PersistentLevel.InteractableProp_BP_C_1"
       }
     ],
     "RejectedLinks": [
-      {
-        "Link": {
-          "SourceRecipeId": "recipe_ducttape",
-          "TargetRecipeId": "Deployable_Bench_Crafting",
-          "TablePath": "AbioticFactor/Content/Blueprints/DataTables/DT_Recipes"
-        },
-        "Reason": "target-not-defined"
-      },
       {
         "Link": {
           "SourceRecipeId": "recipe_carbonplating",
@@ -102336,7 +104101,7 @@
       ]
     },
     {
-      "SourceId": "recipe_makeshift_screwdriver",
+      "SourceId": "screwdriver_makeshift",
       "OutputId": "handdrill",
       "Required": [
         {
@@ -114763,6 +116528,18 @@
       ]
     },
     {
+      "Id": "Brewing",
+      "Title": "\u91B8\u9020",
+      "Subtitle": "\u91B8\u9020\u30B9\u30C6\u30FC\u30B7\u30E7\u30F3",
+      "Tag": "Compendium.Theories",
+      "SectionTexts": [
+        "\u4F1D\u7D71\u7684\u306A\u98F2\u6599\u88FD\u9020\u65B9\u6CD5\u306B\u3082\u3001\u4E00\u822C\u7684\u306A\u98DF\u54C1\u5B89\u5168\u306E\u6982\u5FF5\u306B\u7E1B\u3089\u308C\u308B\u3053\u3068\u306E\u306A\u3044\u91B8\u9020\u30B9\u30C6\u30FC\u30B7\u30E7\u30F3\u306F\u3001\u3042\u3089\u3086\u308B\u7A2E\u985E\u306E\u98F2\u307F\u7269\u3084\u9152\u3092\u4F5C\u308A\u51FA\u3059\u3053\u3068\u306E\u3067\u304D\u308B\u9AD8\u6027\u80FD\u306A\u8ABF\u5408\u30BB\u30F3\u30BF\u30FC\u3067\u3059\u3002\r\n\r\n\u91B8\u9020\u30B9\u30C6\u30FC\u30B7\u30E7\u30F3\u306B\u306F2\u3064\u306E\u6295\u5165\u53E3\u304C\u3042\u308A\u307E\u3059\u30021\u3064\u306F\u6DB2\u4F53\u7528\u3001\u3082\u30461\u3064\u306F\u7D20\u6750\u7528\u3067\u3059\u3002\u6DB2\u4F53\u306F\u4E0B\u5074\u306B\u3001\u7D20\u6750\u306F\u4E0A\u5074\u306B\u6295\u5165\u3057\u307E\u3059\u3002\u5168\u3066\u306E\u91B8\u9020\u306B\u306F\u3001\u4EFB\u610F\u306E\u6DB2\u4F53500\u30E6\u30CB\u30C3\u30C8\u3068\u3001\u7279\u5B9A\u306E\u91B8\u9020\u53EF\u80FD\u306A\u30A2\u30A4\u30C6\u30E0\u304C\u5FC5\u8981\u306B\u306A\u308A\u307E\u3059\u3002\r\n\r\n\u91B8\u9020\u30B9\u30C6\u30FC\u30B7\u30E7\u30F3\u3092\u8D77\u52D5\u3059\u308B\u3068\u3001\u6642\u9593\u3068\u3068\u3082\u306B\u51FA\u529B\u7528\u30D5\u30E9\u30B9\u30B3\u304C\u6E80\u305F\u3055\u308C\u3066\u3044\u304D\u307E\u3059\u3002\u6E80\u30BF\u30F3\u306B\u306A\u308B\u3068\u3001\u98F2\u307F\u7269\u3092\u53D6\u308A\u51FA\u3057\u3066\u597D\u304D\u306A\u6642\u306B\u5473\u308F\u3046\u3053\u3068\u304C\u3067\u304D\u307E\u3059\u3002\u540C\u3058\u98F2\u307F\u7269\u3092\u8907\u6570\u4F5C\u308B\u3068\u30A4\u30F3\u30D9\u30F3\u30C8\u30EA\u5185\u3067\u30B9\u30BF\u30C3\u30AF\u3059\u308B\u3053\u3068\u304C\u3067\u304D\u307E\u3059\u304C\u3001\u30EC\u30B7\u30D4\u304C\u7570\u306A\u308B\u3068\u51FA\u6765\u4E0A\u304C\u3063\u305F\u98F2\u307F\u7269\u3092\u6DF7\u305C\u308B\u3053\u3068\u306F\u3067\u304D\u307E\u305B\u3093\u3002\r\n\r\n\u91B8\u9020\u3092\u884C\u3046\u969B\u306F\u3001\u4EE5\u4E0B\u306E2\u3064\u306E\u91CD\u8981\u306A\u4E8B\u5B9F\u3092\u899A\u3048\u3066\u304A\u304D\u307E\u3057\u3087\u3046\uFF1A\r\n\r\n1.\u91B8\u9020\u3055\u308C\u305F\u98F2\u307F\u7269\u306E\u57FA\u672C\u6027\u8CEA\u3068\u52B9\u679C\u306F\u3001\u56FA\u5F62\u7D20\u6750\u3068\u3057\u3066\u7528\u3044\u305F\u30A2\u30A4\u30C6\u30E0\u306B\u3088\u3063\u3066\u6C7A\u5B9A\u3055\u308C\u307E\u3059\u3002\r\n2.\u9078\u3093\u3060\u6DB2\u4F53\u306E\u6210\u5206\u306B\u3088\u3063\u3066\u3001\u69D8\u3005\u306A\u526F\u6B21\u52B9\u679C\u304C\u4ED8\u4E0E\u3055\u308C\u307E\u3059\u3002\u6709\u76CA\u306A\u3082\u306E\u3082\u3042\u308C\u3070\u2026\u305D\u3046\u3067\u306A\u3044\u3082\u306E\u3082\u3042\u308A\u307E\u3059\u3002\r\n\r\n\u5DE5\u592B\u3092\u3053\u3089\u3057\u3066\u91B8\u9020\u306E\u53EF\u80FD\u6027\u3092\u63A2\u3063\u3066\u307F\u307E\u3057\u3087\u3046\u3002\u5168\u3066\u304C\u7F8E\u5473\u3057\u304F\u98F2\u3081\u308B\u3082\u306E\u306B\u306A\u308B\u308F\u3051\u3067\u306F\u3042\u308A\u307E\u305B\u3093\u304C\u3001\u6210\u529F\u3057\u305F\u30EC\u30B7\u30D4\u306F\u30B8\u30E3\u30FC\u30CA\u30EB\u306B\u8A18\u9332\u3055\u308C\u3001\u4EE5\u964D\u306F\u53C2\u7167\u3057\u305F\u308A\u518D\u5EA6\u5473\u308F\u3046\u3053\u3068\u3082\u3067\u304D\u307E\u3059\u3002"
+      ],
+      "SectionTypes": [
+        "Exploration"
+      ]
+    },
+    {
       "Id": "PetTaming",
       "Title": "\u30DA\u30C3\u30C801",
       "Subtitle": "\u624B\u61D0\u3051\u308B",
@@ -115442,7 +117219,10 @@
           "ItemId": "lodestone",
           "Count": 1
         }
-      ]
+      ],
+      "DisplayName": "\u30DE\u30EA\u30AA\u30F3",
+      "NpcClass": "/Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_MarionTrader.NarrativeNPC_MarionTrader_C",
+      "IsModded": false
     },
     {
       "Id": "Warren",
@@ -115505,7 +117285,8 @@
           "ItemId": "filet_antefish_raw",
           "Count": 1
         }
-      ]
+      ],
+      "IsModded": false
     },
     {
       "Id": "Blacksmith",
@@ -115613,7 +117394,8 @@
           "ItemId": "armor_helmet_beret",
           "Count": 1
         }
-      ]
+      ],
+      "IsModded": false
     },
     {
       "Id": "Larva",
@@ -115638,14 +117420,16 @@
           "ItemId": "powderedcrystal",
           "Count": 1
         }
-      ]
+      ],
+      "IsModded": false
     },
     {
       "Id": "Fili",
       "ImageAssetPath": "/Game/Textures/GUI/Trading/T_UI_Trader_Penny.T_UI_Trader_Penny",
       "RequiredFlags": [],
       "Sells": [],
-      "Accepts": []
+      "Accepts": [],
+      "IsModded": false
     },
     {
       "Id": "Chef",
@@ -115764,7 +117548,10 @@
           "ItemId": "essence_leyak",
           "Count": 2
         }
-      ]
+      ],
+      "DisplayName": "\u30AB\u30FC\u30BD\u30F3\u535A\u58EB",
+      "NpcClass": "/Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_Human_ChefTrader.NarrativeNPC_Human_ChefTrader_C",
+      "IsModded": false
     },
     {
       "Id": "Grayson",
@@ -115857,7 +117644,10 @@
           "ItemId": "cpu_gold",
           "Count": 1
         }
-      ]
+      ],
+      "DisplayName": "\u30B0\u30EC\u30A4\u30BD\u30F3",
+      "NpcClass": "/Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_Human_GraysonTrader.NarrativeNPC_Human_GraysonTrader_C",
+      "IsModded": false
     },
     {
       "Id": "Jimmy",
@@ -115882,7 +117672,10 @@
           "ItemId": "soda_bad",
           "Count": 1
         }
-      ]
+      ],
+      "DisplayName": "\u30B8\u30DF\u30FC",
+      "NpcClass": "/Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_Human_TravelingTrader_Jimmy.NarrativeNPC_Human_TravelingTrader_Jimmy_C",
+      "IsModded": false
     },
     {
       "Id": "Thule",
@@ -115917,7 +117710,10 @@
           "ItemId": "coffee",
           "Count": 2
         }
-      ]
+      ],
+      "DisplayName": "\u30C8\u30A5\u30FC\u30EB\u535A\u58EB",
+      "NpcClass": "/Game/Blueprints/Characters/NarrativeNPCs/NarrativeNPC_Human_TravelingTrader_Thule.NarrativeNPC_Human_TravelingTrader_Thule_C",
+      "IsModded": false
     }
   ],
   "SectorMaps": [
@@ -116098,75 +117894,64 @@
     "NPC_Monster_Peccary_Fog": "\u30D5\u30A9\u30B0\u30DA\u30C3\u30AB\u30EA\u30FC"
   },
   "NarrativeNpcNames": {
+    "Facility_Office4:NarrativeNPC_Human_ParentBP_C_2": "\u30B9\u30C6\u30E5\u30EF\u30FC\u30C8\u535A\u58EB",
+    "Facility_DF_Overgrowth:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_DF_Overgrowth:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_DF_Overgrowth:NarrativeNPC_Human_ParentBP_C_0": "\u30B8\u30E3\u30CD\u30C3\u30C8",
+    "Facility_DF_Overgrowth:NarrativeNPC_Human_ParentBP_C_1": "\u30D2\u30EB\u535A\u58EB",
+    "Facility_DF_Overgrowth:NarrativeNPC_Human_ParentBP_C_2": "\u30A8\u30A4\u30D6",
+    "Facility_MFHQ:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "Facility_Fracture:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "Facility_Fracture:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "Facility_Fracture:NarrativeNPC_Human_Hologram_C_7": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "Facility_Fracture:NarrativeNPC_Human_ParentBP_C_0": "\u30EA\u30C3\u30B0\u30B9\u535A\u58EB",
     "Facility_Fracture:NarrativeNPC_Human_ParentBP_C_1": "\u30AB\u30FC\u30F3\u535A\u58EB",
-    "V_RISE:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "V_RISE:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_MFMines:NarrativeNPC_HastaTria_C_1": "\u30CF\u30B9\u30BF\u30FB\u30C8\u30EA\u30A2",
-    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_7": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_8": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_MFMines:NarrativeNPC_Human_ParentBP_C_2": "\u30C0\u30B0\u30E9\u30B9",
-    "Facility_MFMines:NarrativeNPC_Human_ParentBP_C_3": "\u30D5\u30EC\u30FC\u30AF",
-    "Facility_MFFoundry:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_MFFoundry:NarrativeNPC_Human_ParentBP_C_1": "\u30F4\u30A1\u30FC\u30B7\u30E3",
-    "Facility_MFFoundry:NarrativeNPC_Human_ParentBP_C_2": "\u30D5\u30EC\u30FC\u30AF",
-    "Facility_DarkFusion:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_DarkFusion:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_0": "\u30AB\u30FC\u30F3\u535A\u58EB",
-    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_1": "\u30AB\u30FC\u30F3\u535A\u58EB",
-    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_3": "\u300C\u8FF7\u3044\u306A\u304D\u3082\u306E\u300D\u306E\u59C9\u59B9",
-    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_4": "\u30D2\u30EB\u535A\u58EB",
-    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_6": "\u300C\u8FF7\u3044\u306A\u304D\u3082\u306E\u300D\u306E\u30E8\u30C8\u30A5\u30F3",
+    "Facility_Office2:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Office2:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Office2:NarrativeNPC_Human_Hologram_C_4": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Office2:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Office2:NarrativeNPC_Human_ParentBP_C_1": "\u30B7\u30A7\u30D1\u30FC\u30C9\u535A\u58EB",
+    "Facility_Office2:NarrativeNPC_Human_ParentBP_C_5": "\u30ED\u30D0\u30FC\u30C4\u535A\u58EB",
+    "Facility_Office2:NarrativeNPC_Human_ParentBP_C_7": "\u30AE\u30E3\u30BA",
+    "Facility_Reservoir:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Reservoir:NarrativeNPC_Human_ParentBP_C_0": "\u30B1\u30EB\u30B7\u30FC\u535A\u58EB",
+    "V_BOTANICAL:NarrativeNPC_Human_Hologram_C_0": "\u30EA\u30C3\u30B0\u30B9\u535A\u58EB",
+    "Facility_Residence:NarrativeNPC_HastaTria_C_1": "\u30CF\u30B9\u30BF\u30FB\u30C8\u30EA\u30A2",
+    "Facility_Residence:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Residence:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Residence:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Residence:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Residence:NarrativeNPC_Human_Hologram_C_4": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_0": "\u30B8\u30E3\u30CD\u30C3\u30C8",
+    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_1": "\u30A8\u30A4\u30D6",
+    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_2": "\u30C8\u30A5\u30FC\u30EB\u535A\u58EB",
+    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_3": "\u30B7\u30A7\u30D1\u30FC\u30C9\u535A\u58EB",
+    "Facility_Dam_Central:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Dam_Central:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Dam_Central:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Dam_Central:NarrativeNPC_Human_ParentBP_C_0": "\u30B8\u30E3\u30CD\u30C3\u30C8",
+    "Facility_Dam_Central:NarrativeNPC_Human_ParentBP_C_1": "\u30A8\u30A4\u30D6",
+    "Facility_Dam_Central:NarrativeNPC_Human_ParentBP_C_2": "\u30CB\u30E5\u30FC\u30DE\u30F3\u535A\u58EB",
     "Facility_DF_Central:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "Facility_DF_Central:NarrativeNPC_Human_ParentBP_C_0": "\u30D2\u30EB\u535A\u58EB",
-    "V_Anteverse_A:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_4": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs_Adjustment:NarrativeNPC_Human_ParentBP_C_0": "\u30DA\u30F3\u30C9\u30EB\u30C8\u30F3\u535A\u58EB",
-    "MainMenu_Offices:NarrativeNPC_Human_ParentBP_C_0": "\u30A6\u30A9\u30FC\u30EC\u30F3",
-    "Facility_Pens:NarrativeNPC_Ela_C_1": "\u30A8\u30E9",
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_10": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_4": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_6": "\u30EA\u30C3\u30B0\u30B9\u535A\u58EB",
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_7": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_8": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_0": "\u30B8\u30E3\u30CD\u30C3\u30C8",
-    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_1": "\u30B8\u30E3\u30CD\u30C3\u30C8",
-    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_2": "\u30A8\u30A4\u30D6",
-    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_3": "\u30A8\u30A4\u30D6",
-    "V_Anteverse_C:NarrativeNPC_ExorChieftain_C_0": "\u30AD\u30F3\u30FB\u30CF\u30FC\u30AF\u30FB\u30B8\u30E3\u30FC\u30EB\u30FB\u30C0",
-    "V_Anteverse_C:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Dam_Lower:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Dam_Lower:NarrativeNPC_Human_ParentBP_C_0": "\u30AB\u30A4\u30EA\u30FC",
-    "Facility_Dam_Lower:NarrativeNPC_Human_ParentBP_C_1": "\u300C\u8FF7\u3044\u306A\u304D\u3082\u306E\u300D\u306E\u59C9\u59B9",
-    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_0": "\u30AB\u30FC\u30F3\u535A\u58EB",
-    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_1": "\u30C8\u30A5\u30FC\u30EB\u535A\u58EB",
-    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_2": "\u30EA\u30C3\u30B0\u30B9\u535A\u58EB",
-    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_3": "\u30AB\u30FC\u30F3\u535A\u58EB",
-    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_5": "\u30B8\u30E3\u30CD\u30C3\u30C8",
-    "V_Signal:NarrativeNPC_Human_ParentBP_C_1": "\u30CF\u30C3\u30C9\u535A\u58EB",
-    "V_Signal:NarrativeNPC_Human_ParentBP_C_2": "\u30CF\u30C3\u30C9\u535A\u58EB",
-    "Facility_Security:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Security:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Security:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Security:NarrativeNPC_Human_Hologram_C_6": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Security:NarrativeNPC_Human_ParentBP_C_1": "\u30BB\u30EA\u30FC\u30CC",
-    "Facility_Security:NarrativeNPC_Human_ParentBP_C_2": "\u30AB\u30FC\u30F3\u535A\u58EB",
+    "Facility_Labs:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs:NarrativeNPC_Human_Hologram_C_4": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs:NarrativeNPC_Human_ParentBP_C_1": "\u30D2\u30E5\u30FC\u30B9\u30C8\u30F3\u535A\u58EB",
+    "Facility_Labs:NarrativeNPC_Human_ParentBP_C_2": "\u30C8\u30A5\u30FC\u30EB\u535A\u58EB",
+    "Facility_Labs:NarrativeNPC_Human_ParentBP_C_4": "\u30CB\u30E5\u30FC\u30DE\u30F3\u535A\u58EB",
+    "Facility_Botanical:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Botanical:NarrativeNPC_Human_ParentBP_C_0": "\u300C\u8FF7\u3044\u306A\u304D\u3082\u306E\u300D\u306E\u59C9\u59B9",
+    "Facility_Botanical:NarrativeNPC_Human_ParentBP_C_2": "\u30B8\u30DF\u30FC",
+    "Facility_Botanical:NarrativeNPC_Human_ParentBP_C_3": "\u30CB\u30E5\u30FC\u30DE\u30F3\u535A\u58EB",
+    "Facility_Botanical:NarrativeNPC_UnlostMage_C_0": "\u300C\u8FF7\u3044\u306A\u304D\u3082\u306E\u300D\u306E\u79D8\u5100\u4F1D\u6388\u8005",
+    "Facility_DF_RadWaste:NarrativeNPC_Human_ParentBP_C_0": "\u30D5\u30EC\u30FC\u30AF",
+    "Facility_Dam_Waterfall:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Dam_Waterfall:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Dam_Waterfall:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Dam_Waterfall:NarrativeNPC_Human_ParentBP_C_0": "\u30DB\u30D5\u535A\u58EB",
+    "V_Train:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "V_Train:NarrativeNPC_Human_ParentBP_C_0": "\u6D3B\u52D5\u5BB6",
+    "V_Train:NarrativeNPC_Human_ParentBP_C_1": "\u30CF\u30E2\u30F3\u30C9\u535A\u58EB",
     "V_NIGHT:NarrativeNPC_Human_ParentBP_C_1": "\u30B7\u30A7\u30A4\u30C9",
     "V_NIGHT:NarrativeNPC_Human_ParentBP_C_10": "\u30B7\u30A7\u30A4\u30C9",
     "V_NIGHT:NarrativeNPC_Human_ParentBP_C_11": "\u30B7\u30A7\u30A4\u30C9",
@@ -116185,9 +117970,76 @@
     "V_NIGHT:NarrativeNPC_Human_ParentBP_C_7": "\u30B7\u30A7\u30A4\u30C9",
     "V_NIGHT:NarrativeNPC_Human_ParentBP_C_8": "\u30B7\u30A7\u30A4\u30C9",
     "V_NIGHT:NarrativeNPC_Human_ParentBP_C_9": "\u30B7\u30A7\u30A4\u30C9",
-    "V_Train:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "V_Train:NarrativeNPC_Human_ParentBP_C_0": "\u6D3B\u52D5\u5BB6",
-    "V_Train:NarrativeNPC_Human_ParentBP_C_1": "\u30CF\u30E2\u30F3\u30C9\u535A\u58EB",
+    "MainMenu_Offices:NarrativeNPC_Human_ParentBP_C_0": "\u30A6\u30A9\u30FC\u30EC\u30F3",
+    "Facility_Office3:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Office3:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Office3:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_1": "\u8B0E\u306E\u6D3B\u52D5\u5BB6",
+    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_2": "\u30B8\u30E3\u30CD\u30C3\u30C8",
+    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_3": "\u30E1\u30A4\u30D5\u30A3\u30FC\u30EB\u30C9\u535A\u58EB",
+    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_4": "\u30EA\u30FC\u30AC\u30EB\u535A\u58EB",
+    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_6": "\u30A8\u30A4\u30D6",
+    "V_Salem:NarrativeNPC_Human_ParentBP_C_0": "\u91E3\u308A\u4EBA",
+    "V_Salem:NarrativeNPC_Human_ParentBP_C_2": "\u30EA\u30C3\u30B0\u30B9\u535A\u58EB",
+    "V_Salem:NarrativeNPC_Human_ParentBP_C_3": "\u6CBC\u306E\u9B54\u5973",
+    "V_TheWall:NarrativeNPC_Human_ParentBP_C_1": "\u300C\u6298\u7573\u300D\u306E\u30E8\u30C8\u30A5\u30F3",
+    "V_TheWall:NarrativeNPC_Human_ParentBP_C_2": "\u4E0D\u660E\u306A\u97F3\u58F0",
+    "Facility_MFFoundry:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_MFFoundry:NarrativeNPC_Human_ParentBP_C_1": "\u30F4\u30A1\u30FC\u30B7\u30E3",
+    "Facility_MFFoundry:NarrativeNPC_Human_ParentBP_C_2": "\u30D5\u30EC\u30FC\u30AF",
+    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_4": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs_Adjustment:NarrativeNPC_Human_ParentBP_C_0": "\u30DA\u30F3\u30C9\u30EB\u30C8\u30F3\u535A\u58EB",
+    "V_Anteverse_C:NarrativeNPC_ExorChieftain_C_0": "\u30AD\u30F3\u30FB\u30CF\u30FC\u30AF\u30FB\u30B8\u30E3\u30FC\u30EB\u30FB\u30C0",
+    "V_Anteverse_C:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_DarkFusion:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_DarkFusion:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_0": "\u30AB\u30FC\u30F3\u535A\u58EB",
+    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_1": "\u30AB\u30FC\u30F3\u535A\u58EB",
+    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_3": "\u300C\u8FF7\u3044\u306A\u304D\u3082\u306E\u300D\u306E\u59C9\u59B9",
+    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_4": "\u30D2\u30EB\u535A\u58EB",
+    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_6": "\u300C\u8FF7\u3044\u306A\u304D\u3082\u306E\u300D\u306E\u30E8\u30C8\u30A5\u30F3",
+    "V_SUOMI:NarrativeNPC_Human_ParentBP_C_0": "\u30AB\u30FC\u30F3\u535A\u58EB",
+    "V_SUOMI:NarrativeNPC_Human_ParentBP_C_1": "\u30AB\u30FC\u30F3\u535A\u58EB",
+    "V_Alps:NarrativeNPC_Human_ParentBP_C_1": "\u30C7\u30E5\u30DD\u30F3\u535A\u58EB",
+    "Facility_Security:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Security:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Security:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Security:NarrativeNPC_Human_Hologram_C_6": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Security:NarrativeNPC_Human_ParentBP_C_1": "\u30BB\u30EA\u30FC\u30CC",
+    "Facility_Security:NarrativeNPC_Human_ParentBP_C_2": "\u30AB\u30FC\u30F3\u535A\u58EB",
+    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_0": "\u30AB\u30FC\u30F3\u535A\u58EB",
+    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_1": "\u30C8\u30A5\u30FC\u30EB\u535A\u58EB",
+    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_2": "\u30EA\u30C3\u30B0\u30B9\u535A\u58EB",
+    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_3": "\u30AB\u30FC\u30F3\u535A\u58EB",
+    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_5": "\u30B8\u30E3\u30CD\u30C3\u30C8",
+    "Facility:NarrativeNPC_Human_ParentBP_C_0": "\u30AB\u30FC\u30F3\u535A\u58EB",
+    "Facility:NarrativeNPC_Human_ParentBP_C_1": "\u300C\u8FF7\u3044\u306A\u304D\u3082\u306E\u300D\u306E\u59C9\u59B9",
+    "Facility:NarrativeNPC_Human_ParentBP_C_2": "\u30AB\u30FC\u30F3\u535A\u58EB",
+    "Facility_DF_War:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_DF_War:NarrativeNPC_Human_ParentBP_C_0": "\u30C0\u30B0\u30E9\u30B9",
+    "Facility_Plant:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Plant:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Plant:NarrativeNPC_Waterbot_C_1": "\u30A6\u30A9\u30FC\u30BF\u30FC\u30DC\u30C3\u30C8",
+    "Facility_Dam_Lower:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Dam_Lower:NarrativeNPC_Human_ParentBP_C_0": "\u30AB\u30A4\u30EA\u30FC",
+    "Facility_Dam_Lower:NarrativeNPC_Human_ParentBP_C_1": "\u300C\u8FF7\u3044\u306A\u304D\u3082\u306E\u300D\u306E\u59C9\u59B9",
+    "Facility_MFMines:NarrativeNPC_HastaTria_C_1": "\u30CF\u30B9\u30BF\u30FB\u30C8\u30EA\u30A2",
+    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_7": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_8": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_MFMines:NarrativeNPC_Human_ParentBP_C_2": "\u30C0\u30B0\u30E9\u30B9",
+    "Facility_MFMines:NarrativeNPC_Human_ParentBP_C_3": "\u30D5\u30EC\u30FC\u30AF",
+    "Facility_Dam_Hydroplant:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Dam_Hydroplant:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Dam_Hydroplant:NarrativeNPC_Human_ParentBP_C_0": "\u30BF\u30F3\u535A\u58EB",
     "V_Intro:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "V_Intro:NarrativeNPC_Human_ParentBP_C_0": "\u30D6\u30EB\u30FC\u30B9",
     "V_Intro:NarrativeNPC_Human_ParentBP_C_1": "\u30B8\u30E3\u30AF\u30BD\u30F3",
@@ -116200,54 +118052,40 @@
     "V_Intro:NarrativeNPC_Human_ParentBP_C_4": "\u30D6\u30EB\u30FC\u30B9",
     "V_Intro:NarrativeNPC_Human_ParentBP_C_5": "\u30D6\u30EB\u30FC\u30B9",
     "V_Intro:NarrativeNPC_Human_ParentBP_C_6": "\u30D6\u30EB\u30FC\u30B9",
-    "Facility_Labs:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs:NarrativeNPC_Human_Hologram_C_4": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs:NarrativeNPC_Human_ParentBP_C_1": "\u30D2\u30E5\u30FC\u30B9\u30C8\u30F3\u535A\u58EB",
-    "Facility_Labs:NarrativeNPC_Human_ParentBP_C_2": "\u30C8\u30A5\u30FC\u30EB\u535A\u58EB",
-    "Facility_Labs:NarrativeNPC_Human_ParentBP_C_4": "\u30CB\u30E5\u30FC\u30DE\u30F3\u535A\u58EB",
-    "Facility_Reservoir:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Reservoir:NarrativeNPC_Human_ParentBP_C_0": "\u30B1\u30EB\u30B7\u30FC\u535A\u58EB",
+    "Facility_Pens:NarrativeNPC_Ela_C_1": "\u30A8\u30E9",
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_10": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_4": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_6": "\u30EA\u30C3\u30B0\u30B9\u535A\u58EB",
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_7": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_8": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_0": "\u30B8\u30E3\u30CD\u30C3\u30C8",
+    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_1": "\u30B8\u30E3\u30CD\u30C3\u30C8",
+    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_2": "\u30A8\u30A4\u30D6",
+    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_3": "\u30A8\u30A4\u30D6",
+    "V_Anteverse_A:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "V_Winter:NarrativeNPC_Penguin_VWinter_C_1": "\u30D5\u30A3\u30FC\u30EA\u53F8\u4EE4\u5B98",
+    "Facility_MFMaggot:NarrativeNPC_Larva_C_1": "\u30E9\u30EB\u30F4\u30A1",
+    "V_FOG:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "V_FOG:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "V_FOG:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "V_FOG:NarrativeNPC_Human_ParentBP_C_1": "\u30DE\u30EA\u30AA\u30F3",
     "Facility_Office1:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "Facility_Office1:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "Facility_Office1:NarrativeNPC_Human_ParentBP_C_0": "\u30A4\u30A7\u30FC\u30AC\u30FC\u535A\u58EB",
     "Facility_Office1:NarrativeNPC_Human_ParentBP_C_1": "\u30C8\u30A5\u30FC\u30EB\u535A\u58EB",
     "Facility_Office1:NarrativeNPC_Human_ParentBP_C_3": "\u30A2\u30EA\u30B9",
     "Facility_Office1:NarrativeNPC_Human_ParentBP_C_4": "\u30A6\u30A9\u30FC\u30EC\u30F3",
-    "V_TheWall:NarrativeNPC_Human_ParentBP_C_1": "\u300C\u6298\u7573\u300D\u306E\u30E8\u30C8\u30A5\u30F3",
-    "V_TheWall:NarrativeNPC_Human_ParentBP_C_2": "\u4E0D\u660E\u306A\u97F3\u58F0",
-    "Facility:NarrativeNPC_Human_ParentBP_C_0": "\u30AB\u30FC\u30F3\u535A\u58EB",
-    "Facility:NarrativeNPC_Human_ParentBP_C_1": "\u300C\u8FF7\u3044\u306A\u304D\u3082\u306E\u300D\u306E\u59C9\u59B9",
-    "Facility:NarrativeNPC_Human_ParentBP_C_2": "\u30AB\u30FC\u30F3\u535A\u58EB",
-    "V_SUOMI:NarrativeNPC_Human_ParentBP_C_0": "\u30AB\u30FC\u30F3\u535A\u58EB",
-    "V_SUOMI:NarrativeNPC_Human_ParentBP_C_1": "\u30AB\u30FC\u30F3\u535A\u58EB",
-    "Facility_Residence:NarrativeNPC_HastaTria_C_1": "\u30CF\u30B9\u30BF\u30FB\u30C8\u30EA\u30A2",
-    "Facility_Residence:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Residence:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Residence:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Residence:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Residence:NarrativeNPC_Human_Hologram_C_4": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_0": "\u30B8\u30E3\u30CD\u30C3\u30C8",
-    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_1": "\u30A8\u30A4\u30D6",
-    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_2": "\u30C8\u30A5\u30FC\u30EB\u535A\u58EB",
-    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_3": "\u30B7\u30A7\u30D1\u30FC\u30C9\u535A\u58EB",
-    "Facility_Dam_Hydroplant:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Dam_Hydroplant:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Dam_Hydroplant:NarrativeNPC_Human_ParentBP_C_0": "\u30BF\u30F3\u535A\u58EB",
-    "Facility_MFMaggot:NarrativeNPC_Larva_C_1": "\u30E9\u30EB\u30F4\u30A1",
-    "V_FOG:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "V_FOG:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "V_FOG:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "V_FOG:NarrativeNPC_Human_ParentBP_C_1": "\u30DE\u30EA\u30AA\u30F3",
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_4": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_6": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_7": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Labs_Control:NarrativeNPC_Human_ParentBP_C_0": "\u30AB\u30FC\u30F3\u535A\u58EB",
+    "V_Inq:NarrativeNPC_HastaTria_C_0": "\u30CF\u30B9\u30BF\u30FB\u30C8\u30EA\u30A2",
+    "V_Inq:NarrativeNPC_Human_Hologram_C_1": "\u30A2\u30EB\u30C6\u30E0\u795E\u5B98",
+    "V_Inq:NarrativeNPC_Human_Hologram_C_3": "\u30A2\u30EB\u30C6\u30E0\u795E\u5B98",
+    "V_Inq:NarrativeNPC_Human_Hologram_C_5": "\u30A2\u30EB\u30C6\u30E0\u795E\u5B98",
+    "V_Inq:NarrativeNPC_Human_Hologram_C_7": "\u30D3\u30CF\u30EA",
+    "V_RISE:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "V_RISE:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "Facility_MFWest:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "Facility_MFWest:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "Facility_MFWest:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
@@ -116257,52 +118095,19 @@
     "Facility_MFWest:NarrativeNPC_Human_ParentBP_C_5": "\u30B8\u30E5\u30EA\u30A2",
     "Facility_MFWest:NarrativeNPC_Human_TRADER_C_0": "\u935B\u51B6\u5E2B",
     "Facility_MFWest:NarrativeNPC_Human_TRADER_C_1": "\u935B\u51B6\u5E2B",
-    "Facility_Office2:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Office2:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Office2:NarrativeNPC_Human_Hologram_C_4": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Office2:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Office2:NarrativeNPC_Human_ParentBP_C_1": "\u30B7\u30A7\u30D1\u30FC\u30C9\u535A\u58EB",
-    "Facility_Office2:NarrativeNPC_Human_ParentBP_C_5": "\u30ED\u30D0\u30FC\u30C4\u535A\u58EB",
-    "Facility_Office2:NarrativeNPC_Human_ParentBP_C_7": "\u30AE\u30E3\u30BA",
-    "Facility_MFHQ:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_4": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_6": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_7": "\u30DE\u30F3\u30BA\u535A\u58EB",
+    "Facility_Labs_Control:NarrativeNPC_Human_ParentBP_C_0": "\u30AB\u30FC\u30F3\u535A\u58EB",
     "Facility_DF_Labs:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "Facility_DF_Labs:NarrativeNPC_Human_Hologram_C_3": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "Facility_DF_Labs:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "Facility_DF_Labs:NarrativeNPC_Human_ParentBP_C_1": "\u30C6\u30F3\u30AF\u535A\u58EB",
-    "Facility_Dam:NarrativeNPC_Human_ParentBP_C_0": "\u30CB\u30E5\u30FC\u30DE\u30F3\u535A\u58EB",
-    "Facility_Dam:NarrativeNPC_Human_ParentBP_C_1": "\u30B8\u30E7\u30CA\u30B9",
-    "Facility_Dam:NarrativeNPC_Human_ParentBP_C_7": "\u30A2\u30A4\u30B6\u30A4\u30A2",
-    "V_BOTANICAL:NarrativeNPC_Human_Hologram_C_0": "\u30EA\u30C3\u30B0\u30B9\u535A\u58EB",
-    "Facility_Plant:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Plant:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Plant:NarrativeNPC_Waterbot_C_1": "\u30A6\u30A9\u30FC\u30BF\u30FC\u30DC\u30C3\u30C8",
-    "Facility_Office4:NarrativeNPC_Human_ParentBP_C_2": "\u30B9\u30C6\u30E5\u30EF\u30FC\u30C8\u535A\u58EB",
-    "Facility_DF_Overgrowth:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_DF_Overgrowth:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_DF_Overgrowth:NarrativeNPC_Human_ParentBP_C_0": "\u30B8\u30E3\u30CD\u30C3\u30C8",
-    "Facility_DF_Overgrowth:NarrativeNPC_Human_ParentBP_C_1": "\u30D2\u30EB\u535A\u58EB",
-    "Facility_DF_Overgrowth:NarrativeNPC_Human_ParentBP_C_2": "\u30A8\u30A4\u30D6",
-    "Facility_Office3:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Office3:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Office3:NarrativeNPC_Human_Hologram_C_5": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_1": "\u8B0E\u306E\u6D3B\u52D5\u5BB6",
-    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_2": "\u30B8\u30E3\u30CD\u30C3\u30C8",
-    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_3": "\u30E1\u30A4\u30D5\u30A3\u30FC\u30EB\u30C9\u535A\u58EB",
-    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_4": "\u30EA\u30FC\u30AC\u30EB\u535A\u58EB",
-    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_6": "\u30A8\u30A4\u30D6",
-    "Facility_Botanical:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Botanical:NarrativeNPC_Human_ParentBP_C_0": "\u300C\u8FF7\u3044\u306A\u304D\u3082\u306E\u300D\u306E\u59C9\u59B9",
-    "Facility_Botanical:NarrativeNPC_Human_ParentBP_C_2": "\u30B8\u30DF\u30FC",
-    "Facility_Botanical:NarrativeNPC_Human_ParentBP_C_3": "\u30CB\u30E5\u30FC\u30DE\u30F3\u535A\u58EB",
-    "Facility_Botanical:NarrativeNPC_UnlostMage_C_0": "\u300C\u8FF7\u3044\u306A\u304D\u3082\u306E\u300D\u306E\u79D8\u5100\u4F1D\u6388\u8005",
-    "Facility_DF_RadWaste:NarrativeNPC_Human_ParentBP_C_0": "\u30D5\u30EC\u30FC\u30AF",
-    "Facility_DF_War:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_DF_War:NarrativeNPC_Human_ParentBP_C_0": "\u30C0\u30B0\u30E9\u30B9",
-    "V_Inq:NarrativeNPC_HastaTria_C_0": "\u30CF\u30B9\u30BF\u30FB\u30C8\u30EA\u30A2",
-    "V_Inq:NarrativeNPC_Human_Hologram_C_1": "\u30A2\u30EB\u30C6\u30E0\u795E\u5B98",
-    "V_Inq:NarrativeNPC_Human_Hologram_C_3": "\u30A2\u30EB\u30C6\u30E0\u795E\u5B98",
-    "V_Inq:NarrativeNPC_Human_Hologram_C_5": "\u30A2\u30EB\u30C6\u30E0\u795E\u5B98",
-    "V_Inq:NarrativeNPC_Human_Hologram_C_7": "\u30D3\u30CF\u30EA",
     "Facility_Containment:NarrativeNPC_Human_Hologram_C_0": "\u30B9\u30BF\u30FC\u30F3\u535A\u58EB",
     "Facility_Containment:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "Facility_Containment:NarrativeNPC_Human_Hologram_C_10": "\u30DE\u30F3\u30BA\u535A\u58EB",
@@ -116319,22 +118124,41 @@
     "Facility_Containment:NarrativeNPC_Human_Hologram_C_8": "\u30DE\u30F3\u30BA\u535A\u58EB",
     "Facility_Containment:NarrativeNPC_Human_ParentBP_C_1": "\u30AB\u30FC\u30F3\u535A\u58EB",
     "Facility_Containment:NarrativeNPC_Human_ParentBP_C_2": "\u30D4\u30FC\u30BF\u30FC\u30BA\u535A\u58EB",
-    "Facility_Dam_Central:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Dam_Central:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Dam_Central:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Dam_Central:NarrativeNPC_Human_ParentBP_C_0": "\u30B8\u30E3\u30CD\u30C3\u30C8",
-    "Facility_Dam_Central:NarrativeNPC_Human_ParentBP_C_1": "\u30A8\u30A4\u30D6",
-    "Facility_Dam_Central:NarrativeNPC_Human_ParentBP_C_2": "\u30CB\u30E5\u30FC\u30DE\u30F3\u535A\u58EB",
-    "V_Alps:NarrativeNPC_Human_ParentBP_C_1": "\u30C7\u30E5\u30DD\u30F3\u535A\u58EB",
-    "Facility_Dam_Waterfall:NarrativeNPC_Human_Hologram_C_0": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Dam_Waterfall:NarrativeNPC_Human_Hologram_C_1": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Dam_Waterfall:NarrativeNPC_Human_Hologram_C_2": "\u30DE\u30F3\u30BA\u535A\u58EB",
-    "Facility_Dam_Waterfall:NarrativeNPC_Human_ParentBP_C_0": "\u30DB\u30D5\u535A\u58EB",
-    "V_Salem:NarrativeNPC_Human_ParentBP_C_0": "\u91E3\u308A\u4EBA",
-    "V_Salem:NarrativeNPC_Human_ParentBP_C_2": "\u30EA\u30C3\u30B0\u30B9\u535A\u58EB",
-    "V_Salem:NarrativeNPC_Human_ParentBP_C_3": "\u6CBC\u306E\u9B54\u5973"
+    "Facility_Dam:NarrativeNPC_Human_ParentBP_C_0": "\u30CB\u30E5\u30FC\u30DE\u30F3\u535A\u58EB",
+    "Facility_Dam:NarrativeNPC_Human_ParentBP_C_1": "\u30B8\u30E7\u30CA\u30B9",
+    "Facility_Dam:NarrativeNPC_Human_ParentBP_C_7": "\u30A2\u30A4\u30B6\u30A4\u30A2",
+    "V_Signal:NarrativeNPC_Human_ParentBP_C_1": "\u30CF\u30C3\u30C9\u535A\u58EB",
+    "V_Signal:NarrativeNPC_Human_ParentBP_C_2": "\u30CF\u30C3\u30C9\u535A\u58EB"
   },
   "NarrativeNpcPlacements": {
+    "Facility_Office4:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "Dr_Sukov_Offices",
+      "DisappearFlag": "MF_ExitOpened"
+    },
+    "Facility_DF_Overgrowth:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_Vol_04"
+    },
+    "Facility_DF_Overgrowth:NarrativeNPC_Human_Hologram_C_2": {
+      "Row": "Manse_Vol_02"
+    },
+    "Facility_DF_Overgrowth:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "Reactors_Janet",
+      "AppearFlag": "Plant_ExitOpened",
+      "DisappearFlag": "Reactors_SG_Opened"
+    },
+    "Facility_DF_Overgrowth:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "Reactors_DrHill_02",
+      "AppearFlag": "Reactors_S4RadWaste_Complete",
+      "DisappearFlag": "Reactors_AllStations_Complete"
+    },
+    "Facility_DF_Overgrowth:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "Reactors_Abe",
+      "AppearFlag": "Plant_ExitOpened",
+      "DisappearFlag": "Reactors_SG_Opened"
+    },
+    "Facility_MFHQ:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_Or_01"
+    },
     "Facility_Fracture:NarrativeNPC_Human_Hologram_C_3": {
       "Row": "Manse_GK_01"
     },
@@ -116356,85 +118180,96 @@
     "Facility_Fracture:NarrativeNPC_SignPost_VWinter_C_1": {
       "Row": "Res_Fili_FractureSignPost_01"
     },
-    "V_RISE:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_Bv"
+    "Facility_Office2:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_Cb_02"
     },
-    "V_RISE:NarrativeNPC_Human_Hologram_C_5": {
-      "Row": "Manse_Z_03"
+    "Facility_Office2:NarrativeNPC_Human_Hologram_C_2": {
+      "Row": "Manse_Pe_02"
     },
-    "Facility_MFMines:NarrativeNPC_HastaTria_C_1": {
-      "Row": "MF_Crazy_Soldier",
-      "DisappearFlag": "Security_Entered"
+    "Facility_Office2:NarrativeNPC_Human_Hologram_C_4": {
+      "Row": "Manse_Cb_03"
     },
-    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_Pr_01"
+    "Facility_Office2:NarrativeNPC_Human_Hologram_C_5": {
+      "Row": "Manse_Pe_01"
     },
-    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_2": {
-      "Row": "Manse_Tr_01"
+    "Facility_Office2:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "OFFICE_DrShepherd",
+      "DisappearFlag": "Office_ForkliftDoorOpened"
     },
-    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_3": {
-      "Row": "Manse_Or_02"
+    "Facility_Office2:NarrativeNPC_Human_ParentBP_C_5": {
+      "Row": "Dr_Roberts",
+      "DisappearFlag": "LABS_EnteredLabs"
     },
-    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_5": {
-      "Row": "Manse_Ps_02"
+    "Facility_Office2:NarrativeNPC_Human_ParentBP_C_7": {
+      "Row": "Receptionist_Offices"
     },
-    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_7": {
-      "Row": "Manse_As_01"
+    "Facility_Reservoir:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_Yt_01"
     },
-    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_8": {
-      "Row": "Manse_Ex_2"
+    "Facility_Reservoir:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "DAMS_Quercy",
+      "DisappearFlag": "DAMS_CompletedVoussoir"
     },
-    "Facility_MFMines:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "MF_Douglas_01",
-      "DisappearFlag": "Security_Entered"
+    "V_BOTANICAL:NarrativeNPC_Human_Hologram_C_0": {
+      "Row": "Res_Riggs_Holo_BotanicalWing"
     },
-    "Facility_MFMines:NarrativeNPC_Human_ParentBP_C_3": {
-      "Row": "MF_Frake_Fortress",
-      "DisappearFlag": "MF_PumpsFixed"
+    "Facility_Residence:NarrativeNPC_HastaTria_C_1": {
+      "Row": "Res_HastaTria_Laser",
+      "AppearFlag": "Res_HastaTria_PortalTriggered",
+      "DisappearFlag": "Res_HastaTria_EndCutscene"
     },
-    "Facility_MFFoundry:NarrativeNPC_Human_Hologram_C_0": {
-      "Row": "Manse_Lk_01"
+    "Facility_Residence:NarrativeNPC_Human_Hologram_C_0": {
+      "Row": "Manse_AW_03"
     },
-    "Facility_MFFoundry:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "MF_Varsha_Foundry",
-      "AppearFlag": "Manufacturing_Arrived",
-      "DisappearFlag": "MF_MetFrake"
+    "Facility_Residence:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_Cn_05"
     },
-    "Facility_MFFoundry:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "MF_Frake_Foundry",
-      "AppearFlag": "MF_PumpsFixed",
-      "DisappearFlag": "Security_Entered"
+    "Facility_Residence:NarrativeNPC_Human_Hologram_C_2": {
+      "Row": "Manse_Or_05"
     },
-    "Facility_DarkFusion:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_GK3"
+    "Facility_Residence:NarrativeNPC_Human_Hologram_C_3": {
+      "Row": "Manse_Hat"
     },
-    "Facility_DarkFusion:NarrativeNPC_Human_Hologram_C_2": {
-      "Row": "Manse_Ass_04"
+    "Facility_Residence:NarrativeNPC_Human_Hologram_C_4": {
+      "Row": "Manse_EndPortal"
     },
-    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "REACTORS_Cahn_Entry",
-      "AppearFlag": "Plant_ExitOpened",
-      "DisappearFlag": "Reactors_S1Labs_Complete"
+    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "Residences_Janet",
+      "DisappearFlag": "EndBossDefeated"
     },
-    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "REACTORS_Cahn_Platform1",
-      "AppearFlag": "Reactors_S1Labs_Complete",
-      "DisappearFlag": "Reactors_AllStations_Complete"
+    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "Residences_Abe",
+      "DisappearFlag": "EndBossDefeated"
     },
-    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_3": {
-      "Row": "Reactors_Witch",
-      "AppearFlag": "Reactors_S1Labs_Complete",
-      "DisappearFlag": "Reactors_SG_Opened"
+    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "Res_Thule_Res",
+      "DisappearFlag": "Residence_IceWallRemoved"
     },
-    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_4": {
-      "Row": "Reactors_DrHill_01",
-      "AppearFlag": "Reactors_S1Labs_Complete",
-      "DisappearFlag": "Reactors_S4RadWaste_Complete"
+    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_3": {
+      "Row": "Res_Shepherd_Res",
+      "DisappearFlag": "Residence_Wall"
     },
-    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_6": {
-      "Row": "Reactors_Heavy",
-      "AppearFlag": "Reactors_S1Labs_Complete",
-      "DisappearFlag": "Reactors_SG_Opened"
+    "Facility_Dam_Central:NarrativeNPC_Human_Hologram_C_0": {
+      "Row": "Manse_DWB_01"
+    },
+    "Facility_Dam_Central:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_Cp_04"
+    },
+    "Facility_Dam_Central:NarrativeNPC_Human_Hologram_C_2": {
+      "Row": "Manse_ND_01"
+    },
+    "Facility_Dam_Central:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "DAMS_Janet",
+      "DisappearFlag": "Plant_EnteredPlant"
+    },
+    "Facility_Dam_Central:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "DAMS_Abe",
+      "DisappearFlag": "Plant_EnteredPlant"
+    },
+    "Facility_Dam_Central:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "Dams_Elwyn_SpillwayOpen",
+      "AppearFlag": "Dams_SpillwayOpen",
+      "DisappearFlag": "Dams_MetWitch"
     },
     "Facility_DF_Central:NarrativeNPC_Human_Hologram_C_1": {
       "Row": "Manse_Shd"
@@ -116444,147 +118279,67 @@
       "AppearFlag": "Reactors_AllStations_Complete",
       "DisappearFlag": "Reactors_SG_Interior"
     },
-    "V_Anteverse_A:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_A_01"
+    "Facility_Labs:NarrativeNPC_Human_Hologram_C_2": {
+      "Row": "Manse_AG"
     },
-    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_0": {
-      "Row": "Manse_Cp_03"
+    "Facility_Labs:NarrativeNPC_Human_Hologram_C_4": {
+      "Row": "Manse_TI"
     },
-    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_Lk_04"
+    "Facility_Labs:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "Res_Houston"
     },
-    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_2": {
-      "Row": "Manse_Ref"
-    },
-    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_3": {
-      "Row": "Manse_DL_02"
-    },
-    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_4": {
-      "Row": "Manse_TT_01"
-    },
-    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_5": {
-      "Row": "Manse_Ss_01"
-    },
-    "Facility_Labs_Adjustment:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "LABS_AdjustWing_RT_01",
-      "DisappearFlag": "Security_ExitOpened"
-    },
-    "MainMenu_Offices:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "Warren"
-    },
-    "Facility_Pens:NarrativeNPC_Ela_C_1": {
-      "Row": "Labs_Ela_Pest",
-      "DisappearFlag": "Labs_AbeJanetElectroPestScene"
-    },
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_0": {
-      "Row": "Manse_DL_03"
-    },
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "LABS_Pens_RT_01"
-    },
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_10": {
-      "Row": "Manse_Ex_3"
-    },
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_3": {
-      "Row": "Manse_Lk_03"
-    },
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_4": {
-      "Row": "Manse_Z_01"
-    },
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_5": {
-      "Row": "Manse_Kc"
-    },
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_6": {
-      "Row": "Riggs_Holo_Salem_01"
-    },
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_7": {
-      "Row": "Manse_Vol_01"
-    },
-    "Facility_Pens:NarrativeNPC_Human_Hologram_C_8": {
-      "Row": "Manse_As_02"
-    },
-    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "LABS_Janet",
+    "Facility_Labs:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "LABS_Thule_AdustmentWing",
       "DisappearFlag": "LABS_OpenVacuumDoor"
     },
-    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "Labs_Janet_Pest",
-      "DisappearFlag": "Labs_AbeJanetElectroPestScene"
-    },
-    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "LABS_Abe",
-      "DisappearFlag": "LABS_OpenVacuumDoor"
-    },
-    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_3": {
-      "Row": "Labs_Abe_Pest",
-      "DisappearFlag": "Labs_AbeJanetElectroPestScene"
-    },
-    "V_Anteverse_C:NarrativeNPC_ExorChieftain_C_0": {
-      "Row": "AnteverseC_ExorChief"
-    },
-    "V_Anteverse_C:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "ANTEVERSE_C_ManseHologram"
-    },
-    "Facility_Dam_Lower:NarrativeNPC_Human_Hologram_C_0": {
-      "Row": "Manse_WRb"
-    },
-    "Facility_Dam_Lower:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "Dams_Kylie_01"
-    },
-    "Facility_Dam_Lower:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "Dams_Witch",
-      "DisappearFlag": "Plant_ExitOpened"
-    },
-    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "Res_Cahn_SouthIsland_PostBoss",
-      "AppearFlag": "EndBossDefeated",
-      "DisappearFlag": "End_CahnDisappears"
-    },
-    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "Res_Thule_SouthIsland",
-      "DisappearFlag": "EndBossDefeated"
-    },
-    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "Res_Riggs_Endgame",
-      "AppearFlag": "EndBossDefeated"
-    },
-    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_3": {
-      "Row": "Res_Cahn_SouthIsland_PreBoss",
-      "DisappearFlag": "EndBossDefeated"
-    },
-    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_5": {
-      "Row": "Res_Janet_Endgame",
-      "AppearFlag": "EndBossDefeated"
-    },
-    "V_Signal:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "MX_Hud_Encounter_01",
-      "DisappearFlag": "V_Signal_FixedFinalDish"
-    },
-    "V_Signal:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "MX_Hud_Radio_UFOAppears",
-      "AppearFlag": "V_Signal_FixedFinalDish",
-      "DisappearFlag": "V_Signal_Complete"
-    },
-    "Facility_Security:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_Rp_01"
-    },
-    "Facility_Security:NarrativeNPC_Human_Hologram_C_3": {
-      "Row": "Manse_Rp_02"
-    },
-    "Facility_Security:NarrativeNPC_Human_Hologram_C_5": {
-      "Row": "Manse_Z_04"
-    },
-    "Facility_Security:NarrativeNPC_Human_Hologram_C_6": {
-      "Row": "Manse_Or_04"
-    },
-    "Facility_Security:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "SEC_CelineAhmed",
-      "DisappearFlag": "Dams_DarkWaterDrained"
-    },
-    "Facility_Security:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "SECURITY_Cahn_1",
-      "AppearFlag": "LABS_OpenVacuumDoor",
+    "Facility_Labs:NarrativeNPC_Human_ParentBP_C_4": {
+      "Row": "LABS_Elanor",
       "DisappearFlag": "Security_ExitOpened"
+    },
+    "Facility_Botanical:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_TT_04"
+    },
+    "Facility_Botanical:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "Res_SisterUnlost_PreWall",
+      "DisappearFlag": "Residence_Fracture_Complete"
+    },
+    "Facility_Botanical:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "Res_Jimmy_Mall",
+      "DisappearFlag": "EndBossDefeated"
+    },
+    "Facility_Botanical:NarrativeNPC_Human_ParentBP_C_3": {
+      "Row": "Res_Newman",
+      "DisappearFlag": "Residence_Wall"
+    },
+    "Facility_Botanical:NarrativeNPC_UnlostMage_C_0": {
+      "Row": "Res_MageUnlost_PreWall",
+      "DisappearFlag": "Residence_Fracture_Complete"
+    },
+    "Facility_DF_RadWaste:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "Reactors_Frake",
+      "DisappearFlag": "Reactors_AllStations_Complete"
+    },
+    "Facility_Dam_Waterfall:NarrativeNPC_Human_Hologram_C_0": {
+      "Row": "Manse_X_04"
+    },
+    "Facility_Dam_Waterfall:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_Rv_01"
+    },
+    "Facility_Dam_Waterfall:NarrativeNPC_Human_Hologram_C_2": {
+      "Row": "Manse_Yt_02"
+    },
+    "Facility_Dam_Waterfall:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "DAMS_SwimInstructor"
+    },
+    "V_Train:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_T_02"
+    },
+    "V_Train:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "Train_Soldier",
+      "DisappearFlag": "TrainCompletedOnce"
+    },
+    "V_Train:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "Train_Scientist"
     },
     "V_NIGHT:NarrativeNPC_Human_ParentBP_C_1": {
       "Row": "Night_Soul_01",
@@ -116644,15 +118399,259 @@
       "AppearFlag": "NightRealm_ShadowD_Destroyed",
       "DisappearFlag": "NightRealm_LakeVisitor"
     },
-    "V_Train:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_T_02"
+    "MainMenu_Offices:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "Warren"
     },
-    "V_Train:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "Train_Soldier",
-      "DisappearFlag": "TrainCompletedOnce"
+    "Facility_Office3:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_Vr_01"
     },
-    "V_Train:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "Train_Scientist"
+    "Facility_Office3:NarrativeNPC_Human_Hologram_C_2": {
+      "Row": "Manse_Or_01"
+    },
+    "Facility_Office3:NarrativeNPC_Human_Hologram_C_5": {
+      "Row": "Manse_Cp_01"
+    },
+    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "Order_Survivor"
+    },
+    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "Janet_Offices",
+      "AppearFlag": "Fog_Completed",
+      "DisappearFlag": "MF_MetBlacksmith"
+    },
+    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_3": {
+      "Row": "Silo_3_Scientist",
+      "DisappearFlag": "LABS_ExploredLabs"
+    },
+    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_4": {
+      "Row": "Dr_Regal_Offices"
+    },
+    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_6": {
+      "Row": "Abe_Offices",
+      "AppearFlag": "Fog_Completed",
+      "DisappearFlag": "MF_MetBlacksmith"
+    },
+    "V_Salem:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "Canaan_Fisherman"
+    },
+    "V_Salem:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "Canaan_Witch",
+      "DisappearFlag": "Residence_Entered"
+    },
+    "V_Salem:NarrativeNPC_Human_ParentBP_C_3": {
+      "Row": "SalemSwampMegaphone",
+      "DisappearFlag": "Salem_MetRiggs"
+    },
+    "V_TheWall:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "Res_Wall_Jotun_01"
+    },
+    "V_TheWall:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "Res_Wall_AG_01"
+    },
+    "Facility_MFFoundry:NarrativeNPC_Human_Hologram_C_0": {
+      "Row": "Manse_Lk_01"
+    },
+    "Facility_MFFoundry:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "MF_Varsha_Foundry",
+      "AppearFlag": "Manufacturing_Arrived",
+      "DisappearFlag": "MF_MetFrake"
+    },
+    "Facility_MFFoundry:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "MF_Frake_Foundry",
+      "AppearFlag": "MF_PumpsFixed",
+      "DisappearFlag": "Security_Entered"
+    },
+    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_0": {
+      "Row": "Manse_Cp_03"
+    },
+    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_Lk_04"
+    },
+    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_2": {
+      "Row": "Manse_Ref"
+    },
+    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_3": {
+      "Row": "Manse_DL_02"
+    },
+    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_4": {
+      "Row": "Manse_TT_01"
+    },
+    "Facility_Labs_Adjustment:NarrativeNPC_Human_Hologram_C_5": {
+      "Row": "Manse_Ss_01"
+    },
+    "Facility_Labs_Adjustment:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "LABS_AdjustWing_RT_01",
+      "DisappearFlag": "Security_ExitOpened"
+    },
+    "V_Anteverse_C:NarrativeNPC_ExorChieftain_C_0": {
+      "Row": "AnteverseC_ExorChief"
+    },
+    "V_Anteverse_C:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "ANTEVERSE_C_ManseHologram"
+    },
+    "Facility_DarkFusion:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_GK3"
+    },
+    "Facility_DarkFusion:NarrativeNPC_Human_Hologram_C_2": {
+      "Row": "Manse_Ass_04"
+    },
+    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "REACTORS_Cahn_Entry",
+      "AppearFlag": "Plant_ExitOpened",
+      "DisappearFlag": "Reactors_S1Labs_Complete"
+    },
+    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "REACTORS_Cahn_Platform1",
+      "AppearFlag": "Reactors_S1Labs_Complete",
+      "DisappearFlag": "Reactors_AllStations_Complete"
+    },
+    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_3": {
+      "Row": "Reactors_Witch",
+      "AppearFlag": "Reactors_S1Labs_Complete",
+      "DisappearFlag": "Reactors_SG_Opened"
+    },
+    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_4": {
+      "Row": "Reactors_DrHill_01",
+      "AppearFlag": "Reactors_S1Labs_Complete",
+      "DisappearFlag": "Reactors_S4RadWaste_Complete"
+    },
+    "Facility_DarkFusion:NarrativeNPC_Human_ParentBP_C_6": {
+      "Row": "Reactors_Heavy",
+      "AppearFlag": "Reactors_S1Labs_Complete",
+      "DisappearFlag": "Reactors_SG_Opened"
+    },
+    "V_SUOMI:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "SHADOWGATE_Cahn",
+      "DisappearFlag": "Reactors_SG_Interior"
+    },
+    "V_SUOMI:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "SHADOWGATE_Cahn_02",
+      "AppearFlag": "Reactors_SG_Interior",
+      "DisappearFlag": "Reactors_SG_ExitOpened"
+    },
+    "V_Alps:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "Alps_Dupont"
+    },
+    "Facility_Security:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_Rp_01"
+    },
+    "Facility_Security:NarrativeNPC_Human_Hologram_C_3": {
+      "Row": "Manse_Rp_02"
+    },
+    "Facility_Security:NarrativeNPC_Human_Hologram_C_5": {
+      "Row": "Manse_Z_04"
+    },
+    "Facility_Security:NarrativeNPC_Human_Hologram_C_6": {
+      "Row": "Manse_Or_04"
+    },
+    "Facility_Security:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "SEC_CelineAhmed",
+      "DisappearFlag": "Dams_DarkWaterDrained"
+    },
+    "Facility_Security:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "SECURITY_Cahn_1",
+      "AppearFlag": "LABS_OpenVacuumDoor",
+      "DisappearFlag": "Security_ExitOpened"
+    },
+    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "Res_Cahn_SouthIsland_PostBoss",
+      "AppearFlag": "EndBossDefeated",
+      "DisappearFlag": "End_CahnDisappears"
+    },
+    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "Res_Thule_SouthIsland",
+      "DisappearFlag": "EndBossDefeated"
+    },
+    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "Res_Riggs_Endgame",
+      "AppearFlag": "EndBossDefeated"
+    },
+    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_3": {
+      "Row": "Res_Cahn_SouthIsland_PreBoss",
+      "DisappearFlag": "EndBossDefeated"
+    },
+    "V_ISLAND:NarrativeNPC_Human_ParentBP_C_5": {
+      "Row": "Res_Janet_Endgame",
+      "AppearFlag": "EndBossDefeated"
+    },
+    "Facility:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "Res_Cahn_Res",
+      "DisappearFlag": "Residence_IceWallRemoved"
+    },
+    "Facility:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "Labs_Witch",
+      "AppearFlag": "LABS_OpenVacuumDoor",
+      "DisappearFlag": "Security_Gate2Opened"
+    },
+    "Facility:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "SECURITY_Cahn_2",
+      "AppearFlag": "Security_ExitOpened",
+      "DisappearFlag": "Dams_ActivatedPump1"
+    },
+    "Facility_DF_War:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_C_04"
+    },
+    "Facility_DF_War:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "Reactors_Douglas"
+    },
+    "Facility_Plant:NarrativeNPC_Human_Hologram_C_0": {
+      "Row": "PLANT_ManseHologram"
+    },
+    "Facility_Plant:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_GK2"
+    },
+    "Facility_Plant:NarrativeNPC_Waterbot_C_1": {
+      "Row": "PLANT_Waterbot"
+    },
+    "Facility_Dam_Lower:NarrativeNPC_Human_Hologram_C_0": {
+      "Row": "Manse_WRb"
+    },
+    "Facility_Dam_Lower:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "Dams_Kylie_01"
+    },
+    "Facility_Dam_Lower:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "Dams_Witch",
+      "DisappearFlag": "Plant_ExitOpened"
+    },
+    "Facility_MFMines:NarrativeNPC_HastaTria_C_1": {
+      "Row": "MF_Crazy_Soldier",
+      "DisappearFlag": "Security_Entered"
+    },
+    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_Pr_01"
+    },
+    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_2": {
+      "Row": "Manse_Tr_01"
+    },
+    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_3": {
+      "Row": "Manse_Or_02"
+    },
+    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_5": {
+      "Row": "Manse_Ps_02"
+    },
+    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_7": {
+      "Row": "Manse_As_01"
+    },
+    "Facility_MFMines:NarrativeNPC_Human_Hologram_C_8": {
+      "Row": "Manse_Ex_2"
+    },
+    "Facility_MFMines:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "MF_Douglas_01",
+      "DisappearFlag": "Security_Entered"
+    },
+    "Facility_MFMines:NarrativeNPC_Human_ParentBP_C_3": {
+      "Row": "MF_Frake_Fortress",
+      "DisappearFlag": "MF_PumpsFixed"
+    },
+    "Facility_Dam_Hydroplant:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_TT_03"
+    },
+    "Facility_Dam_Hydroplant:NarrativeNPC_Human_Hologram_C_2": {
+      "Row": "Manse_DWB_02"
+    },
+    "Facility_Dam_Hydroplant:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "DAMS_Tang",
+      "DisappearFlag": "Plant_AnteC_Entered"
     },
     "V_Intro:NarrativeNPC_Human_Hologram_C_1": {
       "Row": "Intro_Manse_OrdoContainment_01"
@@ -116698,29 +118697,55 @@
     "V_Intro:NarrativeNPC_Human_ParentBP_C_6": {
       "Row": "Intro_Guard_3_ActivateDevice"
     },
-    "Facility_Labs:NarrativeNPC_Human_Hologram_C_2": {
-      "Row": "Manse_AG"
+    "Facility_Pens:NarrativeNPC_Ela_C_1": {
+      "Row": "Labs_Ela_Pest",
+      "DisappearFlag": "Labs_AbeJanetElectroPestScene"
     },
-    "Facility_Labs:NarrativeNPC_Human_Hologram_C_4": {
-      "Row": "Manse_TI"
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_0": {
+      "Row": "Manse_DL_03"
     },
-    "Facility_Labs:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "Res_Houston"
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "LABS_Pens_RT_01"
     },
-    "Facility_Labs:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "LABS_Thule_AdustmentWing",
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_10": {
+      "Row": "Manse_Ex_3"
+    },
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_3": {
+      "Row": "Manse_Lk_03"
+    },
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_4": {
+      "Row": "Manse_Z_01"
+    },
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_5": {
+      "Row": "Manse_Kc"
+    },
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_6": {
+      "Row": "Riggs_Holo_Salem_01"
+    },
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_7": {
+      "Row": "Manse_Vol_01"
+    },
+    "Facility_Pens:NarrativeNPC_Human_Hologram_C_8": {
+      "Row": "Manse_As_02"
+    },
+    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "LABS_Janet",
       "DisappearFlag": "LABS_OpenVacuumDoor"
     },
-    "Facility_Labs:NarrativeNPC_Human_ParentBP_C_4": {
-      "Row": "LABS_Elanor",
-      "DisappearFlag": "Security_ExitOpened"
+    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "Labs_Janet_Pest",
+      "DisappearFlag": "Labs_AbeJanetElectroPestScene"
     },
-    "Facility_Reservoir:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_Yt_01"
+    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "LABS_Abe",
+      "DisappearFlag": "LABS_OpenVacuumDoor"
     },
-    "Facility_Reservoir:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "DAMS_Quercy",
-      "DisappearFlag": "DAMS_CompletedVoussoir"
+    "Facility_Pens:NarrativeNPC_Human_ParentBP_C_3": {
+      "Row": "Labs_Abe_Pest",
+      "DisappearFlag": "Labs_AbeJanetElectroPestScene"
+    },
+    "V_Anteverse_A:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_A_01"
     },
     "V_Winter:NarrativeNPC_Penguin_VWinter_C_1": {
       "Row": "Winter_Penny"
@@ -116736,6 +118761,22 @@
     },
     "V_Winter:NarrativeNPC_SignPost_VWinter_C_7": {
       "Row": "VWinter_SignPost_04"
+    },
+    "Facility_MFMaggot:NarrativeNPC_Larva_C_1": {
+      "Row": "Mgt_Maggot"
+    },
+    "V_FOG:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_F_02"
+    },
+    "V_FOG:NarrativeNPC_Human_Hologram_C_3": {
+      "Row": "Manse_F_01"
+    },
+    "V_FOG:NarrativeNPC_Human_Hologram_C_5": {
+      "Row": "Manse_Cp_02"
+    },
+    "V_FOG:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "Flathill_Marion",
+      "DisappearFlag": "MF_ManufacturingOpen"
     },
     "Facility_Office1:NarrativeNPC_Human_Hologram_C_1": {
       "Row": "Manse_Cb_01"
@@ -116757,125 +118798,28 @@
     "Facility_Office1:NarrativeNPC_Human_ParentBP_C_4": {
       "Row": "Warren"
     },
-    "V_TheWall:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "Res_Wall_Jotun_01"
+    "V_Inq:NarrativeNPC_HastaTria_C_0": {
+      "Row": "Res_HastaTria_Sundisk",
+      "AppearFlag": "V_INQ_SunDiskTouched",
+      "DisappearFlag": "Residence_Entered"
     },
-    "V_TheWall:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "Res_Wall_AG_01"
+    "V_Inq:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Res_ClericusArtem_01"
     },
-    "Facility:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "Res_Cahn_Res",
-      "DisappearFlag": "Residence_IceWallRemoved"
+    "V_Inq:NarrativeNPC_Human_Hologram_C_3": {
+      "Row": "Res_ClericusArtem_02"
     },
-    "Facility:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "Labs_Witch",
-      "AppearFlag": "LABS_OpenVacuumDoor",
-      "DisappearFlag": "Security_Gate2Opened"
+    "V_Inq:NarrativeNPC_Human_Hologram_C_5": {
+      "Row": "Res_ClericusArtem_03"
     },
-    "Facility:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "SECURITY_Cahn_2",
-      "AppearFlag": "Security_ExitOpened",
-      "DisappearFlag": "Dams_ActivatedPump1"
+    "V_Inq:NarrativeNPC_Human_Hologram_C_7": {
+      "Row": "Res_Interfector_01"
     },
-    "V_SUOMI:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "SHADOWGATE_Cahn",
-      "DisappearFlag": "Reactors_SG_Interior"
+    "V_RISE:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_Bv"
     },
-    "V_SUOMI:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "SHADOWGATE_Cahn_02",
-      "AppearFlag": "Reactors_SG_Interior",
-      "DisappearFlag": "Reactors_SG_ExitOpened"
-    },
-    "Facility_Residence:NarrativeNPC_HastaTria_C_1": {
-      "Row": "Res_HastaTria_Laser",
-      "AppearFlag": "Res_HastaTria_PortalTriggered",
-      "DisappearFlag": "Res_HastaTria_EndCutscene"
-    },
-    "Facility_Residence:NarrativeNPC_Human_Hologram_C_0": {
-      "Row": "Manse_AW_03"
-    },
-    "Facility_Residence:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_Cn_05"
-    },
-    "Facility_Residence:NarrativeNPC_Human_Hologram_C_2": {
-      "Row": "Manse_Or_05"
-    },
-    "Facility_Residence:NarrativeNPC_Human_Hologram_C_3": {
-      "Row": "Manse_Hat"
-    },
-    "Facility_Residence:NarrativeNPC_Human_Hologram_C_4": {
-      "Row": "Manse_EndPortal"
-    },
-    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "Residences_Janet",
-      "DisappearFlag": "EndBossDefeated"
-    },
-    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "Residences_Abe",
-      "DisappearFlag": "EndBossDefeated"
-    },
-    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "Res_Thule_Res",
-      "DisappearFlag": "Residence_IceWallRemoved"
-    },
-    "Facility_Residence:NarrativeNPC_Human_ParentBP_C_3": {
-      "Row": "Res_Shepherd_Res",
-      "DisappearFlag": "Residence_Wall"
-    },
-    "Facility_Dam_Hydroplant:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_TT_03"
-    },
-    "Facility_Dam_Hydroplant:NarrativeNPC_Human_Hologram_C_2": {
-      "Row": "Manse_DWB_02"
-    },
-    "Facility_Dam_Hydroplant:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "DAMS_Tang",
-      "DisappearFlag": "Plant_AnteC_Entered"
-    },
-    "Facility_MFMaggot:NarrativeNPC_Larva_C_1": {
-      "Row": "Mgt_Maggot"
-    },
-    "V_FOG:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_F_02"
-    },
-    "V_FOG:NarrativeNPC_Human_Hologram_C_3": {
-      "Row": "Manse_F_01"
-    },
-    "V_FOG:NarrativeNPC_Human_Hologram_C_5": {
-      "Row": "Manse_Cp_02"
-    },
-    "V_FOG:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "Flathill_Marion",
-      "DisappearFlag": "MF_ManufacturingOpen"
-    },
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_0": {
-      "Row": "Manse_Or_03"
-    },
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_Athresh"
-    },
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_2": {
-      "Row": "Manse_Ref"
-    },
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_3": {
-      "Row": "Manse_Ldg"
-    },
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_4": {
-      "Row": "Manse_As_02"
-    },
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_5": {
-      "Row": "Manse_Pw"
-    },
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_6": {
-      "Row": "Manse_Dbr"
-    },
-    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_7": {
-      "Row": "Manse_Tbr"
-    },
-    "Facility_Labs_Control:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "LABS_Cahn_Freed_01",
-      "AppearFlag": "LABS_TurretsDeactivated",
-      "DisappearFlag": "LABS_OpenVacuumDoor"
+    "V_RISE:NarrativeNPC_Human_Hologram_C_5": {
+      "Row": "Manse_Z_03"
     },
     "Facility_MFWest:NarrativeNPC_Human_Hologram_C_1": {
       "Row": "Manse_DL_01"
@@ -116908,31 +118852,34 @@
       "Row": "MF_Blacksmith_PreQuest",
       "DisappearFlag": "MF_MetFrake"
     },
-    "Facility_Office2:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_Cb_02"
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_0": {
+      "Row": "Manse_Or_03"
     },
-    "Facility_Office2:NarrativeNPC_Human_Hologram_C_2": {
-      "Row": "Manse_Pe_02"
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_1": {
+      "Row": "Manse_Athresh"
     },
-    "Facility_Office2:NarrativeNPC_Human_Hologram_C_4": {
-      "Row": "Manse_Cb_03"
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_2": {
+      "Row": "Manse_Ref"
     },
-    "Facility_Office2:NarrativeNPC_Human_Hologram_C_5": {
-      "Row": "Manse_Pe_01"
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_3": {
+      "Row": "Manse_Ldg"
     },
-    "Facility_Office2:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "OFFICE_DrShepherd",
-      "DisappearFlag": "Office_ForkliftDoorOpened"
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_4": {
+      "Row": "Manse_As_02"
     },
-    "Facility_Office2:NarrativeNPC_Human_ParentBP_C_5": {
-      "Row": "Dr_Roberts",
-      "DisappearFlag": "LABS_EnteredLabs"
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_5": {
+      "Row": "Manse_Pw"
     },
-    "Facility_Office2:NarrativeNPC_Human_ParentBP_C_7": {
-      "Row": "Receptionist_Offices"
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_6": {
+      "Row": "Manse_Dbr"
     },
-    "Facility_MFHQ:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_Or_01"
+    "Facility_Labs_Control:NarrativeNPC_Human_Hologram_C_7": {
+      "Row": "Manse_Tbr"
+    },
+    "Facility_Labs_Control:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "LABS_Cahn_Freed_01",
+      "AppearFlag": "LABS_TurretsDeactivated",
+      "DisappearFlag": "LABS_OpenVacuumDoor"
     },
     "Facility_DF_Labs:NarrativeNPC_Human_Hologram_C_2": {
       "Row": "Manse_AW_01"
@@ -116947,130 +118894,6 @@
       "Row": "Reactors_Tengku_01",
       "AppearFlag": "Plant_ExitOpened",
       "DisappearFlag": "Reactors_SG_Entered"
-    },
-    "Facility_Dam:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "DAMS_Elwyn_Pumps",
-      "DisappearFlag": "Dams_SpillwayOpen"
-    },
-    "Facility_Dam:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "Dams_Jonas",
-      "DisappearFlag": "Dams_MetElwyn"
-    },
-    "Facility_Dam:NarrativeNPC_Human_ParentBP_C_7": {
-      "Row": "DAMS_Isaiah_Entry",
-      "DisappearFlag": "Dams_SpillwayOpen"
-    },
-    "V_BOTANICAL:NarrativeNPC_Human_Hologram_C_0": {
-      "Row": "Res_Riggs_Holo_BotanicalWing"
-    },
-    "Facility_Plant:NarrativeNPC_Human_Hologram_C_0": {
-      "Row": "PLANT_ManseHologram"
-    },
-    "Facility_Plant:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_GK2"
-    },
-    "Facility_Plant:NarrativeNPC_Waterbot_C_1": {
-      "Row": "PLANT_Waterbot"
-    },
-    "Facility_Office4:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "Dr_Sukov_Offices",
-      "DisappearFlag": "MF_ExitOpened"
-    },
-    "Facility_DF_Overgrowth:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_Vol_04"
-    },
-    "Facility_DF_Overgrowth:NarrativeNPC_Human_Hologram_C_2": {
-      "Row": "Manse_Vol_02"
-    },
-    "Facility_DF_Overgrowth:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "Reactors_Janet",
-      "AppearFlag": "Plant_ExitOpened",
-      "DisappearFlag": "Reactors_SG_Opened"
-    },
-    "Facility_DF_Overgrowth:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "Reactors_DrHill_02",
-      "AppearFlag": "Reactors_S4RadWaste_Complete",
-      "DisappearFlag": "Reactors_AllStations_Complete"
-    },
-    "Facility_DF_Overgrowth:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "Reactors_Abe",
-      "AppearFlag": "Plant_ExitOpened",
-      "DisappearFlag": "Reactors_SG_Opened"
-    },
-    "Facility_Office3:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_Vr_01"
-    },
-    "Facility_Office3:NarrativeNPC_Human_Hologram_C_2": {
-      "Row": "Manse_Or_01"
-    },
-    "Facility_Office3:NarrativeNPC_Human_Hologram_C_5": {
-      "Row": "Manse_Cp_01"
-    },
-    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "Order_Survivor"
-    },
-    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "Janet_Offices",
-      "AppearFlag": "Fog_Completed",
-      "DisappearFlag": "MF_MetBlacksmith"
-    },
-    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_3": {
-      "Row": "Silo_3_Scientist",
-      "DisappearFlag": "LABS_ExploredLabs"
-    },
-    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_4": {
-      "Row": "Dr_Regal_Offices"
-    },
-    "Facility_Office3:NarrativeNPC_Human_ParentBP_C_6": {
-      "Row": "Abe_Offices",
-      "AppearFlag": "Fog_Completed",
-      "DisappearFlag": "MF_MetBlacksmith"
-    },
-    "Facility_Botanical:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_TT_04"
-    },
-    "Facility_Botanical:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "Res_SisterUnlost_PreWall",
-      "DisappearFlag": "Residence_Fracture_Complete"
-    },
-    "Facility_Botanical:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "Res_Jimmy_Mall",
-      "DisappearFlag": "EndBossDefeated"
-    },
-    "Facility_Botanical:NarrativeNPC_Human_ParentBP_C_3": {
-      "Row": "Res_Newman",
-      "DisappearFlag": "Residence_Wall"
-    },
-    "Facility_Botanical:NarrativeNPC_UnlostMage_C_0": {
-      "Row": "Res_MageUnlost_PreWall",
-      "DisappearFlag": "Residence_Fracture_Complete"
-    },
-    "Facility_DF_RadWaste:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "Reactors_Frake",
-      "DisappearFlag": "Reactors_AllStations_Complete"
-    },
-    "Facility_DF_War:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_C_04"
-    },
-    "Facility_DF_War:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "Reactors_Douglas"
-    },
-    "V_Inq:NarrativeNPC_HastaTria_C_0": {
-      "Row": "Res_HastaTria_Sundisk",
-      "AppearFlag": "V_INQ_SunDiskTouched",
-      "DisappearFlag": "Residence_Entered"
-    },
-    "V_Inq:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Res_ClericusArtem_01"
-    },
-    "V_Inq:NarrativeNPC_Human_Hologram_C_3": {
-      "Row": "Res_ClericusArtem_02"
-    },
-    "V_Inq:NarrativeNPC_Human_Hologram_C_5": {
-      "Row": "Res_ClericusArtem_03"
-    },
-    "V_Inq:NarrativeNPC_Human_Hologram_C_7": {
-      "Row": "Res_Interfector_01"
     },
     "Facility_Containment:NarrativeNPC_Human_Hologram_C_0": {
       "Row": "Containment_Abe_83"
@@ -117121,53 +118944,26 @@
     "Facility_Containment:NarrativeNPC_Human_ParentBP_C_2": {
       "Row": "Labs_Petra_Tara"
     },
-    "Facility_Dam_Central:NarrativeNPC_Human_Hologram_C_0": {
-      "Row": "Manse_DWB_01"
+    "Facility_Dam:NarrativeNPC_Human_ParentBP_C_0": {
+      "Row": "DAMS_Elwyn_Pumps",
+      "DisappearFlag": "Dams_SpillwayOpen"
     },
-    "Facility_Dam_Central:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_Cp_04"
+    "Facility_Dam:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "Dams_Jonas",
+      "DisappearFlag": "Dams_MetElwyn"
     },
-    "Facility_Dam_Central:NarrativeNPC_Human_Hologram_C_2": {
-      "Row": "Manse_ND_01"
+    "Facility_Dam:NarrativeNPC_Human_ParentBP_C_7": {
+      "Row": "DAMS_Isaiah_Entry",
+      "DisappearFlag": "Dams_SpillwayOpen"
     },
-    "Facility_Dam_Central:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "DAMS_Janet",
-      "DisappearFlag": "Plant_EnteredPlant"
+    "V_Signal:NarrativeNPC_Human_ParentBP_C_1": {
+      "Row": "MX_Hud_Encounter_01",
+      "DisappearFlag": "V_Signal_FixedFinalDish"
     },
-    "Facility_Dam_Central:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "DAMS_Abe",
-      "DisappearFlag": "Plant_EnteredPlant"
-    },
-    "Facility_Dam_Central:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "Dams_Elwyn_SpillwayOpen",
-      "AppearFlag": "Dams_SpillwayOpen",
-      "DisappearFlag": "Dams_MetWitch"
-    },
-    "V_Alps:NarrativeNPC_Human_ParentBP_C_1": {
-      "Row": "Alps_Dupont"
-    },
-    "Facility_Dam_Waterfall:NarrativeNPC_Human_Hologram_C_0": {
-      "Row": "Manse_X_04"
-    },
-    "Facility_Dam_Waterfall:NarrativeNPC_Human_Hologram_C_1": {
-      "Row": "Manse_Rv_01"
-    },
-    "Facility_Dam_Waterfall:NarrativeNPC_Human_Hologram_C_2": {
-      "Row": "Manse_Yt_02"
-    },
-    "Facility_Dam_Waterfall:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "DAMS_SwimInstructor"
-    },
-    "V_Salem:NarrativeNPC_Human_ParentBP_C_0": {
-      "Row": "Canaan_Fisherman"
-    },
-    "V_Salem:NarrativeNPC_Human_ParentBP_C_2": {
-      "Row": "Canaan_Witch",
-      "DisappearFlag": "Residence_Entered"
-    },
-    "V_Salem:NarrativeNPC_Human_ParentBP_C_3": {
-      "Row": "SalemSwampMegaphone",
-      "DisappearFlag": "Salem_MetRiggs"
+    "V_Signal:NarrativeNPC_Human_ParentBP_C_2": {
+      "Row": "MX_Hud_Radio_UFOAppears",
+      "AppearFlag": "V_Signal_FixedFinalDish",
+      "DisappearFlag": "V_Signal_Complete"
     }
   },
   "Distillations": [
@@ -119364,86 +121160,86 @@
     ]
   },
   "NpcSpawnCreatures": {
-    "NPCSpawn_DARKLENS_Chieftain_C": "NPC_Gatekeeper_Chieftain_DarkLens",
-    "NPCSpawn_Order_SoloCaptain_C": "NPC_Soldier_Captain",
-    "NPCSpawn_Sow_C": "NPC_Peccary_Sow",
-    "NPCSpawn_GruntGuard_OffDuty_C": "NPC_Grunt_Guard_OffDuty",
-    "NPCSpawn_Aliens_C": "NPC_Monster_Pest",
-    "NPCSpawn_Gatekeeper_Chieftain_C": "NPC_Gatekeeper_Chieftain",
-    "NPCSpawn_Order_Medic_C": "NPC_Soldier_Grunt_Medic",
-    "NPCSpawn_Sniper_Stationary_C": "NPC_Soldier_Grunt_Sniper",
-    "NPCSpawn_SingleGrunt_C": "NPC_Soldier_Grunt",
-    "NPCSpawn_ElectroPest_C": "NPC_Monster_Pest_Electro",
+    "NPCSpawn_Pillager_MusketeerGuard_C": "NPC_Pillager_Musketeer_Guard",
+    "NPCSpawn_ExorVolatile_C": "NPC_Monster_Exor_Volatile",
+    "NPCSpawn_LabRat_C": "NPC_LabRat",
+    "NPCSpawn_GroupeOperative_C": "NPCGroupe_Mountaineer",
     "NPCSpawn_Gatekeeper_DARKLENS_Heavy_C": "NPC_Gatekeeper_Heavy_DarkLens",
-    "NPCSpawn_SnowPeccary_C": "NPC_Monster_Peccary_Snow",
-    "NPCSpawn_Tarasque_C": "NPC_Monster_Tarasque",
     "NPCSpawn_Skink_C": "NPC_Skink_Basic",
+    "NPCSpawn_Gatekeeper_Heavy_C": "NPC_Gatekeeper_Heavy",
+    "NPCSpawn_GarageRat_C": "NPC_LabRat_Garage",
+    "NPCSpawn_WinterSprite_BOSS_C": "NPC_Monster_WinterSprite_BOSS",
+    "NPCSpawn_Behemoth_C": "NPC_Monster_Behemoth",
+    "NPCSpawn_Exor_Armored_C": "NPC_Monster_Exor_Armored",
+    "NPCSpawn_Composer_C": "NPC_Monster_Composer",
+    "NPCSpawn_Assassin_C": "NPC_Assassin",
+    "NPCSpawn_Pest_C": "NPC_Monster_Pest",
+    "NPCSpawn_Pest_Stationary_C": "NPC_Monster_Pest",
+    "NPCSpawn_Gatekeeper_Chieftain_C": "NPC_Gatekeeper_Chieftain",
+    "NPCSpawn_DARKLENS_Mage_C": "NPC_Mage_DarkLens",
     "NPCSpawn_Yeti_C": "NPC_Monster_Yeti",
     "NPCSpawn_Exor_Cha_C": "NPC_Exor_Pikeman",
-    "NPCSpawn_Order_Trooper_Shotgun_C": "NPC_OrderGrunt_ShotTrooper",
-    "NPCSpawn_ExorMonk_C": "NPC_Exor_Monk",
-    "NPCSpawn_SnowPest_C": "NPC_Monster_Pest_Snow",
-    "NPCSpawn_QuillExor_C": "NPC_Monster_Exor",
-    "NPCSpawn_Pillager_MusketeerGuard_C": "NPC_Pillager_Musketeer_Guard",
-    "NPCSpawn_Behemoth_C": "NPC_Monster_Behemoth",
-    "NPCSpawn_DARKLENS_Phyters_C": "NPC_Gatekeeper_Grunt",
-    "NPCSpawn_WinterSprite_Bomb_C": "NPC_Monster_WinterSprite_Bomb",
-    "NPCSpawn_Clericus_C": "NPC_Clericus",
-    "NPCSpawn_Pillager_BELLSPAWN_C": "NPC_Pillager_Farmer",
-    "NPCSpawn_GarageRat_C": "NPC_LabRat_Garage",
-    "NPCSpawn_CorruptedBot_C": "NPC_Robot_Corrupt",
-    "NPCSpawn_Bigfoot_C": "NPC_Bigfoot",
-    "NPCSpawn_SecurityBot_C": "NPC_Robot_Security",
-    "NPCSpawn_ExorVolatile_C": "NPC_Monster_Exor_Volatile",
-    "NPCSpawn_Gatekeeper_S2War_C": "NPC_Zombie",
-    "NPCSpawn_Pillager_Torchbearer_C": "NPC_Pillager_Torchbearer",
-    "NPCSpawn_ShotgunGrunt_C": "NPC_Soldier_Grunt_Shotgun",
-    "NPCSpawn_GroupeOperative_C": "NPCGroupe_Mountaineer",
-    "NPCSpawn_Pillager_Farmer_C": "NPC_Pillager_Farmer",
-    "NPCSpawn_MGT_LarvaBig_C": "NPC_Monster_Mgt_LarvaBig",
-    "NPCSpawn_DefenseBot_C": "NPC_Robot_Defense",
-    "NPCSpawn_Order_Trooper_Shield_C": "NPC_OrderGrunt_Shield",
-    "NPCSpawn_GroupeRook_C": "NPC_Groupe_Shield",
-    "NPCSpawn_Order_Trooper_C": "NPC_OrderGrunt_Trooper",
-    "NPCSpawn_WinterSprite_BOSS_C": "NPC_Monster_WinterSprite_BOSS",
-    "NPCSpawn_BogMan_C": "NPC_Monster_BogMan",
-    "NPCSpawn_Composer_C": "NPC_Monster_Composer",
-    "NPCSpawn_Thespian_C": "NPC_Monster_Thespian",
-    "NPCSpawn_Pillager_Preacher_C": "NPC_Pillager_Preacher_NiketasBOSS",
-    "NPCSpawn_Pest_Stationary_C": "NPC_Monster_Pest",
-    "NPCSpawn_Gatekeeper_DARKLENS_Witch_C": "NPC_Gatekeeper_Witch_DarkLens",
-    "NPCSpawn_Symphonist_C": "NPC_Monster_Symphonist",
-    "NPCSpawn_Peccary_Mushroom_C": "NPC_Peccary_Mushroom",
-    "NPCSpawn_LabRat_C": "NPC_LabRat",
-    "NPCSpawn_GruntGuard_C": "NPC_Grunt_Guard",
-    "NPCSpawn_Zombie_Scientist_C": "NPC_Zombie_Scientist",
-    "NPCSpawn_FlameRat_C": "NPC_FlameRat",
-    "NPCSpawn_Reaper_S2War_C": "NPC_Monster_Reaper",
-    "NPCSpawn_MGT_LarvaSmall_C": "NPC_Monster_Mgt_Larva",
-    "NPCSpawn_Exor_Armored_C": "NPC_Monster_Exor_Armored",
-    "NPCSpawn_Pest_C": "NPC_Monster_Pest",
-    "NPCSpawn_Sapper_C": "NPC_Sapper",
-    "NPCSpawn_WinterSprite_C": "NPC_Monster_WinterSprite",
-    "NPCSpawn_Gatekeeper_Witch_C": "NPC_Gatekeeper_Witch",
-    "NPCSpawn_Gatekeeper_Heavy_C": "NPC_Gatekeeper_Heavy",
+    "NPCSpawn_Sow_C": "NPC_Peccary_Sow",
     "NPCSpawn_Zombie_DamWorker_C": "NPC_Zombie_DamWorker",
-    "NPCSpawn_Interfector_C": "NPC_Interfector",
-    "NPCSpawn_Zombie_C": "NPC_Zombie",
-    "NPCSpawn_DARKLENS_Mage_C": "NPC_Mage_DarkLens",
     "NPCSpawn_Reaper_C": "NPC_Monster_Reaper",
-    "NPCSpawn_DarkwaterBeast_C": "NPC_DarkwaterBeast",
-    "NPCSpawn_Snowman_C": "NPC_Snowman",
-    "NPCSpawn_Assassin_C": "NPC_Assassin",
+    "NPCSpawn_Pillager_Torchbearer_C": "NPC_Pillager_Torchbearer",
+    "NPCSpawn_Interfector_C": "NPC_Interfector",
+    "NPCSpawn_Tarasque_C": "NPC_Monster_Tarasque",
     "NPCSpawn_Pest_Volatile_C": "NPC_Monster_Pest_Volatile",
-    "NPCSpawn_Gatekeeper_Phyter_C": "NPC_Gatekeeper_Grunt",
-    "NPCSpawn_Pillager_Musketeer_C": "NPC_Pillager_Musketeer",
-    "NPCSpawn_Pillager_LowRankPreacher_C": "NPC_Pillager_Preacher",
-    "NPCSpawn_Gatekeeper_Heavy_BannerSpeech_C": "NPC_Gatekeeper_Heavy_BannerSpeech",
-    "NPCSpawn_ContainmentBot_C": "NPC_Robot_Containment",
-    "NPCSpawn_Peccary_C": "NPC_Monster_Peccary",
-    "NPCSpawn_Pillager_Woodsman_C": "NPC_Pillager_Woodsman",
-    "NPCSpawn_GroupeShotgunner_C": "NPC_Groupe_Shotgunner",
+    "NPCSpawn_Order_Medic_C": "NPC_Soldier_Grunt_Medic",
+    "NPCSpawn_Sapper_C": "NPC_Sapper",
+    "NPCSpawn_Gatekeeper_S2War_C": "NPC_Zombie",
+    "NPCSpawn_Order_SoloCaptain_C": "NPC_Soldier_Captain",
+    "NPCSpawn_Zombie_Scientist_C": "NPC_Zombie_Scientist",
+    "NPCSpawn_SnowPest_C": "NPC_Monster_Pest_Snow",
+    "NPCSpawn_Order_Trooper_C": "NPC_OrderGrunt_Trooper",
     "NPCSpawn_Mage_C": "NPC_Mage",
-    "NPCSpawn_Zombie_Vignette_C": "NPC_Zombie"
+    "NPCSpawn_WinterSprite_C": "NPC_Monster_WinterSprite",
+    "NPCSpawn_SecurityBot_C": "NPC_Robot_Security",
+    "NPCSpawn_Peccary_C": "NPC_Monster_Peccary",
+    "NPCSpawn_Gatekeeper_DARKLENS_Witch_C": "NPC_Gatekeeper_Witch_DarkLens",
+    "NPCSpawn_Zombie_C": "NPC_Zombie",
+    "NPCSpawn_Gatekeeper_Witch_C": "NPC_Gatekeeper_Witch",
+    "NPCSpawn_QuillExor_C": "NPC_Monster_Exor",
+    "NPCSpawn_GroupeShotgunner_C": "NPC_Groupe_Shotgunner",
+    "NPCSpawn_Reaper_S2War_C": "NPC_Monster_Reaper",
+    "NPCSpawn_Aliens_C": "NPC_Monster_Pest",
+    "NPCSpawn_Pillager_BELLSPAWN_C": "NPC_Pillager_Farmer",
+    "NPCSpawn_MGT_LarvaSmall_C": "NPC_Monster_Mgt_Larva",
+    "NPCSpawn_ContainmentBot_C": "NPC_Robot_Containment",
+    "NPCSpawn_Pillager_Woodsman_C": "NPC_Pillager_Woodsman",
+    "NPCSpawn_Bigfoot_C": "NPC_Bigfoot",
+    "NPCSpawn_DefenseBot_C": "NPC_Robot_Defense",
+    "NPCSpawn_Thespian_C": "NPC_Monster_Thespian",
+    "NPCSpawn_Symphonist_C": "NPC_Monster_Symphonist",
+    "NPCSpawn_DarkwaterBeast_C": "NPC_DarkwaterBeast",
+    "NPCSpawn_ShotgunGrunt_C": "NPC_Soldier_Grunt_Shotgun",
+    "NPCSpawn_ElectroPest_C": "NPC_Monster_Pest_Electro",
+    "NPCSpawn_GroupeRook_C": "NPC_Groupe_Shield",
+    "NPCSpawn_SingleGrunt_C": "NPC_Soldier_Grunt",
+    "NPCSpawn_SnowPeccary_C": "NPC_Monster_Peccary_Snow",
+    "NPCSpawn_GruntGuard_C": "NPC_Grunt_Guard",
+    "NPCSpawn_Pillager_Farmer_C": "NPC_Pillager_Farmer",
+    "NPCSpawn_Pillager_LowRankPreacher_C": "NPC_Pillager_Preacher",
+    "NPCSpawn_GruntGuard_OffDuty_C": "NPC_Grunt_Guard_OffDuty",
+    "NPCSpawn_Clericus_C": "NPC_Clericus",
+    "NPCSpawn_MGT_LarvaBig_C": "NPC_Monster_Mgt_LarvaBig",
+    "NPCSpawn_Sniper_Stationary_C": "NPC_Soldier_Grunt_Sniper",
+    "NPCSpawn_Gatekeeper_Heavy_BannerSpeech_C": "NPC_Gatekeeper_Heavy_BannerSpeech",
+    "NPCSpawn_CorruptedBot_C": "NPC_Robot_Corrupt",
+    "NPCSpawn_Peccary_Mushroom_C": "NPC_Peccary_Mushroom",
+    "NPCSpawn_FlameRat_C": "NPC_FlameRat",
+    "NPCSpawn_DARKLENS_Phyters_C": "NPC_Gatekeeper_Grunt",
+    "NPCSpawn_Pillager_Preacher_C": "NPC_Pillager_Preacher_NiketasBOSS",
+    "NPCSpawn_ExorMonk_C": "NPC_Exor_Monk",
+    "NPCSpawn_DARKLENS_Chieftain_C": "NPC_Gatekeeper_Chieftain_DarkLens",
+    "NPCSpawn_Order_Trooper_Shield_C": "NPC_OrderGrunt_Shield",
+    "NPCSpawn_Snowman_C": "NPC_Snowman",
+    "NPCSpawn_Pillager_Musketeer_C": "NPC_Pillager_Musketeer",
+    "NPCSpawn_Zombie_Vignette_C": "NPC_Zombie",
+    "NPCSpawn_Gatekeeper_Phyter_C": "NPC_Gatekeeper_Grunt",
+    "NPCSpawn_BogMan_C": "NPC_Monster_BogMan",
+    "NPCSpawn_Order_Trooper_Shotgun_C": "NPC_OrderGrunt_ShotTrooper",
+    "NPCSpawn_WinterSprite_Bomb_C": "NPC_Monster_WinterSprite_Bomb"
   }
 }

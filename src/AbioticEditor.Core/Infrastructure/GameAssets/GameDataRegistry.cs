@@ -117,6 +117,9 @@ public sealed class GameDataRegistry
     /// <summary>Every craftable recipe (<c>DT_Recipes</c> and friends); null if not dumped.</summary>
     public IReadOnlyList<RecipeInfo>? Recipes { get; init; }
 
+    /// <summary>Liquid variants from the 1.6 Brewing Station table; absent in older snapshots.</summary>
+    public IReadOnlyList<BrewingKicker>? BrewingKickers { get; init; }
+
     /// <summary>Versioned discovery rules extracted from the same game data; null in older snapshots.</summary>
     private RecipeLearningCatalogData? _recipeLearning;
     public RecipeLearningCatalogData? RecipeLearning
@@ -237,6 +240,7 @@ public sealed class GameDataRegistry
             ItemVariants = Optional("item visual variants", () => ItemVariantCatalog.LoadFrom(provider).Entries),
             ItemTableRefs = catalog.TableRefs,
             Recipes = Optional("recipes", () => RecipeCatalog.LoadInfosFrom(provider)),
+            BrewingKickers = Optional("brewing liquid variants", () => BrewingKickerCatalog.LoadFrom(provider)),
             RecipeLearning = Optional("recipe learning", () => BuildRecipeLearning(provider)),
             Quests = Optional("quests", () => QuestCatalog.LoadFrom(provider)),
             Pets = Optional("pets", () => PetGameData.TryLoadFrom(provider)?.Definitions),

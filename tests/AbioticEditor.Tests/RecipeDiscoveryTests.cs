@@ -81,6 +81,10 @@ public class RecipeDiscoveryTests
         Assert.All(brews, r => Assert.Equal(["Deployable_Bench_Brewing"], r.BenchList));
         Assert.Contains(infos, r => r.Id == "recipe_bench_brewing" && !r.RequiresBrewingLiquid);
         Assert.Contains(infos, r => r.Id == "recipe_holidayroast" && !r.RequiresBrewingLiquid);
+
+        var kickers = BrewingKickerCatalog.LoadFrom(provider);
+        Assert.Contains(kickers, r => r.Id == "Water" && r.BuffIds.Contains("Buff_Kicker_Water"));
+        Assert.Contains(kickers, r => r.Id == "Antejuice" && r.BuffIds.Contains("Buff_Kicker_Antejuice"));
     }
 
     /// <summary>DT_ChemistryRecipes carries a CraftDuration_ column RecipeCatalog did not used

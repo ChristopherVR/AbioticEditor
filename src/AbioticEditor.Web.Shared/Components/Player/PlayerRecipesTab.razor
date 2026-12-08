@@ -81,6 +81,10 @@
         <details class="rb-research-queue">
             <summary>@L.Resource("PlayerRecipes_BrewingTitle") (@_brews.Count)</summary>
             <p class="rb-help">@L.Resource("PlayerRecipes_BrewingHelp")</p>
+            @if (_catalogSnapshot?.BrewingKickers is { Count: > 0 } kickers)
+            {
+                <p class="rb-help">@L.Resource("PlayerRecipes_BrewingVariants", string.Join(", ", kickers.Select(k => k.DisplayName)))</p>
+            }
             <ul>
                 @foreach (var brew in _brews)
                 {
