@@ -1112,7 +1112,7 @@ jobs:
 
       # The `version` job already generated this version's changelog with git-cliff
       # and uploaded it as the `release-notes` artifact. Reuse it here so the Nexus
-      # version description carries the SAME notes as the GitHub release - one source
+      # version description uses highlights from the GitHub release - one source
       # of truth, no second changelog to maintain.
       - name: Download release notes
         if: steps.gate.outputs.enabled == 'true'
@@ -1121,42 +1121,41 @@ jobs:
           name: release-notes
           path: dist-notes
 
-      # Turn the git-cliff notes (## [ver] - date / ### Group / - item) into clean
-      # plain text for the Nexus version description: drop the redundant version
-      # heading (the version field carries it), flatten "### Group" to "Group:", and
-      # keep the bullets. Plain text reads correctly whether or not the field renders
-      # BBCode. Emitted as a multiline step output the upload step consumes.
-      - name: Build NexusMods changelog
+      # Keep the full release/checksum link even when the notes exceed the Nexus limit.
+      - name: Build NexusMods Windows changelog
         id: changelog
         if: steps.gate.outputs.enabled == 'true'
         env:
-          VERSION: ${{ needs.version.outputs.version }}
           TAG: ${{ needs.version.outputs.tag }}
-          REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          notes="dist-notes/RELEASE_NOTES.md"
-          {
-            printf 'Abiotic Editor v%s\n\n' "$VERSION"
-            printf 'What changed in this version:\n\n'
-            if [ -s "$notes" ]; then
-              sed -E \
-                -e '/^##[[:space:]]*\[/d' \
-                -e 's/^###[[:space:]]+(.*)$/\1:/' \
-                "$notes"
-            else
-              printf -- '- See the GitHub release for the full changelog.\n'
-            fi
-            printf '\nFull changelog and SHA-256 checksums:\n'
-            printf 'https://github.com/%s/releases/tag/%s\n' "$REPO" "$TAG"
-          } > nexus_description.txt
-          echo "----- nexus_description.txt -----"
-          cat nexus_description.txt
-          {
-            echo "body<<__NEXUS_EOF__"
-            cat nexus_description.txt
-            echo "__NEXUS_EOF__"
-          } >> "$GITHUB_OUTPUT"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+
+          # Nexus caps CreateModFileVersionRequest.description at 255 characters.
+          parts = ["Windows desktop editor."]
+          link = f"Full changelog and checksums:\nhttps://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/tag/{os.environ['TAG']}"
+          notes = Path("dist-notes/RELEASE_NOTES.md")
+          highlights = []
+          for line in notes.read_text(encoding="utf-8").splitlines() if notes.is_file() else []:
+              if line.startswith("## ") and not line.startswith("## ["):
+                  break  # Published notes may also contain release scan results.
+              if not line.startswith("- "):
+                  continue
+              candidate = "\n\n".join([*parts, "\n".join([*highlights, line]), link])
+              if len(candidate.encode("utf-8")) > 255:
+                  continue
+              highlights.append(line)
+          if highlights:
+              parts.append("\n".join(highlights))
+          body = "\n\n".join([*parts, link])
+          if len(body.encode("utf-8")) > 255:
+              raise SystemExit("Nexus description exceeds the 255-character limit.")
+          print(body)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"body<<__NEXUS_EOF__\n{body}\n__NEXUS_EOF__\n")
+          PY
 
       - name: Upload Windows host to NexusMods
         id: upload
