@@ -205,6 +205,14 @@ else
                                         @if (StateText(selected, field) is { } state) { <span class="world-feature-field-value">@state</span> }
                                         <input type="checkbox" checked="@IsTrue(field.Value)" @onchange="e => SetBooleanFieldAsync(feature.Id, selected.Key, field.Id, e.Value is bool value && value)" aria-label="@FieldLabel(selected, field)" />
                                     }
+                                    else if (feature.Id == "brewing-stations" && field.Id == "process" && field.Options is not null)
+                                    {
+                                        @foreach (var option in field.Options)
+                                        {
+                                            var label = L.Resource(option == "stop" ? "Live_StopBrewing" : "Live_StartBrewing");
+                                            <button type="button" class="btn" @onclick="() => SetFieldAsync(feature.Id, selected.Key, field.Id, option)">@label</button>
+                                        }
+                                    }
                                     else if (field.Kind == WorldFieldKind.Enum && field.Options is not null)
                                     {
                                         <select value="@field.Value" @onchange="e => SetFieldAsync(feature.Id, selected.Key, field.Id, e.Value?.ToString())" aria-label="@FieldLabel(selected, field)">

@@ -4252,6 +4252,9 @@ Nothing is written until you press SAVE, and REVERT undoes it before then.</valu
   <data name="Live_TabNpcSpawns" xml:space="preserve"><value>NPC Spawns</value></data>
   <data name="Live_TabTriggers" xml:space="preserve"><value>Triggers</value></data>
   <data name="Live_TabGardenPlots" xml:space="preserve"><value>Garden Plots</value></data>
+  <data name="Live_TabBrewingStations" xml:space="preserve"><value>Brewing Stations</value></data>
+  <data name="Live_StartBrewing" xml:space="preserve"><value>Start brewing</value></data>
+  <data name="Live_StopBrewing" xml:space="preserve"><value>Stop brewing</value></data>
   <data name="Live_TabPowerChairs" xml:space="preserve"><value>Power Chairs</value></data>
   <data name="Live_TabChemistryBenches" xml:space="preserve"><value>Chemistry Benches</value></data>
   <data name="LiveChemistryBenches_Title" xml:space="preserve"><value>Chemistry benches</value></data>

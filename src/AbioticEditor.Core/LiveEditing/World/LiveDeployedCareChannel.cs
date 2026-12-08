@@ -1,6 +1,6 @@
 namespace AbioticEditor.Core.LiveEditing.World;
 
-/// <summary>Reads and edits loaded gardens, Power Chairs and chemistry flask summaries.</summary>
+/// <summary>Reads and edits loaded gardens, Power Chairs, brewing stations and other deployed objects.</summary>
 public sealed class LiveDeployedCareChannel(ILiveGameChannel channel)
 {
     private readonly ILiveGameChannel _channel = channel ?? throw new ArgumentNullException(nameof(channel));

@@ -20,7 +20,7 @@ public sealed class LiveDeployedCareSession : IWorldFeaturesSession, IChemistryB
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(channel);
-        if (featureId is not ("garden-plots" or "power-chairs" or "chemistry-benches" or "sconce-lamps" or "teleporter-pads"))
+        if (featureId is not ("garden-plots" or "power-chairs" or "chemistry-benches" or "brewing-stations" or "sconce-lamps" or "teleporter-pads"))
             throw new ArgumentOutOfRangeException(nameof(featureId));
         return new(channel, featureId, await channel.GetAsync(featureId, cancellationToken).ConfigureAwait(false));
     }
@@ -75,7 +75,7 @@ public sealed class LiveDeployedCareSession : IWorldFeaturesSession, IChemistryB
         var title = FeatureId switch
         {
             "garden-plots" => "Garden plots", "power-chairs" => "Power chairs", "sconce-lamps" => "Sconce lamps",
-            "teleporter-pads" => "Teleporter pads", _ => "Chemistry benches",
+            "teleporter-pads" => "Teleporter pads", "brewing-stations" => "Brewing stations", _ => "Chemistry benches",
         };
         var entries = _directory.Entries.Select(entry => new WorldMapEntry(entry.Id, entry.Label,
             entry.Fields.Select(field => new WorldMapField(field.Id, field.Label, DisplayValue(field),
