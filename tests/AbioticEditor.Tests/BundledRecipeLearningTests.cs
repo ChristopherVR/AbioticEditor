@@ -6,7 +6,7 @@ namespace AbioticEditor.Tests;
 public sealed class BundledRecipeLearningTests
 {
     [Fact]
-    public void Every_shipped_recipe_has_at_least_one_cataloged_learning_route_in_each_language()
+    public void Every_player_learnable_recipe_has_a_cataloged_route_in_each_language()
     {
         var directory = Path.Combine(UiSource.RepositoryRoot, "assets", "registry");
         var files = Directory.GetFiles(directory, "registry*.json");
@@ -15,10 +15,15 @@ public sealed class BundledRecipeLearningTests
         {
             var registry = GameDataRegistry.TryRead(File.ReadAllBytes(file));
             Assert.NotNull(registry);
-            var recipes = registry.Recipes!.Select(recipe => recipe.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var brewing = registry.Recipes!.Where(recipe => recipe.RequiresBrewingLiquid)
+                .Select(recipe => recipe.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var recipes = registry.Recipes!.Where(recipe => !recipe.RequiresBrewingLiquid)
+                .Select(recipe => recipe.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
             var learning = registry.RecipeLearning;
             Assert.NotNull(learning);
             Assert.Equal(RecipeLearningCatalog.CurrentSchemaVersion, learning.SchemaVersion);
+            // Brewing Station recipes exist in the catalog but are not player unlocks.
+            Assert.DoesNotContain(learning.Recipes, recipe => brewing.Contains(recipe.RecipeId));
             Assert.True(recipes.SetEquals(learning.Recipes.Select(recipe => recipe.RecipeId)));
 
             var knownRoutes = learning.Recipes.Where(recipe => recipe.PickupDiscoveryEnabled == true
