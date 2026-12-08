@@ -1,5 +1,24 @@
 # Abiotic Editor - Session history
 
+## Festive Feast game data and compatibility (2026-12-08)
+
+- Verified the Steam release 1.6.0.33360, build 27212066. The new schema is bundled
+  separately, selected by the stock Windows base archive fingerprint. Older builds
+  retain their mapping and explicit mappings still work.
+- Refreshed the default and nine localized catalogs and 32 item icons. Every new
+  snapshot includes 1,656 items, 600 recipes, six Brewing Station liquid variants
+  and 86 item-upgrade paths. The 11 sector entries did not change.
+- The nine brewing recipes are shown as station references, not writable player
+  unlocks. Existing recipes for cooking, planting and the Brewing Station still
+  appear in the recipe book. The new tree plot shows up without borrowing the
+  ordinary garden plot's unverified write layout.
+- Item upgrades now read both the earlier nested rows and the new rows with an
+  explicit input. The Steam and Game Pass editor settings remain separate and the
+  editor selects packages cooked for the installed client or dedicated server.
+- Live writing of new brewing and tree properties requires a game-authored 1.6
+  save fixture; the patch deliberately does not make up missing property tags.
+  Live protocol tests and an isolated in-game test are separate checks.
+
 ## Move groups of mods and share load orders (2026-12-03)
 
 - Shift-click selects a range. Ctrl-click, Cmd-click, and the checkboxes select individual mods.
