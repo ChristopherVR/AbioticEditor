@@ -17,6 +17,7 @@ return function(ctx)
         ["garden-plots"] = "GardenPlot_ParentBP_C",
         ["power-chairs"] = "Deployed_Furniture_Chair_PowerChair_C",
         ["chemistry-benches"] = "Deployed_ChemistryBench_C",
+        ["brewing-stations"] = "Deployed_BrewingStation_C",
         ["sconce-lamps"] = "Deployed_Lamp_Sconce_C",
         ["teleporter-pads"] = "Deployed_TeleporterPad_C",
     }
@@ -77,8 +78,25 @@ return function(ctx)
         return ctx.slotFields.get(obj.ChangeableData, "LiquidLevel")
     end
     local treePlotClass = "Deployed_TreePlot_Barrel_C"
-    local function isTreePlot(id) return type(id) == "string" and id:find(treePlotClass, 1, true) ~= nil end
-    local function treeFields(obj)
+    local function isTreePlot(id) return type(id) == "string" and id:match("^(%S+) ") == treePlotClass end
+    local function stageName(stage)
+        if type(stage) == "number" then return stages[stage + 1] end
+        if stage ~= nil then return text(stage):match("([^:]+)$") end
+    end
+    local function stageOrdinal(value)
+        for index, name in ipairs(stages) do if name == value then return index - 1 end end
+    end
+    local function growthLimit(spot)
+        local ok, limit = pcall(function() return spot.PlantGrowthStageMax end)
+        return ok and type(limit) == "number" and limit > 0 and math.min(limit, 10000) or nil
+    end
+    local function verifyField(fields, id, value)
+        for _, f in ipairs(fields) do
+            if f.id == id and (f.value == tostring(value) or type(value) == "number" and tonumber(f.value) == value) then return end
+        end
+        error("the game did not retain the requested value; refresh to see its current state")
+    end
+    local function treeFields(obj, host)
         local fields = { field("plot-kind", "Plot type", "Tree garden plot"), __forceArray = true }
         local ok, plots = pcall(spots, obj)
         if not ok then return fields end
@@ -88,14 +106,91 @@ return function(ctx)
             end)
             if read and crop then
                 table.insert(fields, field("crop:" .. index, "Spot " .. (index + 1) .. " crop", crop))
-                local readStage, stage = pcall(function() return spot:GetCurrentGrowthStage() end)
-                if readStage and stage ~= nil then
-                    local name = type(stage) == "number" and stages[stage + 1] or text(stage):match("([^:]+)$")
-                    if name then table.insert(fields, field("stage:" .. index, "Spot " .. (index + 1) .. " stage", name)) end
+                local readStage, stage = pcall(function() return stageName(spot:GetCurrentGrowthStage()) end)
+                if readStage and stage and stageOrdinal(stage) ~= nil then
+                    table.insert(fields, field("stage:" .. index, "Spot " .. (index + 1) .. " stage", stage, "enum",
+                        host and spot.SetCurrentGrowthStage ~= nil, stages))
+                end
+                local readGrowth, progress = pcall(function() return spot:GetCurrentGrowthProgress() end)
+                local limit = growthLimit(spot)
+                if readGrowth and type(progress) == "number" then
+                    table.insert(fields, field("growth:" .. index, "Spot " .. (index + 1) .. " growth", progress, "integer",
+                        host and limit ~= nil and spot.SetCurrentGrowthProgress ~= nil and spot.SavePlot ~= nil, nil, limit))
                 end
             end
         end
         return fields
+    end
+    local function setTreeField(obj, id, value)
+        local kind, index = tostring(id):match("^(%a+):(%d+)$")
+        if kind ~= "stage" and kind ~= "growth" then error("this tree field is read-only") end
+        local ok, plots = pcall(spots, obj)
+        local spot = ok and plots[tonumber(index)]
+        if not spot then error("planting spot not found") end
+        if not spot:HasPlant() or not valid(spot.PlantProxy) then error("this spot has no planted tree") end
+        -- The 1.6 tree spot inherits FarmingPlot_BP's save-aware stage/progress setters.
+        -- Never use the legacy crop replacement path, which clears the existing PlantProxy.
+        local writable = false
+        for _, f in ipairs(treeFields(obj, true)) do
+            if f.id == id and f.editable then writable = true break end
+        end
+        if not writable then error("tree growth cannot be edited on this game build") end
+        if kind == "stage" then
+            local stage = stageOrdinal(value)
+            if stage == nil then error("unknown growth stage") end
+            spot:SetCurrentGrowthStage(stage, false)
+        else
+            spot:SetCurrentGrowthProgress(number(value, growthLimit(spot)))
+            spot:SavePlot()
+        end
+        verifyField(treeFields(obj, true), id, value)
+    end
+    local function brewingAction(obj, active)
+        if active == true then
+            if obj.Server_DeactivateProcessing ~= nil then return "stop" end
+        elseif active == false and obj.AttemptToActivateProcessing ~= nil and valid(ctx.getMyPlayer()) then
+            -- CanProcess takes a by-reference error text and returns a boolean.
+            local ok, allowed = pcall(function() return obj:CanProcess({}) end)
+            if ok and allowed == true then return "start" end
+        end
+    end
+    local function brewingFields(obj, host)
+        local fields = { __forceArray = true }
+        local active = obj.ProcessingActive
+        if type(active) == "boolean" then
+            table.insert(fields, field("mixing", "Brewing", active and "active" or "idle"))
+            local action = host and brewingAction(obj, active)
+            table.insert(fields, field("process", "Brew controls", "", "enum", action ~= nil and action ~= false,
+                action and { action } or { __forceArray = true }))
+        end
+        local liquid = obj.LiquidContainerComponent
+        if valid(liquid) then
+            table.insert(fields, field("liquid", "Liquid type", liquid.CurrentLiquid_Type))
+            table.insert(fields, field("liquid-level", "Liquid stored", liquid.Liquid_FillLevel))
+        end
+        local inventory = obj.BenchInventory
+        local slots = valid(inventory) and inventory.CurrentInventory
+        local output = obj.OutputInventoryID
+        if slots and type(output) == "number" and output >= 0 and output < #slots then
+            for index = 1, #slots do
+                local id = index - 1
+                local isOutput = id == output
+                table.insert(fields, field("flask:" .. id, isOutput and "Output" or "Input " .. index, ctx.slotRowName(slots[index]), "item"))
+            end
+        end
+        return fields
+    end
+    local function setBrewingProcess(obj, id, value)
+        if id ~= "process" then error("this brewing field is read-only") end
+        if value ~= "start" and value ~= "stop" then error("unknown brewing action") end
+        if brewingAction(obj, obj.ProcessingActive) ~= value then error("the brewing station cannot " .. value .. " right now") end
+        -- The parent processing bench owns authority, stock recipe consumption and replication.
+        -- Never edit ProcessingTimestamp: it does not reset the game's independent latent timer.
+        if value == "start" then obj:AttemptToActivateProcessing(ctx.getMyPlayer())
+        else obj:Server_DeactivateProcessing() end
+        if obj.ProcessingActive ~= (value == "start") then
+            error("the brewing station did not " .. value .. "; refresh to see its current state")
+        end
     end
     local function fieldsFor(feature, obj, host)
         local fields = { __forceArray = true }
@@ -105,13 +200,12 @@ return function(ctx)
                 table.insert(fields, field("fertilizer:" .. index, "Spot " .. (index + 1) .. " fertilizer",
                     spot.VisualFertilizeQuality, "integer", host, nil, 10000))
                 if spot:HasPlant() then
-                    local stage = spot:GetCurrentGrowthStage()
-                    local stageName = type(stage) == "number" and stages[stage + 1] or text(stage):match("([^:]+)$")
+
                     -- The item-table row name (e.g. "Plant_Corn"), not a display label, so it
                     -- round-trips against cropRows the same way file-mode's crop field does.
                     local cropRow = valid(spot.PlantProxy) and text(spot.PlantProxy.ItemRow.RowName) or ""
                     table.insert(fields, field("crop:" .. index, "Spot " .. (index + 1) .. " crop", cropRow, "enum", host, cropRows))
-                    table.insert(fields, field("stage:" .. index, "Spot " .. (index + 1) .. " stage", stageName, "enum", host, stages))
+                    table.insert(fields, field("stage:" .. index, "Spot " .. (index + 1) .. " stage", stageName(spot:GetCurrentGrowthStage()), "enum", host, stages))
                     table.insert(fields, field("growth:" .. index, "Spot " .. (index + 1) .. " growth", spot:GetCurrentGrowthProgress(), "integer", host, nil, 10000))
                 end
             end
@@ -121,6 +215,8 @@ return function(ctx)
             table.insert(fields, field("on", "Lamp on", lampOn(obj), "bool", host))
         elseif feature == "teleporter-pads" then
             table.insert(fields, field("tag", "Tag", frequency(obj), "tag", host))
+        elseif feature == "brewing-stations" then
+            return brewingFields(obj, host)
         else
             local inv = obj.BenchInventory
             if inv and inv.CurrentInventory then
@@ -164,7 +260,7 @@ return function(ctx)
                             local x, y, z = ctx.actorLocation(obj)
                             local tree = feature == "garden-plots" and isTreePlot(id)
                             table.insert(entries, { id = id, label = tree and "Tree garden plot" or ctx.classLabel(id),
-                                fields = tree and treeFields(obj) or fieldsFor(feature, obj, host),
+                                fields = tree and treeFields(obj, host) or fieldsFor(feature, obj, host),
                                 region = ctx.actorRegion(obj),
                                 containerId = feature == "chemistry-benches" and id or nil, x = x, y = y, z = z })
                         end
@@ -182,13 +278,14 @@ return function(ctx)
             local feature = payload.featureId
             local class = classes[feature]
             if not class then error("unknown deployed care feature") end
-            if feature == "garden-plots" and isTreePlot(payload.id) then
-                error("tree garden plots are read-only in this editor")
-            end
+            local tree = feature == "garden-plots" and isTreePlot(payload.id)
+            if tree then class = treePlotClass end
             local obj = payload.id and ctx.findByFullName(class, payload.id)
             if not valid(obj) then error("object not found (it may have been unloaded)") end
             local id, value = payload.fieldId, payload.value
-            if feature == "garden-plots" then
+            if tree then return setTreeField(obj, id, value)
+            elseif feature == "brewing-stations" then return setBrewingProcess(obj, id, value)
+            elseif feature == "garden-plots" then
                 if id == "water" then
                     value = number(value, capacity(obj))
                     obj:Server_ModifyFillState(ctx.slotFields.get(obj.ChangeableData, "CurrentLiquid"), value, false, nil)
@@ -204,8 +301,7 @@ return function(ctx)
                         spot:SavePlot()
                     elseif kind == "stage" then
                         if not spot:HasPlant() then error("this spot has no crop") end
-                        local stage
-                        for i, name in ipairs(stages) do if name == value then stage = i - 1 break end end
+                        local stage = stageOrdinal(value)
                         if stage == nil then error("unknown growth stage") end
                         spot:SetCurrentGrowthStage(stage, false)
                     elseif kind == "crop" then
@@ -280,11 +376,7 @@ return function(ctx)
                 end
                 pcall(function() inv:OnRep_CurrentInventory() end)
             else error("this field is read-only") end
-            local expected = tostring(value)
-            for _, f in ipairs(fieldsFor(feature, obj, true)) do
-                if f.id == id and (f.value == expected or type(value) == "number" and tonumber(f.value) == value) then return nil end
-            end
-            error("the game did not retain the requested value; refresh to see its current state")
+            return verifyField(fieldsFor(feature, obj, true), id, value)
         end, respond)
     end
 end
