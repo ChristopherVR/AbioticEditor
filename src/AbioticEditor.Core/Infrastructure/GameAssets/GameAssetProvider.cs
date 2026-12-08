@@ -302,7 +302,7 @@ public sealed partial class GameAssetProvider : IDisposable
         {
             foreach (var mod in selectedMods ?? AfInstallLocator.FindAvailableMods(paksDirectory))
             {
-                if (selectedMods is null && !ModLoadStore.IsModEnabled(mod.Name)) continue;
+                if (selectedMods is null && !ModLoadStore.IsModEnabled(mod.Name, paksDirectory)) continue;
                 var any = false;
                 foreach (var file in mod.Files)
                 {

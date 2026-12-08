@@ -66,6 +66,9 @@ public sealed class ModIoWorldModsTests : IDisposable
     [InlineData("EnabledMods=6368513\nEnabledMods=6486047\n", new long[] { 6368513, 6486047 })]
     [InlineData("+EnabledMods=6368513\n", new long[] { 6368513 })]
     [InlineData("EnabledMods=(6368513,6486047)\n", new long[] { 6368513, 6486047 })]
+    [InlineData("EnabledMods=(6368513,6486047)\n-EnabledMods=6486047\n.EnabledMods=42\n", new long[] { 42, 6368513 })]
+    [InlineData("+EnabledMods=6368513\n!EnabledMods=ClearArray\n", new long[0])]
+    [InlineData("+EnabledMods=6368513\n!EnabledMods=ClearArray\n+EnabledMods=42\n", new long[] { 42 })]
     [InlineData("AllowModsSetting=Initial\nModDependencyCache=()\n", new long[0])]
     public void The_game_enabled_mod_list_is_read_from_its_user_settings(string lines, long[] expected)
     {
@@ -133,9 +136,9 @@ public sealed class ModIoWorldModsTests : IDisposable
         long[] order = [9_007_199_254_740_993, 6368513];
         var text = WorldModLoadOrder.Format(order, new Dictionary<long, string>
         {
-            [6368513] = "Atelier\tétendu\n(2026)",
+            [6368513] = "Atelier\tÃ©tendu\n(2026)",
         });
-        Assert.Contains("6368513\tAtelier étendu (2026)\n", text, StringComparison.Ordinal);
+        Assert.Contains("6368513\tAtelier Ã©tendu (2026)\n", text, StringComparison.Ordinal);
         Assert.Equal(order, WorldModLoadOrder.Parse(text));
         Assert.Equal(order, WorldModLoadOrder.Parse("# An edited list\r\n\r\n9007199254740993\r\n6368513\tOld name\r\n"));
     }

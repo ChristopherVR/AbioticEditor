@@ -41,6 +41,73 @@ public sealed class ModIoInstallLocatorTests : IDisposable
     }
 
     [Fact]
+    public void The_selected_cook_never_mounts_mods_built_for_a_different_target()
+    {
+        var game = Path.Combine(_root, "13105");
+        var mod = Path.Combine(game, "mods", "42");
+        string Create(string relative)
+        {
+            var path = Path.GetFullPath(Path.Combine(mod, relative));
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllText(path, "fixture");
+            return path;
+        }
+        var client = Create("Content/Paks/Windows/Example.pak");
+        var server = Create("Content/Paks/Example-WindowsServer.pak");
+        var serverToc = Create("Content/Paks/Example-WindowsServer.utoc");
+        Create("Content/Paks/Example-WindowsServer.ucas");
+        var legacy = Create("LegacyGeneric.pak");
+
+        Assert.Equal(4, Assert.Single(ModIoInstallLocator.FindInstalledAt(_root)).Files.Count);
+        Assert.Equal(new[] { client, legacy }.Order(StringComparer.OrdinalIgnoreCase),
+            Assert.Single(ModIoInstallLocator.FindInstalledAt(_root, "Windows")).Files);
+        Assert.Equal(new[] { server, serverToc, legacy }.Order(StringComparer.OrdinalIgnoreCase),
+            Assert.Single(ModIoInstallLocator.FindInstalledAt(_root, "WindowsServer")).Files);
+        Assert.Equal([legacy], Assert.Single(ModIoInstallLocator.FindInstalledAt(_root, "WinGDK")).Files);
+
+        // The indexed SDK layout follows the same rules as the copied, older cache.
+        WriteState([new { ID = 42, State = 1, PathOnDisk = mod }]);
+        Assert.Equal(new[] { server, serverToc, legacy }.Order(StringComparer.OrdinalIgnoreCase),
+            Assert.Single(ModIoInstallLocator.FindInstalledAt(_root, "WindowsServer")).Files);
+    }
+
+    [Theory]
+    [InlineData("pakchunk0-Windows.pak", "Windows")]
+    [InlineData("pakchunk0-WindowsNoEditor.pak", "Windows")]
+    [InlineData("pakchunk0-WindowsServer_P.utoc", "WindowsServer")]
+    [InlineData("pakchunk0-WinGDK.pak", "WinGDK")]
+    [InlineData("pakchunk0-LinuxServer.pak", "LinuxServer")]
+    [InlineData("mod-WindowsServer.pak", null)]
+    public void The_base_cook_selects_the_matching_game_settings(string filename, string? platform)
+    {
+        var paks = Path.Combine(_root, "Paks");
+        Directory.CreateDirectory(paks);
+        File.WriteAllText(Path.Combine(paks, filename), "fixture");
+        Assert.Equal(platform, ModIoInstallLocator.FindCookedPlatform(paks));
+
+        var files = ModIoInstallLocator.GameUserSettingsFilesAt(_root, platform, paks, []).ToArray();
+        if (platform is null)
+        {
+            Assert.Equal(2, files.Length);
+            return;
+        }
+
+        var ini = Assert.Single(files);
+        Assert.Equal(platform, Path.GetFileName(Path.GetDirectoryName(ini)));
+        // An empty Steam array must stay empty, even if Game Pass has enabled ids.
+        if (platform == "Windows")
+        {
+            var gamePass = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(ini))!, "WinGDK", "GameUserSettings.ini");
+            Directory.CreateDirectory(Path.GetDirectoryName(gamePass)!);
+            File.WriteAllText(gamePass, "[/Script/AbioticFactor.AbioticGameUserSettings]\nEnabledMods=151");
+            Directory.CreateDirectory(Path.GetDirectoryName(ini)!);
+            File.WriteAllText(ini, "[/Script/AbioticFactor.AbioticGameUserSettings]\n");
+            Assert.Empty(ModIoInstallLocator.ReadGameEnabledModsFrom(ini)!);
+            Assert.Equal([151L], ModIoInstallLocator.ReadGameEnabledModsFrom(gamePass)!);
+        }
+    }
+
+    [Fact]
     public void Missing_or_invalid_cache_does_not_break_base_game_discovery()
     {
         Assert.Empty(ModIoInstallLocator.FindInstalledAt(_root));

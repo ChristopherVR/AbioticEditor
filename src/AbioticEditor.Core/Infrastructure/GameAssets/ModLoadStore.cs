@@ -109,9 +109,11 @@ public static class ModLoadStore
     /// <c>EnabledMods</c> setting, so the editor sees what the game loads. An explicit choice in
     /// the editor (on or off) then wins, and never changes the game's setting.
     /// </remarks>
-    public static bool IsModEnabled(string modName)
+    public static bool IsModEnabled(string modName) => IsModEnabled(modName, AfInstallLocator.FindPaksDirectory());
+
+    internal static bool IsModEnabled(string modName, string? paksDirectory)
     {
-        if (!modName.StartsWith(ModIoInstallLocator.KeyPrefix, StringComparison.Ordinal)) return !DisabledMods.Contains(modName);
+        if (!modName.StartsWith(ModIoInstallLocator.KeyPrefix, StringComparison.OrdinalIgnoreCase)) return !DisabledMods.Contains(modName);
         try
         {
             if (File.Exists(EnabledOfficialModsPath) && File.ReadAllLines(EnabledOfficialModsPath).Contains(modName, StringComparer.OrdinalIgnoreCase)) return true;
@@ -120,14 +122,14 @@ public static class ModLoadStore
         if (DisabledMods.Contains(modName)) return false;
         return long.TryParse(modName.AsSpan(ModIoInstallLocator.KeyPrefix.Length), System.Globalization.NumberStyles.None,
                 System.Globalization.CultureInfo.InvariantCulture, out var id)
-            && ModIoInstallLocator.ReadGameEnabledMods()?.Contains(id) == true;
+            && ModIoInstallLocator.ReadGameEnabledMods(paksDirectory)?.Contains(id) == true;
     }
 
     /// <summary>Turns one mod on/off and persists the change.</summary>
     public static void SetModEnabled(string modName, bool enabled)
     {
         if (string.IsNullOrWhiteSpace(modName)) return;
-        if (modName.StartsWith(ModIoInstallLocator.KeyPrefix, StringComparison.Ordinal))
+        if (modName.StartsWith(ModIoInstallLocator.KeyPrefix, StringComparison.OrdinalIgnoreCase))
         {
             var selected = File.Exists(EnabledOfficialModsPath)
                 ? File.ReadAllLines(EnabledOfficialModsPath).ToHashSet(StringComparer.OrdinalIgnoreCase) : [];

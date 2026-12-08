@@ -22,14 +22,23 @@ public static class ModIoInstallLocator
     /// <summary>A mod the player subscribed to that has not finished downloading yet.</summary>
     public sealed record PendingMod(long ModIoId, string DisplayName);
 
-    public static IReadOnlyList<AfInstallLocator.InstalledMod> FindInstalled()
-        => StorageRoots().SelectMany(FindInstalledAt).DistinctBy(mod => mod.Name, StringComparer.OrdinalIgnoreCase).ToArray();
+    public static IReadOnlyList<AfInstallLocator.InstalledMod> FindInstalled() => FindInstalled(AfInstallLocator.FindPaksDirectory());
+
+    internal static IReadOnlyList<AfInstallLocator.InstalledMod> FindInstalled(string? paksDirectory)
+    {
+        var platform = FindCookedPlatform(paksDirectory);
+        return StorageRoots().SelectMany(root => FindInstalledAt(root, platform))
+            .DistinctBy(mod => mod.Name, StringComparer.OrdinalIgnoreCase).ToArray();
+    }
 
     /// <summary>The <see cref="KeyPrefix"/> mod key for a mod.io id (how the editor remembers per-mod choices).</summary>
     public static string KeyFor(long modId) => KeyPrefix + modId.ToString(CultureInfo.InvariantCulture);
 
     /// <param name="storageRoot">The SDK storage root containing the 13105 game directory.</param>
     public static IReadOnlyList<AfInstallLocator.InstalledMod> FindInstalledAt(string storageRoot)
+        => FindInstalledAt(storageRoot, platform: null);
+
+    internal static IReadOnlyList<AfInstallLocator.InstalledMod> FindInstalledAt(string storageRoot, string? platform)
     {
         var result = new List<AfInstallLocator.InstalledMod>();
         try
@@ -41,7 +50,7 @@ public static class ModIoInstallLocator
                 // No index (an older SDK layout, or a copied cache): the extracted mods/<id>
                 // folders are the installs. A folder needs a mod archive to count.
                 foreach (var (modId, directory) in ModFolders(gameRoot))
-                    if (Installed(gameRoot, modId, directory, null) is { } mod) result.Add(mod);
+                    if (Installed(gameRoot, modId, directory, null, platform) is { } mod) result.Add(mod);
                 return result;
             }
             foreach (var entry in ReadState(statePath))
@@ -51,7 +60,7 @@ public static class ModIoInstallLocator
                 // outside today's storage folder (RootLocalStoragePath was changed and the SDK kept
                 // the earlier installs where they were), so follow it wherever it points.
                 if (HostPath(recorded, storageRoot) is not { } directory || !Path.IsPathFullyQualified(directory)) continue;
-                if (InstalledFromIndex(entry.Id, Path.GetFullPath(directory), entry.Name) is { } mod) result.Add(mod);
+                if (InstalledFromIndex(entry.Id, Path.GetFullPath(directory), entry.Name, platform) is { } mod) result.Add(mod);
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or ArgumentException)
@@ -134,13 +143,19 @@ public static class ModIoInstallLocator
     /// <c>GameUserSettings.ini</c>), or null when no game config was found. The editor follows
     /// this until the player makes their own choice for a mod.
     /// </summary>
-    public static IReadOnlySet<long>? ReadGameEnabledMods()
+    public static IReadOnlySet<long>? ReadGameEnabledMods() => ReadGameEnabledMods(AfInstallLocator.FindPaksDirectory());
+
+    internal static IReadOnlySet<long>? ReadGameEnabledMods(string? paksDirectory)
     {
+        var platform = FindCookedPlatform(paksDirectory);
         IReadOnlySet<long>? result = null;
-        foreach (var path in GameUserSettingsFiles())
+        foreach (var path in GameUserSettingsFiles(platform, paksDirectory))
         {
             var ids = ReadGameEnabledModsFrom(path);
             if (ids is null) continue;
+            // A selected cook has a single authoritative config, including an empty EnabledMods
+            // list after the game disables incompatible mods. Never union with another platform.
+            if (platform is not null) return ids;
             result = result is null ? ids : result.Union(ids).ToHashSet();
         }
         return result;
@@ -159,9 +174,18 @@ public static class ModIoInstallLocator
             // builds as one parenthesized list; accept both.
             foreach (var (key, value) in section.Entries)
             {
-                if (!key.TrimStart('+', '.').Equals("EnabledMods", StringComparison.OrdinalIgnoreCase)) continue;
+                if (!key.TrimStart('+', '.', '-', '!').Equals("EnabledMods", StringComparison.OrdinalIgnoreCase)) continue;
+                if (key.StartsWith('!'))
+                {
+                    ids.Clear();
+                    continue;
+                }
                 foreach (var part in value.Trim().TrimStart('(').TrimEnd(')').Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-                    if (long.TryParse(part, NumberStyles.Integer, CultureInfo.InvariantCulture, out var id) && id > 0) ids.Add(id);
+                {
+                    if (!long.TryParse(part, NumberStyles.Integer, CultureInfo.InvariantCulture, out var id) || id <= 0) continue;
+                    if (key.StartsWith('-')) ids.Remove(id);
+                    else ids.Add(id);
+                }
             }
             return ids;
         }
@@ -195,25 +219,32 @@ public static class ModIoInstallLocator
     }
 
     /// <summary>A folder found by scanning <c>mods/&lt;id&gt;</c>: it must really sit inside the game's cache.</summary>
-    private static AfInstallLocator.InstalledMod? Installed(string gameRoot, long modId, string directory, string? name)
+    private static AfInstallLocator.InstalledMod? Installed(string gameRoot, long modId, string directory, string? name, string? platform)
     {
         if (!directory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
                 .StartsWith(gameRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
             || !Directory.Exists(directory) || HasReparsePoint(gameRoot, directory)) return null;
-        return ModAt(modId, directory, name);
+        return ModAt(modId, directory, name, platform);
     }
 
     /// <summary>A folder the SDK's own index names: used wherever it is, because the game uses it.</summary>
-    private static AfInstallLocator.InstalledMod? InstalledFromIndex(long modId, string directory, string? name)
-        => Directory.Exists(directory) ? ModAt(modId, directory, name) : null;
+    private static AfInstallLocator.InstalledMod? InstalledFromIndex(long modId, string directory, string? name, string? platform)
+        => Directory.Exists(directory) ? ModAt(modId, directory, name, platform) : null;
 
-    private static AfInstallLocator.InstalledMod? ModAt(long modId, string directory, string? name)
+    private static AfInstallLocator.InstalledMod? ModAt(long modId, string directory, string? name, string? platform)
     {
         var options = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, AttributesToSkip = FileAttributes.ReparsePoint };
         var files = Directory.EnumerateFiles(directory, "*", options)
             .Where(file => Path.GetExtension(file).Equals(".pak", StringComparison.OrdinalIgnoreCase)
                 || Path.GetExtension(file).Equals(".utoc", StringComparison.OrdinalIgnoreCase) && File.Exists(Path.ChangeExtension(file, ".ucas")))
             .Order(StringComparer.OrdinalIgnoreCase).ToArray();
+        if (platform is not null)
+            files = files.Where(file =>
+            {
+                var relative = Path.GetRelativePath(directory, file);
+                var target = CookedFilePlatform(relative);
+                return target is null || StringComparer.OrdinalIgnoreCase.Equals(target, platform);
+            }).ToArray();
         if (files.Length == 0) return null;
         return new(KeyFor(modId), files) { DisplayName = name ?? PluginName(directory) ?? DefaultName(modId), ModIoId = modId };
     }
@@ -314,18 +345,64 @@ public static class ModIoInstallLocator
     /// <summary>Where the game keeps the <c>GameUserSettings.ini</c> holding its <c>EnabledMods</c>.</summary>
     public static IEnumerable<string> GameUserSettingsPaths() => GameUserSettingsFiles();
 
-    private static IEnumerable<string> GameUserSettingsFiles()
+    private static IEnumerable<string> GameUserSettingsFiles(string? platform = null, string? paksDirectory = null)
     {
         if (Environment.GetEnvironmentVariable(GameConfigEnvironmentVariable) is { Length: > 0 } configured)
         { yield return Path.Combine(configured, "GameUserSettings.ini"); yield break; }
         var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        // Steam writes Windows/, the Game Pass build WinGDK/.
-        foreach (var platform in new[] { "Windows", "WinGDK" })
-            yield return Path.Combine(local, "AbioticFactor", "Saved", "Config", platform, "GameUserSettings.ini");
-        if (!OperatingSystem.IsWindows())
-            foreach (var library in AfInstallLocator.FindSteamLibraryRoots())
+        foreach (var path in GameUserSettingsFilesAt(local, platform, paksDirectory,
+            OperatingSystem.IsWindows() ? [] : AfInstallLocator.FindSteamLibraryRoots()))
+            yield return path;
+    }
+
+    internal static IEnumerable<string> GameUserSettingsFilesAt(string local, string? platform, string? paksDirectory,
+        IReadOnlyList<string> steamLibraries)
+    {
+        if (platform is null or "Windows")
+        {
+            foreach (var library in steamLibraries)
+            {
+                if (platform is not null && paksDirectory is not null)
+                {
+                    var relative = Path.GetRelativePath(library, paksDirectory);
+                    if (Path.IsPathRooted(relative) || relative == ".." || relative.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+                        continue;
+                }
                 yield return Path.Combine(ProtonDriveC(library), "users", "steamuser",
                     "AppData", "Local", "AbioticFactor", "Saved", "Config", "Windows", "GameUserSettings.ini");
+            }
+        }
+        foreach (var folder in platform is null ? new[] { "Windows", "WinGDK" } : [platform])
+            yield return Path.Combine(local, "AbioticFactor", "Saved", "Config", folder, "GameUserSettings.ini");
+    }
+
+    private static readonly string[] CookedPlatforms = ["WindowsServer", "LinuxServer", "WindowsNoEditor", "WinGDK", "Windows", "Linux"];
+
+    internal static string? FindCookedPlatform(string? paksDirectory)
+    {
+        if (string.IsNullOrWhiteSpace(paksDirectory) || !Directory.Exists(paksDirectory)) return null;
+        try
+        {
+            // Read only the base cook's top-level pakchunk names, not mod names.
+            var platforms = Directory.EnumerateFiles(paksDirectory)
+                .Where(file => Path.GetFileName(file).StartsWith("pakchunk", StringComparison.OrdinalIgnoreCase)
+                    && (file.EndsWith(".pak", StringComparison.OrdinalIgnoreCase) || file.EndsWith(".utoc", StringComparison.OrdinalIgnoreCase)))
+                .Select(file => CookedFilePlatform(Path.GetFileName(file))).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase).Take(2).ToArray();
+            return platforms.Length == 1 ? platforms[0] : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException) { return null; }
+    }
+
+    private static string? CookedFilePlatform(string path)
+    {
+        var pieces = path.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        var file = Path.GetFileNameWithoutExtension(pieces[^1]);
+        if (file.EndsWith("_P", StringComparison.OrdinalIgnoreCase)) file = file[..^2];
+        foreach (var platform in CookedPlatforms)
+            if (file.EndsWith("-" + platform, StringComparison.OrdinalIgnoreCase)
+                || pieces.Take(pieces.Length - 1).Contains(platform, StringComparer.OrdinalIgnoreCase))
+                return platform == "WindowsNoEditor" ? "Windows" : platform;
+        return null;
     }
 
     /// <summary>

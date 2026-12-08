@@ -159,7 +159,7 @@ public static class AfInstallLocator
     }
 
     public static IReadOnlyList<InstalledMod> FindAvailableMods(string? paksDirectory)
-        => FindMods(paksDirectory).Concat(ModIoInstallLocator.FindInstalled()).ToArray();
+        => FindMods(paksDirectory).Concat(ModIoInstallLocator.FindInstalled(paksDirectory)).ToArray();
 
     /// <summary>
     /// Groups the mod paks under <paramref name="paksDirectory"/> (see <see cref="FindModPaks"/>)
