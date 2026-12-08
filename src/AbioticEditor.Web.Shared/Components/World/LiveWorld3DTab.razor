@@ -485,7 +485,8 @@
             await _view.InvokeVoidAsync("setSelection", _picked, key);
             await SetToolAsync(null);
         }
-        if (Bases.Deployables.FirstOrDefault(o => o.Id == key) is { ClassName: { } className } && className.Contains("GardenPlot", StringComparison.Ordinal))
+        if (Bases.Deployables.FirstOrDefault(o => o.Id == key) is { ClassName: { } className } &&
+            (className.Contains("GardenPlot", StringComparison.Ordinal) || className.Contains("Deployed_TreePlot_Barrel", StringComparison.Ordinal)))
         {
             _features = await ResolveFeatures("garden-plots"); _featureId = "garden-plots";
             _gardenCare = _features as LiveDeployedCareSession;

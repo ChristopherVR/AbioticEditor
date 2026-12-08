@@ -76,6 +76,20 @@ return function(ctx)
     local function charge(obj)
         return ctx.slotFields.get(obj.ChangeableData, "LiquidLevel")
     end
+    local treePlotClass = "Deployed_TreePlot_Barrel_C"
+    local function isTreePlot(id) return type(id) == "string" and id:find(treePlotClass, 1, true) ~= nil end
+    local function treeFields(obj)
+        local fields = { field("plot-kind", "Plot type", "Tree garden plot"), __forceArray = true }
+        local ok, plots = pcall(spots, obj)
+        if not ok then return fields end
+        for index, spot in pairs(plots) do
+            local read, crop = pcall(function()
+                return spot:HasPlant() and valid(spot.PlantProxy) and text(spot.PlantProxy.ItemRow.RowName) or nil
+            end)
+            if read and crop then table.insert(fields, field("crop:" .. index, "Spot " .. (index + 1) .. " crop", crop)) end
+        end
+        return fields
+    end
     local function fieldsFor(feature, obj, host)
         local fields = { __forceArray = true }
         if feature == "garden-plots" then
@@ -129,21 +143,29 @@ return function(ctx)
             if not class then error("unknown deployed care feature") end
             local entries = { __forceArray = true }
             local host = ctx.isHost()
-            for _, obj in ipairs(ctx.findAll(class)) do
-                if valid(obj) then
-                    local id = ctx.fullName(obj)
-                    if id then
-                        -- Round 89: chemistry benches want to list closest-to-the-player first,
-                        -- the same "nearby" convenience containers/dropped items already have -
-                        -- x/y/z were never reported here before since none of these three
-                        -- features previously needed a real world position.
-                        local x, y, z = ctx.actorLocation(obj)
-                        table.insert(entries, { id = id, label = ctx.classLabel(id), fields = fieldsFor(feature, obj, host),
-                            region = ctx.actorRegion(obj),
-                            containerId = feature == "chemistry-benches" and id or nil, x = x, y = y, z = z })
+            local seen = {}
+            local function listClass(className)
+                for _, obj in ipairs(ctx.findAll(className)) do
+                    if valid(obj) then
+                        local id = ctx.fullName(obj)
+                        if id and not seen[id] then
+                            seen[id] = true
+                            -- Round 89: chemistry benches want to list closest-to-the-player first,
+                            -- the same "nearby" convenience containers/dropped items already have -
+                            -- x/y/z were never reported here before since none of these three
+                            -- features previously needed a real world position.
+                            local x, y, z = ctx.actorLocation(obj)
+                            local tree = feature == "garden-plots" and isTreePlot(id)
+                            table.insert(entries, { id = id, label = tree and "Tree garden plot" or ctx.classLabel(id),
+                                fields = tree and treeFields(obj) or fieldsFor(feature, obj, host),
+                                region = ctx.actorRegion(obj),
+                                containerId = feature == "chemistry-benches" and id or nil, x = x, y = y, z = z })
+                        end
                     end
                 end
             end
+            listClass(class)
+            if feature == "garden-plots" then listClass(treePlotClass) end
             return { entries = entries, isHost = host }
         end, respond)
     end
@@ -153,6 +175,9 @@ return function(ctx)
             local feature = payload.featureId
             local class = classes[feature]
             if not class then error("unknown deployed care feature") end
+            if feature == "garden-plots" and isTreePlot(payload.id) then
+                error("tree garden plots are read-only in this editor")
+            end
             local obj = payload.id and ctx.findByFullName(class, payload.id)
             if not valid(obj) then error("object not found (it may have been unloaded)") end
             local id, value = payload.fieldId, payload.value

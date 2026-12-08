@@ -662,8 +662,12 @@ public sealed class GameModels3DTests
         const string Plot = "/Game/Blueprints/DeployedObjects/Farming/GardenPlot_Medium.GardenPlot_Medium_C";
 
         var plants = assets.UseFileProvider(PlantTable.Read);
-        Assert.Equal(32, plants.Count);
+        Assert.True(plants.Count >= 32, $"Expected the known crop table, got {plants.Count} rows.");
         Assert.Contains("Corn", plants.Keys);
+        const string TreePlot = "/Game/Blueprints/DeployedObjects/Farming/Deployed_TreePlot_Barrel.Deployed_TreePlot_Barrel_C";
+        var hasTreePlot = assets.AssetPaths.Any(path => path.EndsWith("/Deployed_TreePlot_Barrel.uasset", StringComparison.OrdinalIgnoreCase));
+        if (hasTreePlot)
+            Assert.Contains(plants.Keys, key => key.Contains("Apple", StringComparison.OrdinalIgnoreCase));
 
         PluginHostEnvironment.GameAssets = () => assets;
         var dir = Path.Combine(Path.GetTempPath(), "abiotic-crops-test-" + Guid.NewGuid().ToString("N"));
@@ -681,6 +685,13 @@ public sealed class GameModels3DTests
             // Corn's grown stage carries three ears (FruitMeshCount 3); a sprout has none.
             Assert.Equal(3, grown.Parts.Count(p => p.Name?.StartsWith("Plot2/Plant_Corn/Fruit", StringComparison.Ordinal) == true));
             Assert.Equal(plain.Parts.Count + 1, sprout.Parts.Count);
+            if (hasTreePlot)
+            {
+                var apple = provider.DescribeClass(TreePlot, new SceneObjectState(null, [new SceneCrop(0, "Plant_Apple", 4)]));
+                Assert.NotNull(apple);
+                Assert.Contains(apple.Parts, p => p.Name == "Plot1/Plant_Apple" &&
+                    p.Mesh.Contains("AppleTree_Farmable", StringComparison.OrdinalIgnoreCase));
+            }
             // Spot 2 of a medium plot is its second planting square: +X and +Y of the centre (viewer X, Z).
             Assert.True(cornGrown.Matrix[12] > 0.3f && cornGrown.Matrix[14] > 0.3f, $"corn at {cornGrown.Matrix[12]}, {cornGrown.Matrix[14]}");
         }

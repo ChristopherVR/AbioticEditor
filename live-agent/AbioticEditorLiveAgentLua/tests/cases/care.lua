@@ -56,6 +56,19 @@ return function(H)
     H.eq(spot.PlantProxy.ItemRow.RowName:ToString(), "Plant_Corn", "new crop row readback")
     H.eq(stage, 0, "changing crop resets growth stage")
     H.eq(progress, 0, "changing crop resets growth progress")
+    local apple = H.object("Plant_Proxy_Apple_C", { ItemRow = { RowName = H.fname("Plant_Apple") } })
+    local treeSpot = H.object("FarmingPlot_BP_TreePlot_Barrel_C", { PlotIndex = 0, PlantProxy = apple }, {
+        HasPlant = function() return true end,
+    })
+    local tree = H.world.add(H.object("Deployed_TreePlot_Barrel_C", { FarmingPlots = { treeSpot } }))
+    local trees = H.ok(H.dispatch("care.list", {featureId="garden-plots"}))
+    H.eq(#trees.entries, 2, "tree plot appears alongside legacy gardens")
+    local treeEntry
+    for _, entry in ipairs(trees.entries) do if entry.id == tree:GetFullName() then treeEntry = entry end end
+    H.eq(treeEntry.fields[2].value, "Plant_Apple", "live tree plot shows its saved crop")
+    H.eq(treeEntry.fields[2].editable, false, "live tree plot crop is read-only")
+    H.fails(H.dispatch("care.set", {featureId="garden-plots",id=tree:GetFullName(),fieldId="crop:0",value="Plant_Corn"}),
+        "read-only", "tree plot rejects generic crop writes")
     local data = { LiquidLevel_46_D6414A6E49082BC020AADC89CC29E35A = 25 }
     local component = H.object("RechargeableComponent_C", {}, { Server_ModifyBattery = function(_, delta, notOwned)
         H.eq(notOwned, true, "placed chair uses deployed battery path")
