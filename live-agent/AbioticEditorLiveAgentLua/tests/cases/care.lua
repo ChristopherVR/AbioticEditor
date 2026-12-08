@@ -59,6 +59,7 @@ return function(H)
     local apple = H.object("Plant_Proxy_Apple_C", { ItemRow = { RowName = H.fname("Plant_Apple") } })
     local treeSpot = H.object("FarmingPlot_BP_TreePlot_Barrel_C", { PlotIndex = 0, PlantProxy = apple }, {
         HasPlant = function() return true end,
+        GetCurrentGrowthStage = function() return 4 end,
     })
     local tree = H.world.add(H.object("Deployed_TreePlot_Barrel_C", { FarmingPlots = { treeSpot } }))
     local trees = H.ok(H.dispatch("care.list", {featureId="garden-plots"}))
@@ -67,6 +68,8 @@ return function(H)
     for _, entry in ipairs(trees.entries) do if entry.id == tree:GetFullName() then treeEntry = entry end end
     H.eq(treeEntry.fields[2].value, "Plant_Apple", "live tree plot shows its saved crop")
     H.eq(treeEntry.fields[2].editable, false, "live tree plot crop is read-only")
+    H.eq(treeEntry.fields[3].value, "Grown", "live tree plot keeps the reported growth stage")
+    H.eq(treeEntry.fields[3].editable, false, "live tree plot growth stage is read-only")
     H.fails(H.dispatch("care.set", {featureId="garden-plots",id=tree:GetFullName(),fieldId="crop:0",value="Plant_Corn"}),
         "read-only", "tree plot rejects generic crop writes")
     local data = { LiquidLevel_46_D6414A6E49082BC020AADC89CC29E35A = 25 }

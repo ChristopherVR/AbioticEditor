@@ -86,7 +86,14 @@ return function(ctx)
             local read, crop = pcall(function()
                 return spot:HasPlant() and valid(spot.PlantProxy) and text(spot.PlantProxy.ItemRow.RowName) or nil
             end)
-            if read and crop then table.insert(fields, field("crop:" .. index, "Spot " .. (index + 1) .. " crop", crop)) end
+            if read and crop then
+                table.insert(fields, field("crop:" .. index, "Spot " .. (index + 1) .. " crop", crop))
+                local readStage, stage = pcall(function() return spot:GetCurrentGrowthStage() end)
+                if readStage and stage ~= nil then
+                    local name = type(stage) == "number" and stages[stage + 1] or text(stage):match("([^:]+)$")
+                    if name then table.insert(fields, field("stage:" .. index, "Spot " .. (index + 1) .. " stage", name)) end
+                end
+            end
         end
         return fields
     end
