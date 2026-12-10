@@ -20,6 +20,21 @@ public sealed class BundledGameDataTests
     private static string AssetsDirectory => Path.Combine(UiSource.RepositoryRoot, "assets");
 
     [Fact]
+    public void FestiveHotfixCatalogCarriesCorrectedRoastAndBrewingEffects()
+    {
+        var registry = GameDataRegistry.TryRead(File.ReadAllBytes(
+            Path.Combine(AssetsDirectory, "registry", GameDataRegistry.RegistryFileName)));
+        Assert.NotNull(registry);
+
+        var roast = Assert.Single(registry.Items!, item => item.Id == "food_holidayroast_raw");
+        Assert.Equal("Raw Holiday Roast", roast.DisplayName.Trim());
+
+        var stinky = Assert.Single(registry.BrewingKickers!, variant => variant.Id == "Feces");
+        Assert.Contains("Debuff_Stinky", stinky.BuffIds);
+        Assert.Contains("Debuff_Sick", stinky.BuffIds);
+    }
+
+    [Fact]
     public void ShippedRegistry_CarriesEveryCatalogTheEditorReads()
     {
         var path = Path.Combine(AssetsDirectory, "registry", GameDataRegistry.RegistryFileName);

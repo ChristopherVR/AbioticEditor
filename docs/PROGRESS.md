@@ -1,5 +1,18 @@
 # Abiotic Editor - Session history
 
+## Festive Feast Steam hotfix (2026-12-10)
+
+- Dumped a fresh mapping from 1.6.0.33428 (Steam build 27221829). The editor
+  matches the installed archive and selects it automatically; the original
+  Festive Feast and legacy bundles remain available.
+- Regenerated the default registry, all nine localized registries, item icons
+  and browser art. All 1,656 item IDs, 600 recipe rows, 86 upgrade rows and 11
+  sector maps remain available. The bundle picks up the corrected Holiday
+  Roast names and Stinky brewing effect.
+- Verified game archive decoding and inspected copies of the earlier and
+  Festive Feast world saves. This does not replace an in-game check of every
+  tree, liquid, or mod behavior changed by the hotfix.
+
 ## Live planted trees and Brewing Stations (2026-12-08)
 
 - Live World > Garden Plots can change the stage and progress of a planted tree.

@@ -53,6 +53,7 @@ The bundled set lives in `assets/wiki/`. See where these pictures surface in the
 For Festive Feast (Steam build 27212066, game version 1.6.0.33360), the editor bundles
 `Mappings-steam-27212066.usmap` alongside the previous `Mappings.usmap`. The editor selects the
 Festive Feast schema only when the base `pakchunk0-Windows.utoc` matches the known stock archive
+fingerprint. The Steam hotfix 1.6.0.33428 (build 27221829) has its own mapping and verified archive
 fingerprint. Other game builds and platforms are not assumed equivalent. A newer user-imported
 mapping can still override the selected bundle.
 

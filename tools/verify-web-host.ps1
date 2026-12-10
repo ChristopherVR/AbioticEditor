@@ -27,6 +27,7 @@ $required = @(
     'THIRD-PARTY-NOTICES.txt',
     'Mappings.usmap',
     'Mappings-steam-27212066.usmap',
+    'Mappings-steam-27221829.usmap',
     'registry',
     'wiki',
     'wwwroot',

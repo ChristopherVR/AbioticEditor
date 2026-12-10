@@ -227,7 +227,8 @@ public sealed partial class GameAssetProvider : IDisposable
     [
         UserMappingsPath,
         Path.Combine(AppContext.BaseDirectory, "Mappings.usmap"),
-        Path.Combine(AppContext.BaseDirectory, GameMappingsSelector.FestiveFeastMappingsFile)
+        Path.Combine(AppContext.BaseDirectory, GameMappingsSelector.FestiveFeastMappingsFile),
+        Path.Combine(AppContext.BaseDirectory, GameMappingsSelector.FestiveHotfixMappingsFile)
     ];
 
     /// <summary>The newer of two candidate mappings files (either may be missing); see the parameterless overload.</summary>

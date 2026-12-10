@@ -28,8 +28,10 @@ public class GameMappingsSelectorTests
         }
     }
 
-    [Fact]
-    public void UnknownArchivesRetainLegacyAndNewerUserOverride()
+    [Theory]
+    [InlineData(6_710_441L)]
+    [InlineData(6_710_564L)]
+    public void UnknownArchivesRetainLegacyAndNewerUserOverride(long tocLength)
     {
         var folder = Directory.CreateTempSubdirectory();
         try
@@ -39,8 +41,9 @@ public class GameMappingsSelectorTests
             var user = Path.Combine(folder.FullName, "Imported.usmap");
             File.WriteAllBytes(legacy, []);
             File.WriteAllBytes(versioned, []);
+            File.WriteAllBytes(Path.Combine(folder.FullName, GameMappingsSelector.FestiveHotfixMappingsFile), []);
             using (var toc = File.Create(Path.Combine(folder.FullName, "pakchunk0-Windows.utoc")))
-                toc.SetLength(6_710_441);
+                toc.SetLength(tocLength);
 
             Assert.Equal(legacy, GameMappingsSelector.Find(folder.FullName, folder.FullName, user));
             Assert.Equal(legacy, GameMappingsSelector.Find(null, folder.FullName, user));
