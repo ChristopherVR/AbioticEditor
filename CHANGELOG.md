@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [2.39.1] - 2026-12-11
+
+### Bug Fixes
+- Support the Festive Feast Steam hotfix
+
+
 ## [2.39.0] - 2026-12-08
 
 ### Features
