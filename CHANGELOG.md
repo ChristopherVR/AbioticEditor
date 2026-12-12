@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## [2.39.2] - 2026-12-12
+
+### Documentation
+- Give the Nexus Mods guide a new look and clearer first steps
+- Give Abiotic Editor a new lab look and an interactive tour
+
+
 ## [2.39.1] - 2026-12-11
 
 ### Bug Fixes
