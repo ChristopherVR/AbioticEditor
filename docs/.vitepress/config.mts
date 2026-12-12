@@ -51,8 +51,8 @@ export default defineConfig({
   // server-rendered HTML and client-side page transitions.
 
   head: [
-    ['link', { rel: 'icon', type: 'image/png', href: '/AbioticEditor/logo.png' }],
-    ['meta', { name: 'theme-color', content: '#16140e' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/AbioticEditor/flask.svg' }],
+    ['meta', { name: 'theme-color', content: '#090f1b' }],
     ['meta', { name: 'og:title', content: 'Abiotic Editor' }],
     [
       'meta',
@@ -64,12 +64,12 @@ export default defineConfig({
   ],
 
   themeConfig: {
-    logo: '/logo.png',
+    logo: '/flask.svg',
 
     // Two top-level entries, one per track, plus the download.
     nav: [
-      { text: 'Player handbook', link: '/guide/', activeMatch: '/guide/' },
-      { text: 'For creators', link: '/reference/', activeMatch: '/reference/' },
+      { text: 'Player guide', link: '/guide/', activeMatch: '/guide/' },
+      { text: 'Reference', link: '/reference/', activeMatch: '/reference/' },
       {
         text: 'Download',
         link: 'https://github.com/ChristopherVR/AbioticEditor/releases/latest',
@@ -80,7 +80,7 @@ export default defineConfig({
       { text: 'Open in browser', link: '/app/', target: '_self' },
       // Lands on the issue chooser: the bug-report form plus the Nexus Mods posts link.
       {
-        text: 'Report an issue',
+        text: 'Report issue',
         link: 'https://github.com/ChristopherVR/AbioticEditor/issues/new/choose',
       },
     ],

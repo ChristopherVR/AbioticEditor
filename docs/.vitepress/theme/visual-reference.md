@@ -1,10 +1,13 @@
 # Visual reference for the handbook
 
-The handbook uses the editor's **Hazard Orange** theme, so the site and the app read as
-one product. The colors in `style.css` come from the `.accent-hazard` blocks in
-`src/AbioticEditor.Web.Shared/wwwroot/parity.css`: warm near-black surfaces with an orange
-accent in dark mode, and a parchment page with a deeper orange in light mode. Light-mode
-links and buttons use the darker orange so body-size text keeps a readable contrast.
+The landing page and README share a pixel-art lab workstation. The dark theme uses
+midnight blue (#090f1b), slate (#111c2d), mint (#60f4d2), amber (#ffc16b) and white
+(#f4f8ff). In light mode, links switch to deep teal (#006b64). Jersey 10 is bundled
+locally through Fontsource for headings. The guides use the normal VitePress body font.
+
+The original lab illustration lives in public/lab.webp. The README banner in
+.github/lab.svg embeds a smaller copy and outlined lettering so it works as a standalone
+image. Both versions respect reduced motion. The site also has a pause button.
 
 ## Game references (GATE Teal)
 

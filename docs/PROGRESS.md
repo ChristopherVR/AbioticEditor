@@ -1,5 +1,15 @@
 # Abiotic Editor - Session history
 
+## GitHub Pages and README redesign (2026-12-12)
+
+- A shared pixel-art lab scene introduces the editor. The homepage has a motion toggle,
+  four interactive screenshot previews, first-edit instructions and guide links.
+  The README banner runs a short animation. Both respect reduced motion.
+- Built the handbook and checked 3,619 local links and images across 71 pages.
+  Tested navigation, search, keyboard preview selection and light and dark themes in
+  Chromium. Reviewed widths from 320 to 1920 pixels and rendered the README locally.
+  The browser editor itself and its deployment workflow are unchanged.
+
 ## Festive Feast Steam hotfix (2026-12-10)
 
 - Dumped a fresh mapping from 1.6.0.33428 (Steam build 27221829). The editor
