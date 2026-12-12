@@ -1,12 +1,12 @@
 {
-  "version": "2.39.1",
+  "version": "2.39.2",
   "description": "A save-game editor for Abiotic Factor (command-line tool).",
   "homepage": "https://github.com/ChristopherVR/AbioticEditor",
   "license": "Apache-2.0",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/ChristopherVR/AbioticEditor/releases/download/v2.39.1/AbioticEditor-cli-win-x64-v2.39.1.zip",
-      "hash": "1f18e4f92354102d9cebf2d3e861642b46c83d0fce97b8d24ffcac3a8bf2cf1c"
+      "url": "https://github.com/ChristopherVR/AbioticEditor/releases/download/v2.39.2/AbioticEditor-cli-win-x64-v2.39.2.zip",
+      "hash": "857127d6306f2e46a51589a13329a12a86f7561dcde2b5ddda819079ed648f1e"
     }
   },
   "bin": "abioticeditor.exe",
