@@ -52,6 +52,10 @@ updates:
       - dependency-name: VGAudio
       - dependency-name: Zlib-ng.NET
       - dependency-name: ZstdSharp.Port
+      # DevServer is a tool that runs on the runtime matching its own major version, so a
+      # newer major breaks `dotnet run` for the browser app. Move it when the app moves.
+      - dependency-name: Microsoft.AspNetCore.Components.WebAssembly.DevServer
+        update-types: ["version-update:semver-major"]
 
   # --- VitePress docs site ---
   - package-ecosystem: npm
