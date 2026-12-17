@@ -2418,3 +2418,45 @@ img[data-zoom]{cursor:zoom-in}
 
 .app-frame:has(>.game-data-notice){grid-template-rows:78px 3px auto minmax(0,1fr) 49px}
 @media(max-width:900px){.app-frame:has(>.game-data-notice){grid-template-rows:auto 3px auto 1fr auto}}
+
+/* Handbook palette: keep Hazard's amber action, and leave Cascade / GATE intact. */
+@font-face{
+  font-family:"Jersey 10";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/jersey-10-latin-400-normal.woff2") format("woff2")
+}
+.app-frame.accent-hazard{
+  --shell:#070c16;--page:#090f1b;--panel:#111c2d;--elevated:#152137;--hover:#213146;
+  --divider:#405574;--line:#314058;--ink:#f4f8ff;--muted:#b5c2d5;--faint:#93a6c0;
+  --orange:#ffc16b;--orange-dim:#bc8440;--section:#60f4d2;--terminal:#60f4d2;--on-accent:#090f1b
+}
+.app-frame.theme-light.accent-hazard{
+  --shell:#e8f1f5;--page:#f6fafc;--panel:#fff;--elevated:#ebf2f7;--hover:#dcefeb;
+  --divider:#9bb4c3;--line:#b6cbd8;--ink:#142036;--muted:#3e5268;--faint:#58677b;
+  --orange:#8b4700;--orange-dim:#713800;--section:#006b64;--terminal:#006b64;--on-accent:#fff
+}
+@media(prefers-color-scheme:light){
+  .app-frame.theme-system.accent-hazard{
+    --shell:#e8f1f5;--page:#f6fafc;--panel:#fff;--elevated:#ebf2f7;--hover:#dcefeb;
+    --divider:#9bb4c3;--line:#b6cbd8;--ink:#142036;--muted:#3e5268;--faint:#58677b;
+    --orange:#8b4700;--orange-dim:#713800;--section:#006b64;--terminal:#006b64;--on-accent:#fff
+  }
+}
+.mode-select-dialog h2{
+  font:400 clamp(32px,4vw,44px)/1 "Jersey 10",var(--font-ui);
+  color:var(--section);padding-inline-end:32px;overflow-wrap:anywhere
+}
+.mode-select-dialog .mode-option{
+  border-radius:12px;overflow-wrap:anywhere
+}
+.mode-select-dialog .mode-option-live{border-top:3px solid var(--orange)}
+.mode-select-dialog .mode-option li::marker{color:var(--section)}
+.mode-select-dialog .mode-option-live li::marker{color:var(--orange)}
+.mode-option .mode-badge{border-radius:999px;padding:5px 12px}
+.mode-select-dialog .mode-option :is(button,a.button-link){border-radius:8px}
+.accent-hazard .mode-select-dialog .mode-option .primary{background:var(--section);color:var(--on-accent)}
+.accent-hazard .mode-select-dialog .mode-option .primary:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.masthead .mode-switch-action{border-radius:8px;border-color:var(--divider)}
+.masthead .mode-switch-action .material-symbol,.host-nav .settings-action .material-symbol{color:var(--section)}
+.mode-select-dialog :is(button,a):focus-visible,.masthead :focus-visible,.host-nav :focus-visible{
+  outline:3px solid var(--section);outline-offset:3px
+}
