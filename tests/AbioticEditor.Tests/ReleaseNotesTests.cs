@@ -56,7 +56,7 @@ public sealed class ReleaseNotesTests
         Assert.NotEmpty(releases);
 
         // Every entry needs a version string, and at least one highlight - Parse() only keeps a
-        // release at all when it found a player-facing (Features/Bug Fixes/Performance) bullet,
+        // release at all when it found a player-facing bullet,
         // so an empty one here would mean that filter broke.
         foreach (var release in releases)
         {
@@ -68,6 +68,22 @@ public sealed class ReleaseNotesTests
         // first) - not alphabetical or reversed.
         var newest = releases[0];
         Assert.All(releases.Skip(1), older => Assert.NotEqual(newest.Version, older.Version));
+    }
+
+    [Fact]
+    public void SecurityOnlyRelease_ShowsTheHeadlineInWhatsNew()
+    {
+        var release = Assert.Single(ChangelogService.Parse("""
+            ## [1.2.3] - 2026-12-21
+            ### Security
+            - Fix a security vulnerability in the preview tools.
+              Only networked previews were affected.
+            ### Build
+            - Update the release tools.
+            """));
+
+        Assert.Equal("1.2.3", release.Version);
+        Assert.Equal("Fix a security vulnerability in the preview tools.", Assert.Single(release.Highlights));
     }
 
     [Fact]

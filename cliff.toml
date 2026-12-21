@@ -21,7 +21,10 @@ body = """
 {% for group, commits in commits | group_by(attribute="group") %}
 ### {{ group | striptags | trim | upper_first }}
 {% for commit in commits %}\
-- {{ commit.message | upper_first }}
+- {{ commit.message | replace(from=" [skip release]", to="") | upper_first }}
+{% if commit.scope == "security" and commit.body %}\
+{{ "  " }}{{ commit.body | trim }}
+{% endif %}\
 {% endfor %}
 {% endfor %}\n
 """
@@ -52,12 +55,17 @@ split_commits = false
 commit_parsers = [
   { message = "^chore\\(release\\)", skip = true },
   { message = "^chore\\(deps?\\)", skip = true },
+  # The security entry for CVE-2026-140097 covers the dashboard and handbook together.
+  { sha = "42b161fa6f9b3463387eaccc1c4d8eaf30e3860b", skip = true },
   # The release bot's Scoop bucket bump ("point bucket at vX.Y.Z [skip ci]") is
   # bookkeeping, not a change players would notice.
   { message = "^chore\\(scoop\\)", skip = true },
   { message = "^[Mm]erge ", skip = true },
   { body = ".*\\[skip ci\\].*", skip = true },
-  { message = "^feat", group = "<!-- 00 -->Features" },
+  # Keep the first security headline short enough for both Nexus file descriptions.
+  # The body explains who was affected in the full changelog and GitHub release.
+  { message = "^fix\\(security\\)", group = "<!-- 00a -->Security" },
+  { message = "^feat", group = "<!-- 00b -->Features" },
   { message = "^fix", group = "<!-- 01 -->Bug Fixes" },
   { message = "^perf", group = "<!-- 02 -->Performance" },
   { message = "^doc", group = "<!-- 03 -->Documentation" },

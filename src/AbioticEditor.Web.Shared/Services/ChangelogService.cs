@@ -20,7 +20,7 @@ public static class ChangelogService
     // housekeeping with nothing a player would recognize as a change to the editor they use.
     private static readonly HashSet<string> PlayerFacingSections = new(StringComparer.OrdinalIgnoreCase)
     {
-        "Features", "Bug Fixes", "Performance",
+        "Security", "Features", "Bug Fixes", "Performance",
     };
 
     private static readonly Regex VersionHeading = new(@"^##\s*\[(?<version>[^\]]+)\]\s*-\s*(?<date>\S+)\s*$", RegexOptions.Compiled);
@@ -57,7 +57,7 @@ public static class ChangelogService
         return reader.ReadToEnd();
     }
 
-    private static List<ChangelogRelease> Parse(string text)
+    internal static List<ChangelogRelease> Parse(string text)
     {
         var releases = new List<ChangelogRelease>();
         string? version = null, date = null;
