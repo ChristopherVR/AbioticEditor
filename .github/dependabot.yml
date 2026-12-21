@@ -57,9 +57,12 @@ updates:
       - dependency-name: Microsoft.AspNetCore.Components.WebAssembly.DevServer
         update-types: ["version-update:semver-major"]
 
-  # --- VitePress docs site ---
+  # --- Handbook, sample dashboard and thumbnail renderer ---
   - package-ecosystem: npm
-    directory: /docs
+    directories:
+      - /docs
+      - /plugins/ReactAppDashboard/app
+      - /tools/thumbnails
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
