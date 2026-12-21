@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here.
 
+## [2.39.3] - 2026-12-21
+
+### Security
+- Fix a critical security vulnerability in shared handbook and dashboard previews.
+  Anyone who could reach a shared preview server could run code on its host computer (Vite, CVE-2026-140097). The published handbook and the desktop and browser editors do not run that server. If you host previews, update the project and reinstall its dependencies before restarting.
+- Use a patched memory library in standalone builds of the game data reader.
+  This fixes a denial-of-service vulnerability in the library (CVE-2026-26127). The editor already used a patched version.
+
+
+### Bug Fixes
+- Show security fixes in the editor's What's New window
+
+
+### Styling
+- Bring the handbook palette and display face to the mode chooser and shell
+
+
 ## [2.39.2] - 2026-12-12
 
 ### Documentation
@@ -943,9 +960,9 @@ All notable changes to this project are documented here.
 
 
 ### Miscellaneous Tasks
-- Hold this push back from an automatic release [skip release]
-- Hold this push back from an automatic release [skip release]
-- Hold this push back from an automatic release [skip release]
+- Hold this push back from an automatic release
+- Hold this push back from an automatic release
+- Hold this push back from an automatic release
 
 
 ## [2.7.6] - 2026-09-06
@@ -1146,8 +1163,8 @@ All notable changes to this project are documented here.
 
 ### Bug Fixes
 - The browser-editor link no longer 404s the first time you click it
-- Sending a pet to another world now works in the browser [skip release]
-- The home and new-world links no longer throw you out of the browser editor [skip release]
+- Sending a pet to another world now works in the browser
+- The home and new-world links no longer throw you out of the browser editor
 - Picking a file in the browser works again
 - The settings editor no longer looks broken in a browser
 - Making a new world no longer opens a dead page in the browser
@@ -1161,7 +1178,7 @@ All notable changes to this project are documented here.
 
 
 ### Documentation
-- Record what the live browser editor actually downloads [skip release]
+- Record what the live browser editor actually downloads
 - Point people at the browser editor from the front page
 - Record why the browser download cannot be trimmed the easy way
 - Record what is still unfinished in the browser build
@@ -1179,8 +1196,8 @@ All notable changes to this project are documented here.
 
 
 ### CI
-- Look for the editor's styling where it now lives [skip release]
-- Allow a push to skip cutting a release [skip release]
+- Look for the editor's styling where it now lives
+- Allow a push to skip cutting a release
 
 
 ## [2.3.0] - 2026-08-05
