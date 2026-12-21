@@ -1,12 +1,12 @@
 {
-  "version": "2.39.2",
+  "version": "2.39.3",
   "description": "A save-game editor for Abiotic Factor (desktop app).",
   "homepage": "https://github.com/ChristopherVR/AbioticEditor",
   "license": "Apache-2.0",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/ChristopherVR/AbioticEditor/releases/download/v2.39.2/AbioticEditor-desktop-win-x64-v2.39.2.zip",
-      "hash": "b6e2c3ba4fea3e71462cfd7d485058547784b81ef2e0177a00f5f7775d8790a4"
+      "url": "https://github.com/ChristopherVR/AbioticEditor/releases/download/v2.39.3/AbioticEditor-desktop-win-x64-v2.39.3.zip",
+      "hash": "b82c715c93a65c896b744e24415f6c815c9fda0988e6000d000942693cb1bfcf"
     }
   },
   "shortcuts": [
