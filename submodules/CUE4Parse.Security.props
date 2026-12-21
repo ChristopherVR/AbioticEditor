@@ -3,7 +3,7 @@
        (GHSA-73j8-2gch-69rq). Use one serviced .NET 10 version in both the reader and the
        editor. Remove the extra reference when the reader includes its own fix. -->
   <ItemGroup>
-    <PackageVersion Include="Microsoft.Bcl.Memory" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Bcl.Memory" Version="11.0.1" />
     <PackageReference Include="Microsoft.Bcl.Memory" Condition="'$(MSBuildProjectName)' == 'CUE4Parse'" />
   </ItemGroup>
 
