@@ -1,5 +1,15 @@
 # Abiotic Editor - Session history
 
+## What's New after a documentation update (2026-12-21)
+
+- Kept v2.39.3 as the published security release. The next desktop build will stop
+  at the last installed version even when that update only changed the guides.
+  Upgrading from v2.39.2 used to show 130 releases, starting with the security fixes
+  and continuing back to v1.0.0. Added a regression test for that upgrade.
+- All 10 release note tests passed. Checked the upgrade from each of the 151 versions
+  in the changelog, including 21 with no player-facing notes. The v2.39.2 upgrade
+  now shows only v2.39.3, with both security fixes first.
+
 ## Security fixes for previews and the game data reader (2026-12-21)
 
 - Updated the handbook to Vite 6.4.6 and the sample dashboard to 8.4.4. The critical
@@ -15,6 +25,8 @@
 - Security headlines appear first in the full notes and in What's New. Checked both
   Nexus descriptions, the nine release note tests, all three npm audits, the dashboard
   in Chromium and 3,620 links and images across 71 handbook pages.
+- The v2.39.3 tag passed all 2,697 tests on Windows. Verified all ten archive hashes,
+  both Scoop manifests, both Nexus uploads and the live browser editor version.
 
 ## GitHub Pages and README redesign (2026-12-12)
 

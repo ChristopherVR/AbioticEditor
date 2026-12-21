@@ -27,27 +27,20 @@ public static class ChangelogService
     private static readonly Regex SectionHeading = new(@"^###\s*(?<section>.+?)\s*$", RegexOptions.Compiled);
     private static readonly Regex BulletLine = new(@"^-\s*(?<text>.+?)\s*$", RegexOptions.Compiled);
 
-    private static readonly Lazy<IReadOnlyList<ChangelogRelease>> Parsed = new(() => Parse(ReadEmbedded()));
+    private static readonly Lazy<IReadOnlyList<ChangelogRelease>> History = new(() => Parse(ReadEmbedded()));
 
-    /// <summary>Every release this build knows about, newest first (the same order the changelog
-    /// file itself lists them).</summary>
-    public static IReadOnlyList<ChangelogRelease> Releases => Parsed.Value;
+    /// <summary>Every release with player-facing highlights, newest first.</summary>
+    public static IReadOnlyList<ChangelogRelease> Releases => Since(null);
 
     /// <summary>
-    /// Every release strictly newer than <paramref name="version"/>, newest first - what a player
-    /// who last saw notes for that version has missed since. <paramref name="version"/> being null
-    /// or not found in <see cref="Releases"/> (a first-ever launch, or a version string this build
-    /// somehow does not recognize) returns every release rather than throwing or coming back
-    /// empty, since a caller asking "what changed since X" with no real X to compare against
-    /// should get something to show, not nothing.
+    /// Highlights newer than <paramref name="version"/>, newest first. A null or unknown
+    /// version returns all highlights. Even a documentation-only update marks where to stop.
     /// </summary>
-    public static IReadOnlyList<ChangelogRelease> Since(string? version)
-    {
-        var releases = Releases;
-        if (version is null) return releases;
-        var index = releases.ToList().FindIndex(r => string.Equals(r.Version, version, StringComparison.OrdinalIgnoreCase));
-        return index < 0 ? releases : releases.Take(index).ToArray();
-    }
+    public static IReadOnlyList<ChangelogRelease> Since(string? version) =>
+        History.Value
+            .TakeWhile(release => !string.Equals(release.Version, version, StringComparison.OrdinalIgnoreCase))
+            .Where(release => release.Highlights.Count > 0)
+            .ToArray();
 
     private static string ReadEmbedded()
     {
@@ -66,7 +59,7 @@ public static class ChangelogService
 
         void Flush()
         {
-            if (version is not null && highlights.Count > 0) releases.Add(new(version, date ?? "", highlights.ToArray()));
+            if (version is not null) releases.Add(new(version, date ?? "", highlights.ToArray()));
             highlights = new List<string>();
         }
 

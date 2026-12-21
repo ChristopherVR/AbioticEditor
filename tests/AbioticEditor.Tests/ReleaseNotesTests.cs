@@ -55,9 +55,8 @@ public sealed class ReleaseNotesTests
         var releases = ChangelogService.Releases;
         Assert.NotEmpty(releases);
 
-        // Every entry needs a version string, and at least one highlight - Parse() only keeps a
-        // release at all when it found a player-facing bullet,
-        // so an empty one here would mean that filter broke.
+        // Versions without player-facing changes still mark upgrade boundaries in the
+        // changelog, but the dialog should never show an empty entry.
         foreach (var release in releases)
         {
             Assert.False(string.IsNullOrWhiteSpace(release.Version));
@@ -117,6 +116,17 @@ public sealed class ReleaseNotesTests
     {
         var newest = ChangelogService.Releases[0];
         Assert.Empty(ChangelogService.Since(newest.Version));
+    }
+
+    [Fact]
+    public void Since_AfterDocumentationOnlyUpdate_StopsAtThatVersion()
+    {
+        // 2.39.2 changed only the guides. The oldest changes to show a player coming
+        // from either 2.39.1 or 2.39.2 are the security fixes in 2.39.3.
+        var since = ChangelogService.Since("2.39.2");
+        Assert.NotEmpty(since);
+        Assert.Equal("2.39.3", since[^1].Version);
+        Assert.Equal(ChangelogService.Since("2.39.1"), since);
     }
 
     [Fact]
