@@ -1,5 +1,18 @@
 # Abiotic Editor - Session history
 
+## Security fixes for previews and the game data reader (2026-12-21)
+
+- Updated the handbook to Vite 6.4.6 and the sample dashboard to 8.4.4. The critical
+  preview server issue (CVE-2026-140097) applied when a developer shared that server
+  on a network. The published site and editor do not start it.
+- The standalone CUE4Parse build now resolves Microsoft.Bcl.Memory 10.0.16, covering
+  CVE-2026-26127. The editor already used a patched version. NuGet now checks indirect
+  dependencies and the submodule builds. Six existing ImageSharp advisories remain
+  under the reader's exact 3.1.12 pin. Revisit when it can use a licensed 3.2+ build.
+- Security headlines appear first in the full notes and in What's New. Checked both
+  Nexus descriptions, the nine release note tests, all three npm audits, the dashboard
+  in Chromium and 3,620 links and images across 71 handbook pages.
+
 ## GitHub Pages and README redesign (2026-12-12)
 
 - A shared pixel-art lab scene introduces the editor. The homepage has a motion toggle,
