@@ -13,6 +13,7 @@
        so the editor's central package management can resolve the deps AbioticEditor.Core
        re-declares for its bundled submodule DLLs. See that file for the why and the rules. -->
   <Import Project="submodules/CUE4Parse.PackageVersions.props" />
+  <Import Project="submodules/CUE4Parse.Security.props" />
 
   <ItemGroup>
     <!-- CLI. The GA 2.0 line replaced the beta4 SetHandler API with SetAction +
@@ -36,11 +37,6 @@
          its screens use come from this package instead. -->
     <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.1" />
-
-    <!-- Transitive override (NOT a CUE4Parse mirror — Dependabot SHOULD keep this current):
-         CUE4Parse references Microsoft.Bcl.Memory 9.0.0, which has a known vulnerability
-         (GHSA-73j8-2gch-69rq, patched in 9.0.14). Force the patched version on our graph. -->
-    <PackageVersion Include="Microsoft.Bcl.Memory" Version="10.0.12" />
 
     <!-- The CUE4Parse / UeSaveGame.Json transitive deps are imported above from
          submodules/CUE4Parse.PackageVersions.props (kept next to the submodule they mirror). -->

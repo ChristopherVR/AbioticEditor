@@ -31,11 +31,13 @@
   -->
   <Target Name="Build-Natives" />
 
+  <!-- These projects have their own Directory.Packages.props. Apply the same security
+       settings as the editor without changing the checked-out submodule. -->
+  <Import Project="CUE4Parse.Security.props"
+          Condition="'$(MSBuildProjectName)' == 'CUE4Parse' Or '$(MSBuildProjectName)' == 'CUE4Parse-Conversion'" />
+
   <!--
-    Silence vendored-submodule warnings so our own build/test output stays clean and
-    actionable (CUE4Parse emits CS8602/CS0169 and pulls a NuGet-audit-flagged transitive
-    dependency, Microsoft.Bcl.Memory -> NU1903). These are upstream issues we do not own
-    and cannot fix without editing the pinned submodule sources.
+    Silence vendored compiler warnings while retaining NuGet security checks.
 
     Why here: Directory.Build.targets is imported at the END of every project, so these
     properties win over the submodules' own settings, and (as noted above) this file is the
@@ -48,7 +50,7 @@
     <WarningLevel>0</WarningLevel>
     <RunAnalyzers>false</RunAnalyzers>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
-    <NoWarn>$(NoWarn);CS8602;CS0169;NU1903;NU1902</NoWarn>
-    <NuGetAudit>false</NuGetAudit>
+    <NoWarn>$(NoWarn);CS8602;CS0169</NoWarn>
+    <NuGetAuditMode>all</NuGetAuditMode>
   </PropertyGroup>
 </Project>

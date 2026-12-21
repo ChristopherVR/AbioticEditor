@@ -1,0 +1,21 @@
+<Project>
+  <!-- The pinned reader gets Microsoft.Bcl.Memory 9.0.0 via Fmod5Sharp and IndexRange
+       (GHSA-73j8-2gch-69rq). Use one serviced .NET 10 version in both the reader and the
+       editor. Remove the extra reference when the reader includes its own fix. -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Bcl.Memory" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Bcl.Memory" Condition="'$(MSBuildProjectName)' == 'CUE4Parse'" />
+  </ItemGroup>
+
+  <!-- CUE4Parse-Conversion pins ImageSharp to [3.1.12]. The editor does not use its ICC
+       profile parser, histogram equalization or TIFF codecs. Keep only those six exceptions
+       until the reader supports 3.2.0 or newer with the required build license. -->
+  <ItemGroup>
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-gwg2-r3hj-4w44" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j3p4-wp97-rph4" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j9gm-c75j-xc9q" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-jjfr-hcj7-qf5w" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-wmxv-xphr-5c9g" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-v76p-62qx-wwq2" />
+  </ItemGroup>
+</Project>
