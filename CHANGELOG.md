@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## [2.39.4] - 2026-12-25
+
+### Bug Fixes
+- Show only changes since your last update in What's New
+
+
+### CI
+- Remove malware lures from issue comments automatically
+
+
 ## [2.39.3] - 2026-12-21
 
 ### Security
